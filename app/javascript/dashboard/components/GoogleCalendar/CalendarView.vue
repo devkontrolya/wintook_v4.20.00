@@ -1,4 +1,6 @@
 <script>
+// Con Vite, el vdom de FullCalendar debe cargarse antes que los plugins.
+import '@fullcalendar/core/vdom';
 import FullCalendar from '@fullcalendar/vue';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';

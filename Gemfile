@@ -70,7 +70,8 @@ gem 'activerecord-import'
 gem 'dotenv-rails', '>= 3.0.0'
 gem 'foreman'
 gem 'puma'
-gem 'webpacker'
+gem 'vite_rails', '3.10.0'
+gem 'vite_ruby', '3.10.6'
 # metrics on heroku
 gem 'barnes'
 

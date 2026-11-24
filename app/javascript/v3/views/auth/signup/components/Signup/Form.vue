@@ -11,7 +11,7 @@ import SubmitButton from '../../../../../components/Button/SubmitButton.vue';
 import { isValidPassword } from 'shared/helpers/Validators';
 import GoogleOAuthButton from '../../../../../components/GoogleOauth/Button.vue';
 import { register } from '../../../../../api/auth';
-var CompanyEmailValidator = require('company-email-validator');
+import * as CompanyEmailValidator from 'company-email-validator';
 
 export default {
   components: {
@@ -24,10 +24,8 @@ export default {
     const { useInstallationName } = useGlobalConfig();
     return {
       useInstallationName,
+      v$: useVuelidate(),
     };
-  },
-  setup() {
-    return { v$: useVuelidate() };
   },
   data() {
     return {

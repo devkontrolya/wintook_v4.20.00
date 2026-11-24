@@ -10,8 +10,8 @@ import { useAlert } from 'dashboard/composables';
 import Recorder from 'opus-recorder';
 
 // Workers to record Audio .ogg and .wav
-import encoderWorker from 'opus-recorder/dist/encoderWorker.min';
-import waveWorker from 'opus-recorder/dist/waveWorker.min';
+import encoderWorker from 'opus-recorder/dist/encoderWorker.min.js?url';
+import waveWorker from 'opus-recorder/dist/waveWorker.min.js?url';
 
 import WaveSurfer from 'wavesurfer.js';
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';

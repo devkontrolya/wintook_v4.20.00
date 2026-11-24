@@ -78,8 +78,8 @@
       }
     </script>
     <% end %>
-    <%= javascript_pack_tag @application_pack %>
-    <%= stylesheet_pack_tag @application_pack %>
+    <%= vite_javascript_tag @application_pack %>
+    <%= vite_client_tag %>
   </head>
   <body class="text-slate-600">
     <div id="app"></div>

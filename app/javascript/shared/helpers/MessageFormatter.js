@@ -1,3 +1,4 @@
+import MarkdownIt from 'markdown-it';
 import mila from 'markdown-it-link-attributes';
 import mentionPlugin from './markdownIt/link';
 
@@ -30,7 +31,7 @@ const imgResizeManager = md => {
   });
 };
 
-const md = require('markdown-it')({
+const md = MarkdownIt({
   html: false,
   xhtmlOut: true,
   breaks: true,

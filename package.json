@@ -30,6 +30,7 @@
   ],
   "dependencies": {
     "@braid/vue-formulate": "^2.5.2",
+    "@breezystack/lamejs": "^1.2.7",
     "@chatwoot/ninja-keys": "1.2.3",
     "@chatwoot/prosemirror-schema": "1.0.17",
     "@chatwoot/utils": "^0.0.25",
@@ -127,7 +128,8 @@
     "@storybook/addon-postcss": "^2.0.0",
     "@storybook/addons": "6.5.9",
     "@storybook/vue": "6.5.9",
-    "@vitejs/plugin-vue2": "^2.3.1",
+    "@vitejs/plugin-vue2": "^2.3.4",
+    "@vitejs/plugin-vue2-jsx": "^1.1.1",
     "@vitest/coverage-v8": "^2.0.1",
     "@vue/test-utils": "^1.3.6",
     "babel-core": "^7.0.0-bridge.0",
@@ -155,6 +157,8 @@
     "prettier": "^3.0.3",
     "rimraf": "^3.0.0",
     "size-limit": "^8.2.4",
+    "vite": "6.4.2",
+    "vite-plugin-ruby": "^5.2.1",
     "vitest": "^2.0.1",
     "webpack-dev-server": "^3"
   },
