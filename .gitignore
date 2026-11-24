@@ -75,9 +75,8 @@ yalc.lock
 yarn-debug.log*
 .yarn-integrity
 
-/storybook-staticpnpm-lock.yaml
+/storybook-static
 pnpm-workspace.yaml
-pnpm-lock.yaml
 start-dev.sh
 
 # VSCode/code-server workspace files

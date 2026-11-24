@@ -1,4 +1,6 @@
 backend: bin/rails s -p 3000
-frontend: export NODE_OPTIONS=--openssl-legacy-provider && bin/webpack-dev-server
 # https://github.com/mperham/sidekiq/issues/3090#issuecomment-389748695
 worker: dotenv bundle exec sidekiq -C config/sidekiq.yml
+vite: bin/vite dev
+# SDK del widget (public/packs/js/sdk.js)
+sdk: pnpm exec vite build --watch --config vite.lib.config.ts
