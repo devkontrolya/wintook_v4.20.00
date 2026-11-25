@@ -53,7 +53,8 @@ export default {
 .result-section {
   @apply my-2 mx-0;
 }
-.search-list {
+// La lista llega por el slot (Vue 3: :slotted()).
+:slotted(.search-list) {
   @apply m-0 py-4 px-0 list-none;
 }
 .header {

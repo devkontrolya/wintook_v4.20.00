@@ -95,15 +95,17 @@ export default {
   }
 }
 
+// Contenido que llega por el slot: Vue 2 le aplicaba los estilos scoped de
+// este componente; en Vue 3 hace falta :slotted().
 .card-body {
-  .metric-content {
+  :slotted(.metric-content) {
     @apply pb-2;
-    .heading {
-      @apply text-base text-slate-700 dark:text-slate-100;
-    }
-    .metric {
-      @apply text-woot-800 dark:text-woot-300 text-3xl mb-0 mt-1;
-    }
+  }
+  :slotted(.metric-content .heading) {
+    @apply text-base text-slate-700 dark:text-slate-100;
+  }
+  :slotted(.metric-content .metric) {
+    @apply text-woot-800 dark:text-woot-300 text-3xl mb-0 mt-1;
   }
 }
 </style>

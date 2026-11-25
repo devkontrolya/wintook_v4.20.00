@@ -355,7 +355,7 @@ export default {
             selected-label
             :select-label="$t('FORMS.MULTISELECT.ENTER_TO_SELECT')"
             :deselect-label="$t('FORMS.MULTISELECT.ENTER_TO_REMOVE')"
-            @input="onChangeDaliGuide"
+            @update:model-value="onChangeDaliGuide"
           />
         </label>
         <p class="mt-1 mb-4 text-xs text-slate-600 dark:text-slate-300">
@@ -400,7 +400,7 @@ export default {
             selected-label
             :select-label="$t('FORMS.MULTISELECT.ENTER_TO_SELECT')"
             :deselect-label="$t('FORMS.MULTISELECT.ENTER_TO_REMOVE')"
-            @input="onChangeDaliGuide"
+            @update:model-value="onChangeDaliGuide"
           />
         </label>
         <label class="mt-4">

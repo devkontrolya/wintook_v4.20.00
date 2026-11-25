@@ -1,4 +1,4 @@
-import { HorizontalBar } from 'vue-chartjs';
+import { HorizontalBar } from './generateChart';
 
 const chartOptions = {
   responsive: true,

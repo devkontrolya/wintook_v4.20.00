@@ -188,38 +188,39 @@ export default {
           <span class="font-normal text-slate-400">· {{ quickCount }}</span>
         </p>
         <Draggable
+          :item-key="boton => keyOf(boton)"
           v-model="quickReplies"
           handle=".drag-handle"
           :animation="150"
         >
-          <div
-            v-for="boton in quickReplies"
-            :key="keyOf(boton)"
-            class="button-card"
-          >
-            <fluent-icon icon="drag" size="16" class="drag-handle" />
-            <fluent-icon :icon="icon(boton.type)" size="14" class="mt-2.5" />
-            <div class="flex-1 min-w-0">
-              <woot-input
-                :value="boton.text"
-                :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT')"
-                :placeholder="
-                  $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT_PLACEHOLDER_QUICK')
-                "
-                :help-text="textCount(boton)"
-                class="!mb-0"
-                @input="update(boton, { text: $event })"
+          <template #item="{ element: boton }">
+            <div class="button-card">
+              <fluent-icon icon="drag" size="16" class="drag-handle" />
+              <fluent-icon :icon="icon(boton.type)" size="14" class="mt-2.5" />
+              <div class="flex-1 min-w-0">
+                <woot-input
+                  :value="boton.text"
+                  :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT')"
+                  :placeholder="
+                    $t(
+                      'WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT_PLACEHOLDER_QUICK'
+                    )
+                  "
+                  :help-text="textCount(boton)"
+                  class="!mb-0"
+                  @input="update(boton, { text: $event })"
+                />
+              </div>
+              <woot-button
+                variant="clear"
+                size="small"
+                color-scheme="alert"
+                icon="delete"
+                :title="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.REMOVE')"
+                @click="remove(boton)"
               />
             </div>
-            <woot-button
-              variant="clear"
-              size="small"
-              color-scheme="alert"
-              icon="delete"
-              :title="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.REMOVE')"
-              @click="remove(boton)"
-            />
-          </div>
+          </template>
         </Draggable>
       </div>
 
@@ -228,110 +229,117 @@ export default {
         <p class="mb-2 text-xs font-medium text-slate-500 dark:text-slate-300">
           {{ $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.GROUP_ACTIONS') }}
         </p>
-        <Draggable v-model="actions" handle=".drag-handle" :animation="150">
-          <div v-for="boton in actions" :key="keyOf(boton)" class="button-card">
-            <fluent-icon icon="drag" size="16" class="drag-handle" />
-            <fluent-icon :icon="icon(boton.type)" size="14" class="mt-2.5" />
-            <div class="flex flex-col flex-1 min-w-0 gap-2">
-              <span
-                class="text-xs font-medium text-slate-600 dark:text-slate-300"
-              >
-                {{ typeLabel(boton.type) }}
-              </span>
+        <Draggable
+          :item-key="boton => keyOf(boton)"
+          v-model="actions"
+          handle=".drag-handle"
+          :animation="150"
+        >
+          <template #item="{ element: boton }">
+            <div class="button-card">
+              <fluent-icon icon="drag" size="16" class="drag-handle" />
+              <fluent-icon :icon="icon(boton.type)" size="14" class="mt-2.5" />
+              <div class="flex flex-col flex-1 min-w-0 gap-2">
+                <span
+                  class="text-xs font-medium text-slate-600 dark:text-slate-300"
+                >
+                  {{ typeLabel(boton.type) }}
+                </span>
 
-              <woot-input
-                v-if="boton.type !== 'COPY_CODE'"
-                :value="boton.text"
-                :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT')"
-                :placeholder="
-                  $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT_PLACEHOLDER')
-                "
-                :help-text="textCount(boton)"
-                class="!mb-0"
-                @input="update(boton, { text: $event })"
-              />
-
-              <template v-if="boton.type === 'URL'">
                 <woot-input
-                  :value="urlBase(boton)"
-                  :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL')"
-                  placeholder="https://"
-                  class="!mb-0"
-                  @input="setUrlBase(boton, $event)"
-                />
-                <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  <label class="inline-flex items-center gap-1 !mb-0">
-                    <input
-                      type="radio"
-                      class="!mb-0"
-                      :checked="!isDynamicUrl(boton)"
-                      @change="setUrlMode(boton, false)"
-                    />
-                    {{ $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_FIXED') }}
-                  </label>
-                  <label class="inline-flex items-center gap-1 !mb-0">
-                    <input
-                      type="radio"
-                      class="!mb-0"
-                      :checked="isDynamicUrl(boton)"
-                      @change="setUrlMode(boton, true)"
-                    />
-                    {{ $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_DYNAMIC') }}
-                  </label>
-                </div>
-                <woot-input
-                  v-if="isDynamicUrl(boton)"
-                  :value="buttonExample(boton)"
-                  :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_EXAMPLE')"
+                  v-if="boton.type !== 'COPY_CODE'"
+                  :value="boton.text"
+                  :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT')"
                   :placeholder="
-                    $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.EXAMPLE_URL')
+                    $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT_PLACEHOLDER')
                   "
-                  :help-text="
-                    $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_DYNAMIC_HINT')
+                  :help-text="textCount(boton)"
+                  class="!mb-0"
+                  @input="update(boton, { text: $event })"
+                />
+
+                <template v-if="boton.type === 'URL'">
+                  <woot-input
+                    :value="urlBase(boton)"
+                    :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL')"
+                    placeholder="https://"
+                    class="!mb-0"
+                    @input="setUrlBase(boton, $event)"
+                  />
+                  <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    <label class="inline-flex items-center gap-1 !mb-0">
+                      <input
+                        type="radio"
+                        class="!mb-0"
+                        :checked="!isDynamicUrl(boton)"
+                        @change="setUrlMode(boton, false)"
+                      />
+                      {{ $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_FIXED') }}
+                    </label>
+                    <label class="inline-flex items-center gap-1 !mb-0">
+                      <input
+                        type="radio"
+                        class="!mb-0"
+                        :checked="isDynamicUrl(boton)"
+                        @change="setUrlMode(boton, true)"
+                      />
+                      {{ $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_DYNAMIC') }}
+                    </label>
+                  </div>
+                  <woot-input
+                    v-if="isDynamicUrl(boton)"
+                    :value="buttonExample(boton)"
+                    :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_EXAMPLE')"
+                    :placeholder="
+                      $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.EXAMPLE_URL')
+                    "
+                    :help-text="
+                      $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_DYNAMIC_HINT')
+                    "
+                    class="!mb-0"
+                    @input="setExample(boton, $event)"
+                  />
+                </template>
+
+                <woot-input
+                  v-if="boton.type === 'PHONE_NUMBER'"
+                  :value="boton.phone_number"
+                  :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.PHONE')"
+                  :placeholder="
+                    $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.PHONE_PLACEHOLDER')
                   "
+                  :error="
+                    phoneNeedsCountryCode(boton.phone_number)
+                      ? $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.PHONE_HINT')
+                      : ''
+                  "
+                  class="!mb-0"
+                  @input="update(boton, { phone_number: $event })"
+                />
+
+                <woot-input
+                  v-if="boton.type === 'COPY_CODE'"
+                  :value="buttonExample(boton)"
+                  :label="
+                    $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.EXAMPLE_CODE', {
+                      max: copyCodeMax,
+                    })
+                  "
+                  :help-text="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.CODE_HINT')"
                   class="!mb-0"
                   @input="setExample(boton, $event)"
                 />
-              </template>
-
-              <woot-input
-                v-if="boton.type === 'PHONE_NUMBER'"
-                :value="boton.phone_number"
-                :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.PHONE')"
-                :placeholder="
-                  $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.PHONE_PLACEHOLDER')
-                "
-                :error="
-                  phoneNeedsCountryCode(boton.phone_number)
-                    ? $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.PHONE_HINT')
-                    : ''
-                "
-                class="!mb-0"
-                @input="update(boton, { phone_number: $event })"
-              />
-
-              <woot-input
-                v-if="boton.type === 'COPY_CODE'"
-                :value="buttonExample(boton)"
-                :label="
-                  $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.EXAMPLE_CODE', {
-                    max: copyCodeMax,
-                  })
-                "
-                :help-text="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.CODE_HINT')"
-                class="!mb-0"
-                @input="setExample(boton, $event)"
+              </div>
+              <woot-button
+                variant="clear"
+                size="small"
+                color-scheme="alert"
+                icon="delete"
+                :title="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.REMOVE')"
+                @click="remove(boton)"
               />
             </div>
-            <woot-button
-              variant="clear"
-              size="small"
-              color-scheme="alert"
-              icon="delete"
-              :title="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.REMOVE')"
-              @click="remove(boton)"
-            />
-          </div>
+          </template>
         </Draggable>
       </div>
     </div>

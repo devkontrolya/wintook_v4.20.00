@@ -1,7 +1,8 @@
 <script>
 // Con Vite, el vdom de FullCalendar debe cargarse antes que los plugins.
 import '@fullcalendar/core/vdom';
-import FullCalendar from '@fullcalendar/vue';
+import FullCalendar from '@fullcalendar/vue3';
+import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
@@ -37,7 +38,7 @@ function agentColor(agentId) {
 
 export default {
   name: 'CalendarView',
-  components: { FullCalendar },
+  components: { FullCalendar: markVue3(FullCalendar) },
   props: {
     events: { type: Array, default: () => [] },
     agendaItems: { type: Array, default: () => [] },

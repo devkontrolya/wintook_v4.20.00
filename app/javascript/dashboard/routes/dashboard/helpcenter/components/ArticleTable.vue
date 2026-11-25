@@ -122,6 +122,7 @@ export default {
       </div>
     </div>
     <Draggable
+      item-key="id"
       tag="div"
       class="px-4 pb-4 border-t-0"
       :disabled="!dragEnabled"
@@ -130,19 +131,19 @@ export default {
       @start="dragging = true"
       @end="onDragEnd"
     >
-      <ArticleItem
-        v-for="article in localArticles"
-        :id="article.id"
-        :key="article.id"
-        :class="{ draggable: onCategoryPage }"
-        :title="article.title"
-        :author="article.author"
-        :show-drag-icon="dragEnabled"
-        :category="article.category"
-        :views="article.views"
-        :status="article.status"
-        :updated-at="article.updated_at"
-      />
+      <template #item="{ element: article }">
+        <ArticleItem
+          :id="article.id"
+          :class="{ draggable: onCategoryPage }"
+          :title="article.title"
+          :author="article.author"
+          :show-drag-icon="dragEnabled"
+          :category="article.category"
+          :views="article.views"
+          :status="article.status"
+          :updated-at="article.updated_at"
+        />
+      </template>
     </Draggable>
 
     <TableFooter

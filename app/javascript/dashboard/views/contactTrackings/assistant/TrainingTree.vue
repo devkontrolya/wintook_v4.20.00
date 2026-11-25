@@ -499,64 +499,65 @@ export default {
     </div>
     <div v-if="open.routes" class="flex flex-col">
       <Draggable
-        :value="routes"
+        :item-key="rama => `r-${rama.position}`"
+        :model-value="routes"
         handle=".drag-handle"
         ghost-class="opacity-40"
         :animation="150"
         @end="dropRoute"
       >
-        <div
-          v-for="rama in routes"
-          :key="`r-${rama.position}`"
-          class="flex items-center gap-2 pl-1 pr-1 rounded group/rama hover:bg-slate-50 dark:hover:bg-slate-700"
-        >
-          <span
-            class="inline-flex items-center justify-center p-0.5 rounded shrink-0 cursor-grab active:cursor-grabbing drag-handle bg-woot-50 text-woot-600 hover:bg-woot-100 hover:text-woot-700 dark:bg-woot-800/50 dark:text-woot-300 dark:hover:bg-woot-700/60"
-            :title="$t('TRACKING_ASSISTANT_VIEW.TREE_DRAG')"
-          >
-            <fluent-icon icon="drag" size="18" />
-          </span>
-          <button
-            type="button"
-            class="flex items-center flex-1 min-w-0 gap-2 py-1 text-left"
-            @click="$emit('editRoute', rama.position)"
+        <template #item="{ element: rama }">
+          <div
+            class="flex items-center gap-2 pl-1 pr-1 rounded group/rama hover:bg-slate-50 dark:hover:bg-slate-700"
           >
             <span
-              v-if="issue(`route:${rama.name}`)"
-              v-tooltip.right="tip(issueText(`route:${rama.name}`))"
-              class="w-2 h-2 rounded-full shrink-0"
-              :class="
-                issue(`route:${rama.name}`) === 'blocking'
-                  ? 'bg-red-500'
-                  : 'bg-amber-500'
-              "
-            />
-            <span
-              class="font-mono text-xs shrink-0 text-slate-700 dark:text-slate-200"
+              class="inline-flex items-center justify-center p-0.5 rounded shrink-0 cursor-grab active:cursor-grabbing drag-handle bg-woot-50 text-woot-600 hover:bg-woot-100 hover:text-woot-700 dark:bg-woot-800/50 dark:text-woot-300 dark:hover:bg-woot-700/60"
+              :title="$t('TRACKING_ASSISTANT_VIEW.TREE_DRAG')"
             >
-              {{ rama.name || $t('TRACKING_ASSISTANT_VIEW.TREE_NO_NAME') }}
+              <fluent-icon icon="drag" size="18" />
             </span>
-            <!-- El motor no la lee: se ve igual, marcada, para que no pase
-                 desapercibida (antes quedaba escondida en una sección). -->
-            <span
-              v-if="rama.kind === 'broken'"
-              class="px-1 text-xs rounded shrink-0 bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-300"
+            <button
+              type="button"
+              class="flex items-center flex-1 min-w-0 gap-2 py-1 text-left"
+              @click="$emit('editRoute', rama.position)"
             >
-              {{ $t('TRACKING_ASSISTANT_VIEW.TREE_BROKEN_ROUTE') }}
-            </span>
-            <span
-              v-if="rama.name && rama.name === defaultRoute"
-              class="px-1 text-xs rounded shrink-0 bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300"
-            >
-              {{ $t('TRACKING_ASSISTANT_VIEW.TREE_DEFAULT') }}
-            </span>
-            <span
-              class="flex-1 min-w-0 text-xs truncate text-slate-500 dark:text-slate-400"
-            >
-              {{ preview(rama.description) }}
-            </span>
-          </button>
-        </div>
+              <span
+                v-if="issue(`route:${rama.name}`)"
+                v-tooltip.right="tip(issueText(`route:${rama.name}`))"
+                class="w-2 h-2 rounded-full shrink-0"
+                :class="
+                  issue(`route:${rama.name}`) === 'blocking'
+                    ? 'bg-red-500'
+                    : 'bg-amber-500'
+                "
+              />
+              <span
+                class="font-mono text-xs shrink-0 text-slate-700 dark:text-slate-200"
+              >
+                {{ rama.name || $t('TRACKING_ASSISTANT_VIEW.TREE_NO_NAME') }}
+              </span>
+              <!-- El motor no la lee: se ve igual, marcada, para que no pase
+                   desapercibida (antes quedaba escondida en una sección). -->
+              <span
+                v-if="rama.kind === 'broken'"
+                class="px-1 text-xs rounded shrink-0 bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-300"
+              >
+                {{ $t('TRACKING_ASSISTANT_VIEW.TREE_BROKEN_ROUTE') }}
+              </span>
+              <span
+                v-if="rama.name && rama.name === defaultRoute"
+                class="px-1 text-xs rounded shrink-0 bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300"
+              >
+                {{ $t('TRACKING_ASSISTANT_VIEW.TREE_DEFAULT') }}
+              </span>
+              <span
+                class="flex-1 min-w-0 text-xs truncate text-slate-500 dark:text-slate-400"
+              >
+                {{ preview(rama.description) }}
+              </span>
+            </button>
+          </div>
+        </template>
       </Draggable>
       <p
         v-if="!routes.length"
@@ -635,61 +636,62 @@ export default {
            Se reordenan arrastrando desde la manija, que está SIEMPRE visible:
            con controles escondidos nadie se enteraba de que se podía. -->
       <Draggable
-        :value="movableSections"
+        :item-key="block => `s-${block.index}`"
+        :model-value="movableSections"
         handle=".drag-handle"
         ghost-class="opacity-40"
         :animation="150"
         @end="dropSection"
       >
-        <div
-          v-for="block in movableSections"
-          :key="`s-${block.index}`"
-          class="flex items-center gap-2 pl-1 pr-1 rounded group/fila hover:bg-slate-50 dark:hover:bg-slate-700"
-        >
-          <span
-            class="inline-flex items-center justify-center p-0.5 rounded shrink-0 cursor-grab active:cursor-grabbing drag-handle bg-woot-50 text-woot-600 hover:bg-woot-100 hover:text-woot-700 dark:bg-woot-800/50 dark:text-woot-300 dark:hover:bg-woot-700/60"
-            :title="$t('TRACKING_ASSISTANT_VIEW.TREE_DRAG')"
-          >
-            <fluent-icon icon="drag" size="18" />
-          </span>
-          <button
-            type="button"
-            class="flex items-center flex-1 min-w-0 gap-2 py-1 text-left"
-            @click="$emit('editSection', block.index)"
+        <template #item="{ element: block }">
+          <div
+            class="flex items-center gap-2 pl-1 pr-1 rounded group/fila hover:bg-slate-50 dark:hover:bg-slate-700"
           >
             <span
-              v-if="issue(`section:${block.index}`)"
-              v-tooltip.right="tip(issueText(`section:${block.index}`))"
-              class="w-2 h-2 rounded-full shrink-0"
-              :class="
-                issue(`section:${block.index}`) === 'blocking'
-                  ? 'bg-red-500'
-                  : 'bg-amber-500'
-              "
-            />
-            <span
-              class="text-sm font-semibold shrink-0 text-slate-700 dark:text-slate-200"
+              class="inline-flex items-center justify-center p-0.5 rounded shrink-0 cursor-grab active:cursor-grabbing drag-handle bg-woot-50 text-woot-600 hover:bg-woot-100 hover:text-woot-700 dark:bg-woot-800/50 dark:text-woot-300 dark:hover:bg-woot-700/60"
+              :title="$t('TRACKING_ASSISTANT_VIEW.TREE_DRAG')"
             >
-              {{ sectionName(block) }}
+              <fluent-icon icon="drag" size="18" />
             </span>
-            <!-- Rótulo mal escrito («[ESTILO»): la sección sigue acá, marcada. -->
-            <span
-              v-if="block.broken"
-              class="px-1 text-xs rounded shrink-0 bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-300"
+            <button
+              type="button"
+              class="flex items-center flex-1 min-w-0 gap-2 py-1 text-left"
+              @click="$emit('editSection', block.index)"
             >
-              {{ $t('TRACKING_ASSISTANT_VIEW.TREE_BROKEN_HEADER') }}
-            </span>
-            <span
-              class="flex-1 min-w-0 text-xs truncate text-slate-500 dark:text-slate-400"
-            >
-              {{
-                lineCount(block)
-                  ? preview(block.body || block.text)
-                  : $t('TRACKING_ASSISTANT_VIEW.TREE_EMPTY')
-              }}
-            </span>
-          </button>
-        </div>
+              <span
+                v-if="issue(`section:${block.index}`)"
+                v-tooltip.right="tip(issueText(`section:${block.index}`))"
+                class="w-2 h-2 rounded-full shrink-0"
+                :class="
+                  issue(`section:${block.index}`) === 'blocking'
+                    ? 'bg-red-500'
+                    : 'bg-amber-500'
+                "
+              />
+              <span
+                class="text-sm font-semibold shrink-0 text-slate-700 dark:text-slate-200"
+              >
+                {{ sectionName(block) }}
+              </span>
+              <!-- Rótulo mal escrito («[ESTILO»): la sección sigue acá, marcada. -->
+              <span
+                v-if="block.broken"
+                class="px-1 text-xs rounded shrink-0 bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-300"
+              >
+                {{ $t('TRACKING_ASSISTANT_VIEW.TREE_BROKEN_HEADER') }}
+              </span>
+              <span
+                class="flex-1 min-w-0 text-xs truncate text-slate-500 dark:text-slate-400"
+              >
+                {{
+                  lineCount(block)
+                    ? preview(block.body || block.text)
+                    : $t('TRACKING_ASSISTANT_VIEW.TREE_EMPTY')
+                }}
+              </span>
+            </button>
+          </div>
+        </template>
       </Draggable>
       <p
         v-if="!sections.length"

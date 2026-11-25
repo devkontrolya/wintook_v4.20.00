@@ -1,9 +1,9 @@
 <script>
-import DatePicker from 'vue2-datepicker';
+import InlineDateTimePicker from 'dashboard/components/ui/InlineDateTimePicker.vue';
 
 export default {
   components: {
-    DatePicker,
+    InlineDateTimePicker,
   },
 
   data() {
@@ -44,14 +44,11 @@ export default {
   <div class="flex flex-col">
     <woot-modal-header :header-title="$t('CONVERSATION.CUSTOM_SNOOZE.TITLE')" />
     <form class="modal-content" @submit.prevent="chooseTime">
-      <DatePicker
-        v-model="snoozeTime"
-        type="datetime"
-        inline
+      <InlineDateTimePicker
+        v-model:value="snoozeTime"
         :lang="lang"
         :disabled-date="disabledDate"
         :disabled-time="disabledTime"
-        :popup-style="{ width: '100%' }"
       />
       <div class="flex flex-row justify-end w-full gap-2 px-0 py-2">
         <woot-button variant="clear" @click.prevent="onClose">

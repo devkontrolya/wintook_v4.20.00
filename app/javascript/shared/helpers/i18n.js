@@ -44,11 +44,39 @@ export const normalizeMessages = messages => {
   return normalizeMessage(messages);
 };
 
+// vue-i18n 8 devolvía con $t('CLAVE') la lista u objeto tal cual cuando la
+// clave no era un texto (p. ej. REPORT.DATE_RANGE, cabeceras de tablas); la 9
+// devuelve la propia clave. Se conserva ese comportamiento: para esas claves
+// se devuelven los mensajes originales (sin normalizar), con respaldo en "en".
+let rawMessages = {};
+const getPath = (obj, key) =>
+  key
+    .split('.')
+    .reduce(
+      (node, part) =>
+        node && typeof node === 'object' ? node[part] : undefined,
+      obj
+    );
+
+export const objectMessage = (key, locale) => {
+  if (typeof key !== 'string') return undefined;
+  const value =
+    getPath(rawMessages[locale], key) ?? getPath(rawMessages.en, key);
+  return value && typeof value === 'object' ? value : undefined;
+};
+
+export const withObjectMessages = (t, getLocale) =>
+  function translate(key, ...rest) {
+    const value = objectMessage(key, getLocale());
+    return value === undefined ? t.call(this, key, ...rest) : value;
+  };
+
 // vue-i18n 9 en modo "legacy": mantiene la API de vue-i18n 8 ($t, $tc,
 // $te, this.$i18n.locale...) que usa todo el código. allowComposition
 // permite además useI18n() en componentes con setup().
-export const createLegacyI18n = (messages, locale = 'en') =>
-  createI18n({
+export const createLegacyI18n = (messages, locale = 'en') => {
+  rawMessages = messages || {};
+  const i18n = createI18n({
     legacy: true,
     allowComposition: true,
     locale,
@@ -56,5 +84,10 @@ export const createLegacyI18n = (messages, locale = 'en') =>
     // Como vue-i18n 8: sin avisos por HTML en los textos.
     warnHtmlInMessage: 'off',
   });
+  // $t de los componentes llama a this.$i18n.t (la instancia global).
+  const { global } = i18n;
+  global.t = withObjectMessages(global.t.bind(global), () => global.locale);
+  return i18n;
+};
 
 export default createLegacyI18n;

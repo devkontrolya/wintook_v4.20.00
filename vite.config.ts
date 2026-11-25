@@ -1,5 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 import { defineConfig } from 'vitest/config';
 import { loadEnv } from 'vite';
 import ruby from 'vite-plugin-ruby';
@@ -82,6 +85,53 @@ const markVue3Mode = (code, id) => {
     ? code.replace(lib.component, m => `compatConfig: { MODE: 3 }, ${m}`)
     : null;
 };
+// Resto de librerías de Vue 3: su import de "vue" se redirige a
+// shared/helpers/vue3LibRuntime.js, que marca en modo Vue 3 los componentes
+// que definen o dibujan.
+const VUE3_LIB_RUNTIME = path.resolve('./app/javascript/shared/helpers/vue3LibRuntime.js');
+const VUE3_LIB_IMPORTER = new RegExp(
+  `/node_modules/(${[
+    'vuedraggable',
+    'vue-multiselect',
+    'vue-datepicker-next',
+    '@ckpack/vue-color',
+    'vue-upload-component',
+    '@fullcalendar/vue3',
+    '@hcaptcha/vue3-hcaptcha',
+    'vue-letter',
+  ]
+    .map(n => n.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
+    .join('|')})/`
+);
+const VUE3_LIB_WRAPPED = [
+  'defineComponent',
+  'h',
+  'createVNode',
+  'createBlock',
+  'resolveComponent',
+  'resolveDynamicComponent',
+];
+const VUE3_LIB_VUE_ID = 'wintook-vue3-lib-vue';
+const vue3LibVueModule = () => {
+  // Nombres exportados por @vue/compat (último "export { ... }" de su build ESM).
+  const esm = fs.readFileSync(
+    path.join(path.dirname(require.resolve('@vue/compat/package.json')), 'dist/vue.esm-bundler.js'),
+    'utf8'
+  );
+  const exportList = [...esm.matchAll(/^export \{([^}]*)\};?$/gm)].pop()[1];
+  const names = exportList
+    .split(',')
+    .map(n => n.trim().split(/\s+as\s+/).pop())
+    .filter(n => n && n !== 'default' && !VUE3_LIB_WRAPPED.includes(n));
+  // Un solo módulo (sin imports propios): con imports encadenados, el
+  // pre-empaquetado de esbuild (code splitting + librerías UMD que hacen
+  // require('vue')) generaba exports rotos.
+  return [
+    fs.readFileSync(VUE3_LIB_RUNTIME, 'utf8'),
+    `export const { ${names.join(', ')} } = Vue;`,
+    'export default Vue.default;',
+  ].join('\n');
+};
 const vue3ModeEsbuildPlugin = {
   name: 'wintook:vue3-mode-libs',
   setup(build) {
@@ -91,11 +141,29 @@ const vue3ModeEsbuildPlugin = {
         loader: 'js',
       }));
     });
+    build.onResolve({ filter: /^vue$/ }, args =>
+      VUE3_LIB_IMPORTER.test(args.importer)
+        ? { path: VUE3_LIB_VUE_ID, namespace: 'wintook' }
+        : undefined
+    );
+    build.onLoad({ filter: /.*/, namespace: 'wintook' }, () => ({
+      contents: vue3LibVueModule(),
+      loader: 'js',
+      resolveDir: path.resolve('.'),
+    }));
   },
 };
 const vue3ModeVitePlugin = () => ({
   name: 'wintook:vue3-mode-libs',
   enforce: 'pre' as const,
+  resolveId(id, importer) {
+    return id === 'vue' && importer && VUE3_LIB_IMPORTER.test(importer)
+      ? `\0${VUE3_LIB_VUE_ID}`
+      : null;
+  },
+  load(id) {
+    return id === `\0${VUE3_LIB_VUE_ID}` ? vue3LibVueModule() : null;
+  },
   transform(code, id) {
     const out = markVue3Mode(code, id.split('?')[0]);
     return out ? { code: out, map: null } : null;
@@ -154,7 +222,11 @@ export default defineConfig(({ mode }) => {
         template: {
           // Etapa 5 (migración a Vue 3): modo de compatibilidad con Vue 2
           // (@vue/compat). Se irá desactivando por componente.
-          compilerOptions: { compatConfig: { MODE: 2 } },
+          compilerOptions: {
+            compatConfig: { MODE: 2 },
+            // <ninja-keys> (barra de comandos) es un web component.
+            isCustomElement: tag => tag === 'ninja-keys',
+          },
           // Como vue-loader 15: las URLs absolutas ("/assets/...", en public/)
           // se dejan tal cual en las plantillas.
           transformAssetUrls: { includeAbsolute: false },

@@ -366,6 +366,7 @@ export default {
             </tr>
           </thead>
           <Draggable
+            item-key="_key"
             v-model="draft"
             tag="tbody"
             handle=".drag-handle"
@@ -373,139 +374,140 @@ export default {
             :animation="150"
             @end="onDragEnd"
           >
-            <tr
-              v-for="(col, index) in draft"
-              :key="col._key"
-              class="border-t border-slate-75 dark:border-slate-700"
-            >
-              <td class="text-center">
-                <span
-                  class="inline-flex text-slate-400 cursor-grab active:cursor-grabbing drag-handle dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300"
-                  :title="$t('CASE_TICKETS.COLUMNS_CFG.REORDER')"
-                >
-                  <fluent-icon icon="drag" size="16" />
-                </span>
-              </td>
-              <td class="text-center">
-                <span
-                  class="inline-flex items-center justify-center w-6 h-6 text-xs font-semibold rounded-full bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
-                  >{{ index + 1 }}</span
-                >
-              </td>
-              <td>
-                <div class="flex items-center gap-2 min-w-0">
+            <template #item="{ element: col, index }">
+              <tr class="border-t border-slate-75 dark:border-slate-700">
+                <td class="text-center">
                   <span
-                    class="flex-shrink-0 w-3 h-3 rounded-full"
-                    :style="{ backgroundColor: col.color }"
-                  />
-                  <span
-                    v-if="col.label"
-                    class="text-sm font-medium truncate text-slate-800 dark:text-slate-100"
-                    >{{ col.label }}</span
+                    class="inline-flex text-slate-400 cursor-grab active:cursor-grabbing drag-handle dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300"
+                    :title="$t('CASE_TICKETS.COLUMNS_CFG.REORDER')"
                   >
-                  <span v-else class="text-sm italic text-slate-400">{{
-                    $t('CASE_TICKETS.COLUMNS_CFG.LABEL_PLACEHOLDER')
+                    <fluent-icon icon="drag" size="16" />
+                  </span>
+                </td>
+                <td class="text-center">
+                  <span
+                    class="inline-flex items-center justify-center w-6 h-6 text-xs font-semibold rounded-full bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                    >{{ index + 1 }}</span
+                  >
+                </td>
+                <td>
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span
+                      class="flex-shrink-0 w-3 h-3 rounded-full"
+                      :style="{ backgroundColor: col.color }"
+                    />
+                    <span
+                      v-if="col.label"
+                      class="text-sm font-medium truncate text-slate-800 dark:text-slate-100"
+                      >{{ col.label }}</span
+                    >
+                    <span v-else class="text-sm italic text-slate-400">{{
+                      $t('CASE_TICKETS.COLUMNS_CFG.LABEL_PLACEHOLDER')
+                    }}</span>
+                  </div>
+                </td>
+                <td>
+                  <div
+                    v-if="(col.statuses || []).length"
+                    class="flex flex-wrap gap-1"
+                  >
+                    <span
+                      v-for="s in col.statuses"
+                      :key="s"
+                      class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                      >{{ statusLabel(s) }}</span
+                    >
+                  </div>
+                  <span v-else class="text-xs text-red-500">{{
+                    $t('CASE_TICKETS.COLUMNS_CFG.NEED_STATES')
                   }}</span>
-                </div>
-              </td>
-              <td>
-                <div
-                  v-if="(col.statuses || []).length"
-                  class="flex flex-wrap gap-1"
-                >
+                </td>
+                <td>
                   <span
-                    v-for="s in col.statuses"
-                    :key="s"
-                    class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
-                    >{{ statusLabel(s) }}</span
+                    v-if="closedOnly(col)"
+                    class="text-xs text-slate-400 dark:text-slate-500"
+                    :title="$t('CASE_TICKETS.COLUMNS_CFG.TASKS.CLOSED_STAGE')"
+                    >—</span
                   >
-                </div>
-                <span v-else class="text-xs text-red-500">{{
-                  $t('CASE_TICKETS.COLUMNS_CFG.NEED_STATES')
-                }}</span>
-              </td>
-              <td>
-                <span
-                  v-if="closedOnly(col)"
-                  class="text-xs text-slate-400 dark:text-slate-500"
-                  :title="$t('CASE_TICKETS.COLUMNS_CFG.TASKS.CLOSED_STAGE')"
-                  >—</span
-                >
-                <woot-button
-                  v-else
-                  size="tiny"
-                  variant="smooth"
-                  color-scheme="secondary"
-                  icon="checkmark-circle"
-                  @click="openTasks(col)"
-                >
-                  {{
-                    $t('CASE_TICKETS.COLUMNS_CFG.TASKS.BUTTON', {
-                      count: col.tasks_count || 0,
-                    })
-                  }}
-                </woot-button>
-                <span
-                  v-if="col.id && !closedOnly(col)"
-                  class="block mt-1 text-[11px]"
-                  :class="{
-                    'text-green-700 dark:text-green-400':
-                      exitKey(col) === 'automatic',
-                    'text-amber-700 dark:text-amber-300':
-                      exitKey(col) === 'suggest',
-                    'text-slate-500 dark:text-slate-400':
-                      exitKey(col) === 'manual',
-                  }"
-                >
-                  {{
-                    $t(`CASE_TICKETS.COLUMNS_CFG.TASKS.EXIT.${exitKey(col)}`, {
-                      count: col.required_count,
-                    })
-                  }}
-                </span>
-                <span
-                  v-for="r in col.rules_in || []"
-                  :key="`in-${r.id}-${r.status}`"
-                  class="block mt-0.5 text-[11px] text-slate-500 dark:text-slate-400"
-                >
-                  {{
-                    $t('CASE_TICKETS.COLUMNS_CFG.TASKS.RULE_IN', {
-                      rule: r.name,
-                    })
-                  }}
-                </span>
-                <span
-                  v-for="w in col.warnings || []"
-                  :key="`warn-${w.id}`"
-                  class="block mt-0.5 text-[11px] font-medium text-red-600 dark:text-red-400"
-                >
-                  {{
-                    $t('CASE_TICKETS.COLUMNS_CFG.TASKS.CONFLICT', {
-                      rule: w.name,
-                    })
-                  }}
-                </span>
-              </td>
-              <td>
-                <div class="flex items-center justify-end gap-1">
                   <woot-button
+                    v-else
                     size="tiny"
-                    variant="clear"
+                    variant="smooth"
                     color-scheme="secondary"
-                    icon="edit"
-                    @click="openEdit(index)"
-                  />
-                  <woot-button
-                    size="tiny"
-                    variant="clear"
-                    color-scheme="alert"
-                    icon="delete"
-                    :title="$t('CASE_TICKETS.COLUMNS_CFG.REMOVE')"
-                    @click="remove(index)"
-                  />
-                </div>
-              </td>
-            </tr>
+                    icon="checkmark-circle"
+                    @click="openTasks(col)"
+                  >
+                    {{
+                      $t('CASE_TICKETS.COLUMNS_CFG.TASKS.BUTTON', {
+                        count: col.tasks_count || 0,
+                      })
+                    }}
+                  </woot-button>
+                  <span
+                    v-if="col.id && !closedOnly(col)"
+                    class="block mt-1 text-[11px]"
+                    :class="{
+                      'text-green-700 dark:text-green-400':
+                        exitKey(col) === 'automatic',
+                      'text-amber-700 dark:text-amber-300':
+                        exitKey(col) === 'suggest',
+                      'text-slate-500 dark:text-slate-400':
+                        exitKey(col) === 'manual',
+                    }"
+                  >
+                    {{
+                      $t(
+                        `CASE_TICKETS.COLUMNS_CFG.TASKS.EXIT.${exitKey(col)}`,
+                        {
+                          count: col.required_count,
+                        }
+                      )
+                    }}
+                  </span>
+                  <span
+                    v-for="r in col.rules_in || []"
+                    :key="`in-${r.id}-${r.status}`"
+                    class="block mt-0.5 text-[11px] text-slate-500 dark:text-slate-400"
+                  >
+                    {{
+                      $t('CASE_TICKETS.COLUMNS_CFG.TASKS.RULE_IN', {
+                        rule: r.name,
+                      })
+                    }}
+                  </span>
+                  <span
+                    v-for="w in col.warnings || []"
+                    :key="`warn-${w.id}`"
+                    class="block mt-0.5 text-[11px] font-medium text-red-600 dark:text-red-400"
+                  >
+                    {{
+                      $t('CASE_TICKETS.COLUMNS_CFG.TASKS.CONFLICT', {
+                        rule: w.name,
+                      })
+                    }}
+                  </span>
+                </td>
+                <td>
+                  <div class="flex items-center justify-end gap-1">
+                    <woot-button
+                      size="tiny"
+                      variant="clear"
+                      color-scheme="secondary"
+                      icon="edit"
+                      @click="openEdit(index)"
+                    />
+                    <woot-button
+                      size="tiny"
+                      variant="clear"
+                      color-scheme="alert"
+                      icon="delete"
+                      :title="$t('CASE_TICKETS.COLUMNS_CFG.REMOVE')"
+                      @click="remove(index)"
+                    />
+                  </div>
+                </td>
+              </tr>
+            </template>
           </Draggable>
         </table>
       </div>

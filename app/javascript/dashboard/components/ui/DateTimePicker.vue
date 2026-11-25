@@ -1,8 +1,9 @@
 <script>
 import addDays from 'date-fns/addDays';
-import DatePicker from 'vue2-datepicker';
+import DatePicker from 'vue-datepicker-next';
+import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 export default {
-  components: { DatePicker },
+  components: { DatePicker: markVue3(DatePicker) },
   props: {
     confirmText: {
       type: String,

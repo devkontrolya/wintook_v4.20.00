@@ -4,6 +4,7 @@ import axios from 'axios';
 // Global Components
 import hljs from 'highlight.js';
 import Multiselect from 'vue-multiselect';
+import { markVue3 } from '../shared/helpers/vue3LibRuntime';
 import VueFormulate from '@braid/vue-formulate';
 import WootSwitch from 'components/ui/Switch';
 import WootWizard from 'components/ui/Wizard';
@@ -70,7 +71,7 @@ Vue.use(VueFormulate, {
 Vue.use(hljs.vuePlugin);
 Vue.use(AnalyticsPlugin);
 
-Vue.component('multiselect', Multiselect);
+Vue.component('multiselect', markVue3(Multiselect));
 Vue.component('woot-switch', WootSwitch);
 Vue.component('woot-wizard', WootWizard);
 Vue.component('fluent-icon', FluentIcon);
@@ -78,7 +79,6 @@ Vue.component('fluent-icon', FluentIcon);
 Vue.directive('resize', resizeDirective);
 Vue.directive('on-clickaway', onClickaway);
 const i18nConfig = createLegacyI18n(i18n);
-
 
 sync(store, router);
 // load common helpers into js

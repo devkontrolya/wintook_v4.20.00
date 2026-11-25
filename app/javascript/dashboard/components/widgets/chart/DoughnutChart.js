@@ -1,4 +1,4 @@
-import { Doughnut } from 'vue-chartjs';
+import { Doughnut } from './generateChart';
 
 const fontFamily =
   'PlusJakarta,-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';

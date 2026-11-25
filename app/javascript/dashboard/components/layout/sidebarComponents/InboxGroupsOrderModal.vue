@@ -58,51 +58,52 @@ export default {
       />
       <div class="flex flex-col gap-4 px-8 pb-6">
         <Draggable
+          :item-key="key => key"
           v-model="draft"
           tag="ol"
           handle=".drag-handle"
           ghost-class="opacity-50"
           class="flex flex-col gap-2 m-0 list-none"
         >
-          <li
-            v-for="(key, index) in draft"
-            :key="key"
-            class="flex items-center gap-2 px-3 py-2 border rounded-lg border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800"
-          >
-            <span
-              class="cursor-move drag-handle text-slate-400 dark:text-slate-500"
-              :title="$t('SIDEBAR.INBOX_GROUPS_MODAL.DRAG')"
+          <template #item="{ element: key, index }">
+            <li
+              class="flex items-center gap-2 px-3 py-2 border rounded-lg border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800"
             >
-              <fluent-icon icon="drag" size="16" />
-            </span>
-            <span class="w-5 text-xs text-right text-slate-400">
-              {{ index + 1 }}
-            </span>
-            <span class="flex-1 text-sm text-slate-700 dark:text-slate-100">
-              {{ groupLabel(key) }}
-              <span class="text-xs text-slate-400 dark:text-slate-500">
-                ({{ countFor(key) }})
+              <span
+                class="cursor-move drag-handle text-slate-400 dark:text-slate-500"
+                :title="$t('SIDEBAR.INBOX_GROUPS_MODAL.DRAG')"
+              >
+                <fluent-icon icon="drag" size="16" />
               </span>
-            </span>
-            <woot-button
-              size="tiny"
-              variant="clear"
-              color-scheme="secondary"
-              icon="chevron-up"
-              :is-disabled="index === 0"
-              :title="$t('SIDEBAR.INBOX_GROUPS_MODAL.UP')"
-              @click="move(index, -1)"
-            />
-            <woot-button
-              size="tiny"
-              variant="clear"
-              color-scheme="secondary"
-              icon="chevron-down"
-              :is-disabled="index === draft.length - 1"
-              :title="$t('SIDEBAR.INBOX_GROUPS_MODAL.DOWN')"
-              @click="move(index, 1)"
-            />
-          </li>
+              <span class="w-5 text-xs text-right text-slate-400">
+                {{ index + 1 }}
+              </span>
+              <span class="flex-1 text-sm text-slate-700 dark:text-slate-100">
+                {{ groupLabel(key) }}
+                <span class="text-xs text-slate-400 dark:text-slate-500">
+                  ({{ countFor(key) }})
+                </span>
+              </span>
+              <woot-button
+                size="tiny"
+                variant="clear"
+                color-scheme="secondary"
+                icon="chevron-up"
+                :is-disabled="index === 0"
+                :title="$t('SIDEBAR.INBOX_GROUPS_MODAL.UP')"
+                @click="move(index, -1)"
+              />
+              <woot-button
+                size="tiny"
+                variant="clear"
+                color-scheme="secondary"
+                icon="chevron-down"
+                :is-disabled="index === draft.length - 1"
+                :title="$t('SIDEBAR.INBOX_GROUPS_MODAL.DOWN')"
+                @click="move(index, 1)"
+              />
+            </li>
+          </template>
         </Draggable>
         <p class="m-0 text-xs text-slate-500 dark:text-slate-400">
           {{ $t('SIDEBAR.INBOX_GROUPS_MODAL.HINT') }}

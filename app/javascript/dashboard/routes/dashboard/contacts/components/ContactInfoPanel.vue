@@ -97,6 +97,7 @@ export default {
     </woot-feature-toggle>
     <!-- FIN @tickets_cases -->
     <Draggable
+      item-key="name"
       :list="contactSidebarItems"
       :disabled="!dragEnabled"
       class="list-group"
@@ -104,12 +105,8 @@ export default {
       @start="dragging = true"
       @end="onDragEnd"
     >
-      <transition-group>
-        <div
-          v-for="element in contactSidebarItems"
-          :key="element.name"
-          class="list-group-item"
-        >
+      <template #item="{ element }">
+        <div class="list-group-item">
           <div v-if="element.name === 'contact_attributes'">
             <AccordionItem
               :title="$t('CONVERSATION_SIDEBAR.ACCORDION.CONTACT_ATTRIBUTES')"
@@ -157,7 +154,7 @@ export default {
             </AccordionItem>
           </div>
         </div>
-      </transition-group>
+      </template>
     </Draggable>
   </div>
 </template>

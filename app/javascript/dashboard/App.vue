@@ -195,4 +195,5 @@ export default {
 @import './assets/scss/app';
 </style>
 
-<style src="vue-multiselect/dist/vue-multiselect.min.css"></style>
+<!-- CSS de vue-multiselect 2.1.6 (mismo aspecto que antes con la versión 3) -->
+<style src="dashboard/assets/vendor/vue-multiselect-2.1.6.min.css"></style>

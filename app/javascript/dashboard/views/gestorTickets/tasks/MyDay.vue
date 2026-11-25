@@ -460,6 +460,7 @@ export default {
               }}
             </p>
             <Draggable
+              item-key="id"
               v-model="plan"
               group="my-day"
               :disabled="readonly"
@@ -472,23 +473,23 @@ export default {
               "
               @change="onPlanChange"
             >
-              <MyDayTaskRow
-                v-for="(row, i) in plan"
-                :key="row.id"
-                :row="row"
-                :rank="base + i + 1"
-                :highlight="i === 0 && page === 1"
-                planned
-                :draggable="!readonly"
-                :readonly="readonly"
-                :completing-id="completingId"
-                @openTask="r => $emit('openTask', r)"
-                @openTicket="r => $emit('openTicket', r)"
-                @complete="r => $emit('complete', r)"
-                @postpone="r => $emit('postpone', r)"
-                @history="r => $emit('history', r)"
-                @unpin="unpin"
-              />
+              <template #item="{ element: row, index: i }">
+                <MyDayTaskRow
+                  :row="row"
+                  :rank="base + i + 1"
+                  :highlight="i === 0 && page === 1"
+                  planned
+                  :draggable="!readonly"
+                  :readonly="readonly"
+                  :completing-id="completingId"
+                  @openTask="r => $emit('openTask', r)"
+                  @openTicket="r => $emit('openTicket', r)"
+                  @complete="r => $emit('complete', r)"
+                  @postpone="r => $emit('postpone', r)"
+                  @history="r => $emit('history', r)"
+                  @unpin="unpin"
+                />
+              </template>
             </Draggable>
           </div>
         </div>
@@ -501,6 +502,7 @@ export default {
             {{ $t('CASE_TICKETS.TASKS.MY_DAY.SUGGESTED') }}
           </h2>
           <Draggable
+            item-key="id"
             v-model="suggested"
             :group="{ name: 'my-day', pull: true, put: true }"
             :sort="false"
@@ -508,21 +510,21 @@ export default {
             handle=".my-day-handle"
             class="flex flex-col gap-2"
           >
-            <MyDayTaskRow
-              v-for="(row, i) in suggested"
-              :key="row.id"
-              :row="row"
-              :rank="suggestedOffset + i + 1"
-              :draggable="!readonly"
-              :readonly="readonly"
-              :completing-id="completingId"
-              @openTask="r => $emit('openTask', r)"
-              @openTicket="r => $emit('openTicket', r)"
-              @complete="r => $emit('complete', r)"
-              @postpone="r => $emit('postpone', r)"
-              @history="r => $emit('history', r)"
-              @pin="pin"
-            />
+            <template #item="{ element: row, index: i }">
+              <MyDayTaskRow
+                :row="row"
+                :rank="suggestedOffset + i + 1"
+                :draggable="!readonly"
+                :readonly="readonly"
+                :completing-id="completingId"
+                @openTask="r => $emit('openTask', r)"
+                @openTicket="r => $emit('openTicket', r)"
+                @complete="r => $emit('complete', r)"
+                @postpone="r => $emit('postpone', r)"
+                @history="r => $emit('history', r)"
+                @pin="pin"
+              />
+            </template>
           </Draggable>
         </div>
       </template>

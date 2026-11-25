@@ -1,4 +1,4 @@
-import { Bar } from 'vue-chartjs';
+import { Bar } from './generateChart';
 
 const fontFamily =
   'PlusJakarta,-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';

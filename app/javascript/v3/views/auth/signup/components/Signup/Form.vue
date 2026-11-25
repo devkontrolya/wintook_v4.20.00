@@ -5,7 +5,8 @@ import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import { useGlobalConfig } from 'shared/composables/useGlobalConfig';
 import { DEFAULT_REDIRECT_URL } from 'dashboard/constants/globals';
-import VueHcaptcha from '@hcaptcha/vue-hcaptcha';
+import VueHcaptcha from '@hcaptcha/vue3-hcaptcha';
+import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 import FormInput from '../../../../../components/Form/Input.vue';
 import SubmitButton from '../../../../../components/Button/SubmitButton.vue';
 import { isValidPassword } from 'shared/helpers/Validators';
@@ -18,7 +19,7 @@ export default {
     FormInput,
     GoogleOAuthButton,
     SubmitButton,
-    VueHcaptcha,
+    VueHcaptcha: markVue3(VueHcaptcha),
   },
   setup() {
     const { useInstallationName } = useGlobalConfig();

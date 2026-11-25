@@ -1,9 +1,10 @@
 <script>
-import { Chrome } from 'vue-color';
+import { Chrome } from '@ckpack/vue-color';
+import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 
 export default {
   components: {
-    Chrome,
+    Chrome: markVue3(Chrome),
   },
   props: {
     value: {
@@ -43,9 +44,9 @@ export default {
       v-if="isPickerOpen"
       v-on-clickaway="closeTogglePicker"
       disable-alpha
-      :value="value"
+      :model-value="value"
       class="colorpicker--chrome"
-      @input="updateColor"
+      @update:model-value="updateColor"
     />
   </div>
 </template>

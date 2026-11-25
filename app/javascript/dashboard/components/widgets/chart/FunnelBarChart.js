@@ -1,7 +1,7 @@
 // proyecto@metricas_casos — barras horizontales CON ejes/grillas visibles (a
 // diferencia de HorizontalBarChart.js, pensado para un mini-progreso apilado sin
 // ejes). Acá cada barra es una etapa del embudo y el eje X importa (cuenta real).
-import { HorizontalBar } from 'vue-chartjs';
+import { HorizontalBar } from './generateChart';
 
 const fontFamily =
   'PlusJakarta,-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
