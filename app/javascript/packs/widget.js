@@ -1,7 +1,7 @@
-import Vue, { createApp } from 'vue';
+import Vue, { createApp, defineAsyncComponent } from 'vue';
 import { createLegacyI18n } from '../shared/helpers/i18n';
 import VueDOMPurifyHTML from 'vue-dompurify-html';
-import VueFormulate from '@braid/vue-formulate';
+import Formulate from 'shared/components/formulate';
 import store from '../widget/store';
 import App from '../widget/App.vue';
 import ActionCableConnector from '../widget/helpers/actionCable';
@@ -14,15 +14,16 @@ import router from '../widget/router';
 import { directive as onClickaway } from 'vue3-click-away';
 import { emitter } from 'shared/helpers/mitt';
 import { domPurifyConfig } from '../shared/helpers/HTMLSanitizer';
-const PhoneInput = () => import('../widget/components/Form/PhoneInput');
-
+const PhoneInput = defineAsyncComponent(() =>
+  import('../widget/components/Form/PhoneInput.vue')
+);
 
 Vue.use(VueDOMPurifyHTML, domPurifyConfig);
 Vue.directive('on-clickaway', onClickaway);
 
 const i18nConfig = createLegacyI18n(i18n);
 
-Vue.use(VueFormulate, {
+const formulateOptions = {
   library: {
     phoneInput: {
       classification: 'number',
@@ -40,7 +41,7 @@ Vue.use(VueFormulate, {
     outer: 'mb-2 wrapper',
     error: 'text-red-400 mt-2 text-xs leading-3 font-medium',
   },
-});
+};
 // Event Bus
 Vue.prototype.$emitter = emitter;
 
@@ -57,6 +58,8 @@ window.onload = () => {
   app.use(router);
   app.use(store);
   app.use(i18nConfig);
+  // Formularios (antes @braid/vue-formulate): mismos <FormulateForm>/<FormulateInput>.
+  app.use(Formulate, formulateOptions);
   window.WOOT_WIDGET = app.mount('#app');
 
   window.actionCable = new ActionCableConnector(

@@ -5,7 +5,7 @@ import axios from 'axios';
 import hljs from 'highlight.js';
 import Multiselect from 'vue-multiselect';
 import { markVue3 } from '../shared/helpers/vue3LibRuntime';
-import VueFormulate from '@braid/vue-formulate';
+import Formulate from 'shared/components/formulate';
 import WootSwitch from 'components/ui/Switch';
 import WootWizard from 'components/ui/Wizard';
 import { sync } from 'vuex-router-sync';
@@ -63,11 +63,6 @@ if (window.errorLoggingConfig) {
 
 Vue.use(VueDOMPurifyHTML, domPurifyConfig);
 Vue.use(WootUiKit);
-Vue.use(VueFormulate, {
-  rules: {
-    JSON: ({ value }) => isJSONValid(value),
-  },
-});
 Vue.use(hljs.vuePlugin);
 Vue.use(AnalyticsPlugin);
 
@@ -105,6 +100,12 @@ window.onload = () => {
   app.use(router);
   app.use(store);
   app.use(i18nConfig);
+  // Formularios (antes @braid/vue-formulate): mismos <FormulateForm>/<FormulateInput>.
+  app.use(Formulate, {
+    rules: {
+      JSON: ({ value }) => isJSONValid(value),
+    },
+  });
   // Tooltips (antes v-tooltip 2): mismo uso de v-tooltip / .top / .left...
   app.use(FloatingVue, {
     themes: {

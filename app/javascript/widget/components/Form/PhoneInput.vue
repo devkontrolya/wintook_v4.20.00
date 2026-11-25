@@ -1,7 +1,6 @@
 <script>
 import countries from 'shared/constants/countries.js';
 import FluentIcon from 'shared/components/FluentIcon/Index.vue';
-import FormulateInputMixin from '@braid/vue-formulate/src/FormulateInputMixin';
 import { useDarkMode } from 'widget/composables/useDarkMode';
 import {
   getActiveCountryCode,
@@ -12,8 +11,12 @@ export default {
   components: {
     FluentIcon,
   },
-  mixins: [FormulateInputMixin],
   props: {
+    // Contexto del campo (shared/components/formulate): model, blurHandler...
+    context: {
+      type: Object,
+      required: true,
+    },
     placeholder: {
       type: String,
       default: '',
@@ -126,7 +129,7 @@ export default {
     setContextValue(code) {
       // This function is used to set the context value.
       // The context value is used to set the value of the phone number field in the pre-chat form.
-      this.context.model = `${code}${this.phoneNumber}`;
+      this.context.setModel(`${code}${this.phoneNumber}`);
     },
     dynamicallySetCountryCode(value) {
       // This function is used to set the country code dynamically.
