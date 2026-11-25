@@ -1,32 +1,26 @@
-import { computed, getCurrentInstance } from 'vue';
-import Vue from 'vue';
-import VueI18n from 'vue-i18n';
+import { useI18n as useVueI18n } from 'vue-i18n';
 
-let i18nInstance = VueI18n;
-
+// Misma API que antes (locale, t, tc, d, te, n) para los componentes que la
+// usan, sobre el useI18n de vue-i18n 9 (instancia global, allowComposition).
+// En Vue 3 setup() corre antes de beforeCreate, donde vue-i18n asigna $i18n,
+// así que aquí no se puede usar this.$i18n / vm.$t.
 export function useI18n() {
-  if (!i18nInstance) throw new Error('vue-i18n not initialized');
+  const composer = useVueI18n({ useScope: 'global' });
 
-  const i18n = i18nInstance;
-
-  const instance = getCurrentInstance();
-  const vm = instance?.proxy || instance || new Vue({});
-
-  const locale = computed({
-    get() {
-      return i18n.locale;
-    },
-    set(v) {
-      i18n.locale = v;
-    },
-  });
+  // tc(key, n) / tc(key, n, valores) de vue-i18n 8 -> t con plural en la 9.
+  const tc = (key, choice, values) => {
+    if (typeof choice !== 'number') return composer.t(key, choice ?? {});
+    return values === undefined
+      ? composer.t(key, choice)
+      : composer.t(key, { ...values }, choice);
+  };
 
   return {
-    locale,
-    t: vm.$t.bind(vm),
-    tc: vm.$tc.bind(vm),
-    d: vm.$d.bind(vm),
-    te: vm.$te.bind(vm),
-    n: vm.$n.bind(vm),
+    locale: composer.locale,
+    t: composer.t,
+    tc,
+    d: composer.d,
+    te: composer.te,
+    n: composer.n,
   };
 }

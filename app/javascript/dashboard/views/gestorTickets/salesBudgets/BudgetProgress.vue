@@ -262,9 +262,8 @@ export default {
             </tr>
           </thead>
           <tbody>
-            <template v-for="seller in sellers">
+            <template v-for="seller in sellers" :key="sellerKey(seller)">
               <tr
-                :key="sellerKey(seller)"
                 class="border-b cursor-pointer border-slate-50 dark:border-slate-700/60 hover:bg-slate-25 dark:hover:bg-slate-700/40"
                 @click="toggle(sellerKey(seller))"
               >

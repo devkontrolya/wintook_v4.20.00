@@ -207,6 +207,10 @@ module.exports = {
     'vue/component-definition-name-casing': 'off',
     'vue/singleline-html-element-content-newline': 'off',
     'import/extensions': ['off'],
+    // Vue 3: la key de un <template v-for> va en el <template>, no en los
+    // hijos (la regla de Vue 2 exige lo contrario).
+    'vue/no-v-for-template-key': 'off',
+    'vue/no-v-for-template-key-on-child': 'error',
     'no-console': 'error',
   },
   env: {

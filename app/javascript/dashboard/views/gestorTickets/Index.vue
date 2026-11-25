@@ -67,9 +67,8 @@
                 v-if="activeView"
                 class="my-1 border-t border-slate-100 dark:border-slate-700"
               />
-              <template v-for="group in viewGroups">
+              <template v-for="group in viewGroups" :key="`h-${group.key}`">
                 <p
-                  :key="`h-${group.key}`"
                   class="px-4 pt-2 pb-1 m-0 text-[11px] font-semibold tracking-wide uppercase text-slate-400 dark:text-slate-500"
                 >
                   {{ group.label }}
@@ -434,7 +433,7 @@
 <!-- eslint-disable vue/block-order -- legacy file has <template> before
      <script>; reordering is a large unrelated diff, left for a dedicated
      cleanup instead of bundling it into an unrelated change. -->
-<script>
+<script lang="jsx">
 import { mapGetters } from 'vuex';
 import { VeTable } from 'vue-easytable';
 import { useAlert } from 'dashboard/composables';
@@ -867,8 +866,8 @@ export default {
             <input
               type="checkbox"
               class="!mb-0 align-middle"
-              domPropsChecked={this.allSelected}
-              domPropsIndeterminate={this.someSelected}
+              checked={this.allSelected}
+              indeterminate={this.someSelected}
               onClick={e => e.stopPropagation()}
               onChange={() => this.toggleSelectAll()}
             />
@@ -878,7 +877,7 @@ export default {
               <input
                 type="checkbox"
                 class="!mb-0 align-middle"
-                domPropsChecked={this.isSelected(row.id)}
+                checked={this.isSelected(row.id)}
                 onChange={() => this.toggleSelect(row.id)}
               />
             </div>

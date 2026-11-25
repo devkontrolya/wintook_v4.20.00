@@ -209,7 +209,7 @@ export default {
 
 <!-- eslint-disable vue/no-mutating-props -->
 <template>
-  <woot-modal :show.sync="show" :on-close="onCancel">
+  <woot-modal :show="show" :on-close="onCancel">
     <div class="flex flex-col h-auto overflow-auto">
       <!-- STEP 1: Select contact -->
       <div v-if="currentStep === 'select_contact'">

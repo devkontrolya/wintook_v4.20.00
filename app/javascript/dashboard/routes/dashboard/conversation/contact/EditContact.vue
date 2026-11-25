@@ -228,7 +228,7 @@ export default {
 
     <!-- Modal principal del componente -->
     <woot-modal 
-      :show.sync="show" 
+      :show="show" 
       :on-close="handleModalClose" 
       modal-type="right-aligned"
       size="wide"

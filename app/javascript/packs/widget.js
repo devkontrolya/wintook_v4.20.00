@@ -1,5 +1,5 @@
-import Vue from 'vue';
-import VueI18n from 'vue-i18n';
+import Vue, { createApp } from 'vue';
+import { createLegacyI18n } from '../shared/helpers/i18n';
 import VueDOMPurifyHTML from 'vue-dompurify-html';
 import VueFormulate from '@braid/vue-formulate';
 import store from '../widget/store';
@@ -11,20 +11,17 @@ import {
   isPhoneNumberValidWithDialCode,
 } from 'shared/helpers/Validators';
 import router from '../widget/router';
-import { directive as onClickaway } from 'vue-clickaway';
+import { directive as onClickaway } from 'vue3-click-away';
 import { emitter } from 'shared/helpers/mitt';
 import { domPurifyConfig } from '../shared/helpers/HTMLSanitizer';
 const PhoneInput = () => import('../widget/components/Form/PhoneInput');
 
-Vue.use(VueI18n);
 
 Vue.use(VueDOMPurifyHTML, domPurifyConfig);
 Vue.directive('on-clickaway', onClickaway);
 
-const i18nConfig = new VueI18n({
-  locale: 'en',
-  messages: i18n,
-});
+const i18nConfig = createLegacyI18n(i18n);
+
 Vue.use(VueFormulate, {
   library: {
     phoneInput: {
@@ -50,12 +47,17 @@ Vue.prototype.$emitter = emitter;
 Vue.config.productionTip = false;
 
 window.onload = () => {
-  window.WOOT_WIDGET = new Vue({
-    router,
-    store,
-    i18n: i18nConfig,
-    render: h => h(App),
-  }).$mount('#app');
+  const app = createApp(App);
+  // Como Vue 2: un error al renderizar un componente se registra en la
+  // consola y no tumba el resto de la página (Vue 3 en dev lo relanza).
+  app.config.errorHandler = (err, vm, info) => {
+    // eslint-disable-next-line no-console
+    console.error(err, info);
+  };
+  app.use(router);
+  app.use(store);
+  app.use(i18nConfig);
+  window.WOOT_WIDGET = app.mount('#app');
 
   window.actionCable = new ActionCableConnector(
     window.WOOT_WIDGET,

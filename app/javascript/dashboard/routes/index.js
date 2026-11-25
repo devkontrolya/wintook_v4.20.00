@@ -1,4 +1,4 @@
-import VueRouter from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 
 import { frontendURL } from '../helper/URLHelper';
 import dashboard from './dashboard/dashboard.routes';
@@ -6,10 +6,14 @@ import store from '../store';
 import { validateLoggedInRoutes } from '../helper/routeHelpers';
 import AnalyticsHelper from '../helper/AnalyticsHelper';
 import { buildPermissionsFromRouter } from '../helper/permissionsHelper';
+import { withVue2RelativeRedirects } from '../helper/vue2RouteCompat';
 
 const routes = [...dashboard.routes];
 
-export const router = new VueRouter({ mode: 'history', routes });
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: withVue2RelativeRedirects(routes),
+});
 export const routesWithPermissions = buildPermissionsFromRouter(routes);
 
 // @tickets_cases — al ENTRAR a la app (iniciar sesión o abrirla, no al navegar

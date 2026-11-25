@@ -4,7 +4,7 @@
   Chatwoot (vue-easytable) + paginado inferior y estado como toggle, en lugar de
   la lista de tarjetas. El modal de alta/edición se conserva íntegro.
 -->
-<script>
+<script lang="jsx">
 import { mapGetters } from 'vuex';
 import { VeTable } from 'vue-easytable';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';

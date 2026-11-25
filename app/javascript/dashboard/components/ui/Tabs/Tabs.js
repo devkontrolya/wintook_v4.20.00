@@ -1,3 +1,5 @@
+import { Fragment, cloneVNode } from 'vue';
+
 export default {
   name: 'WootTabs',
   props: {
@@ -16,7 +18,7 @@ export default {
   created() {
     window.addEventListener('resize', this.computeScrollWidth);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('resize', this.computeScrollWidth);
   },
   mounted() {
@@ -60,17 +62,24 @@ export default {
     },
   },
   render(createElement) {
-    const Tabs = this.$slots.default
-      .filter(
-        node =>
-          node.componentOptions &&
-          node.componentOptions.tag === 'woot-tabs-item'
-      )
-      .map((node, index) => {
-        const data = node.componentOptions.propsData;
-        data.index = index;
-        return node;
+    // Vue 3: el slot es una función y un v-for llega como Fragment; los
+    // woot-tabs-item se reconocen por el nombre del componente y reciben su
+    // índice clonando el vnode (antes se mutaba componentOptions.propsData).
+    const slot = this.$slots.default;
+    const nodes = (typeof slot === 'function' ? slot() : slot) || [];
+    const flat = [];
+    const walk = list =>
+      list.forEach(node => {
+        if (!node) return;
+        if (Array.isArray(node)) walk(node);
+        else if (node.type === Fragment && Array.isArray(node.children))
+          walk(node.children);
+        else flat.push(node);
       });
+    walk(nodes);
+    const Tabs = flat
+      .filter(node => node.type && node.type.name === 'WootTabsItem')
+      .map((node, index) => cloneVNode(node, { index }));
     const leftButton = this.createScrollButton(createElement, 'left');
     const rightButton = this.createScrollButton(createElement, 'right');
     return (

@@ -93,10 +93,12 @@ export default {
         <ul class="pl-5 mb-2 list-disc text-slate-700 dark:text-slate-200">
           <li v-if="usage.agents.length">
             {{ $t('WHATSAPP_TEMPLATE_DELETE.AGENTS') }}
-            <template v-for="(agente, i) in usage.agents">
-              <span v-if="i" :key="`s-${agente.id}`">, </span>
+            <template
+              v-for="(agente, i) in usage.agents"
+              :key="`s-${agente.id}`"
+            >
+              <span v-if="i">, </span>
               <router-link
-                :key="`a-${agente.id}`"
                 class="underline"
                 :to="{
                   name: 'contact_trackings_agent',
@@ -116,10 +118,12 @@ export default {
           </li>
           <li v-if="usage.campaigns.length">
             {{ $t('WHATSAPP_TEMPLATE_DELETE.CAMPAIGNS') }}
-            <template v-for="(campana, i) in usage.campaigns">
-              <span v-if="i" :key="`c-${campana.id}`">, </span>
+            <template
+              v-for="(campana, i) in usage.campaigns"
+              :key="`c-${campana.id}`"
+            >
+              <span v-if="i">, </span>
               <router-link
-                :key="`d-${campana.id}`"
                 class="underline"
                 :to="{
                   name: 'contact_trackings_campaign_detail',

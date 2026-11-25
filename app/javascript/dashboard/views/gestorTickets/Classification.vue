@@ -5,7 +5,7 @@
   de las listas de tarjetas. Las categorías se aplanan (padre + subcategorías) en
   una sola tabla con sangría, para conservar el look de tabla sobre un árbol.
 -->
-<script>
+<script lang="jsx">
 import { mapGetters } from 'vuex';
 import { VeTable } from 'vue-easytable';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';

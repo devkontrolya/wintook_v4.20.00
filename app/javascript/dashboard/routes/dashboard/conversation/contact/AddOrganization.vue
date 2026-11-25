@@ -1,4 +1,4 @@
-<script>
+<script lang="jsx">
 // import ScheduleMessagesForm from './ScheduleMessagesForm.vue';
 import { VeTable } from "vue-easytable";
 import { mapGetters } from "vuex";
@@ -121,7 +121,7 @@ export default {
 <!-- app/javascript/dashboard/routes/dashboard/conversation/contact/AddOrganization.vue -->
 <!-- eslint-disable vue/no-mutating-props -->
 <template>
-  <woot-modal :show.sync="showOrganization" :on-close="onClose">
+  <woot-modal :show="showOrganization" :on-close="onClose">
     <div class="flex flex-col h-auto overflow-auto">
       <woot-modal-header :header-title="'Lista de Organizaciones'"
         :header-content="'Lista de organizaciones para asignación al contacto.'" />

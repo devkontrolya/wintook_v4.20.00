@@ -37,31 +37,27 @@ export default {
       <p v-if="!blocks.length" class="m-0 text-xs italic text-slate-500">
         {{ $t('CAMPAIGNS2.EMAIL.AI_PREVIEW') }}
       </p>
-      <template v-for="(block, i) in blocks">
+      <template v-for="(block, i) in blocks" :key="i">
         <h3
           v-if="block.type === 'heading'"
-          :key="i"
           class="m-0 text-base font-semibold"
         >
           {{ fill(block.text) }}
         </h3>
         <p
           v-else-if="block.type === 'text'"
-          :key="i"
           class="m-0 whitespace-pre-line"
         >
           {{ fill(block.text) }}
         </p>
         <span
           v-else-if="block.type === 'button'"
-          :key="i"
           class="self-start px-4 py-2 text-sm font-medium text-white rounded-md bg-woot-500"
         >
           {{ block.text }}
         </span>
         <img
           v-else-if="block.type === 'image' && block.url"
-          :key="i"
           :src="block.url"
           :alt="block.text"
           class="max-w-full rounded-md"

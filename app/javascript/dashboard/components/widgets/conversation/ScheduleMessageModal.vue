@@ -1,7 +1,7 @@
 <!-- Proyecto: DEV0001 -->
 <!-- app/javascript/dashboard/components/widgets/conversation/ -->
 <template>
-  <woot-modal :show.sync="show" :on-close="onClose" size="medium">
+  <woot-modal :show="show" :on-close="onClose" size="medium">
     <div class="flex flex-col h-auto overflow-auto max-w-none">
       <woot-modal-header :header-title="$t('CONVERSATION.SCHEDULE_MESSAGE.TITLE')"
         :header-content="$t('CONVERSATION.SCHEDULE_MESSAGE.DESC')" />
@@ -331,7 +331,7 @@
   </woot-modal>
 </template>
 
-<script>
+<script lang="jsx">
 import { useVuelidate } from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
 import { useAlert } from 'dashboard/composables';

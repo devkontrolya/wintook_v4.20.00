@@ -254,7 +254,7 @@ export default {
     />
 
     <woot-modal
-      :show.sync="show"
+      :show="show"
       :on-close="onCancel"
       modal-type="right-aligned"
       size="wide"

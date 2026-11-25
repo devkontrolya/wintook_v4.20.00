@@ -3,8 +3,8 @@ import path from 'path';
 import { defineConfig } from 'vitest/config';
 import { loadEnv } from 'vite';
 import ruby from 'vite-plugin-ruby';
-import Vue2 from '@vitejs/plugin-vue2';
-import Vue2Jsx from '@vitejs/plugin-vue2-jsx';
+import Vue from '@vitejs/plugin-vue';
+import VueJsx from '@vitejs/plugin-vue-jsx';
 
 const isVitest = !!process.env.VITEST;
 
@@ -60,52 +60,47 @@ const scanJsxPlugin = {
   },
 };
 
-// JSX de Vue 2 como lo hacía webpack (babel-plugin-transform-vue-jsx sobre
-// todo el JS): hay JSX dentro de <script> de varios .vue (columnas de
-// vue-easytable) y en ui/Tabs/Tabs.js. Se reutiliza @vitejs/plugin-vue2-jsx
-// pero solo sobre el JS ya compilado del .vue (id sin query) o .jsx/.tsx,
-// nunca sobre bloques <style>/<template>.
-function vue2JsxLikeWebpack() {
-  // Mismo alcance que babel-plugin-transform-vue-jsx: JSX -> h() (con h
-  // inyectado en métodos), sin las reescrituras de composition API ni
-  // sugars de v-model/v-on/functional del preset moderno.
-  const base = Vue2Jsx({
-    include: /.*/,
-    compositionAPI: false,
-    functional: false,
-    vModel: false,
-    vOn: false,
-  } as any);
-  // Solo archivos cuyo código fuente original tiene JSX.
-  const JSX_SRC_RE = /(?:\(|return|=>|^)\s*<[A-Za-z][\w.-]*[\s>/]/m;
-  const cache = new Map<string, boolean>();
-  const hasJsx = (file: string) => {
-    if (!cache.has(file)) {
-      let src = '';
-      try { src = fs.readFileSync(file, 'utf8'); } catch (e) { /* virtual */ }
-      const code = file.endsWith('.vue')
-        ? [...src.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n')
-        : src;
-      cache.set(file, JSX_SRC_RE.test(code));
-    }
-    return cache.get(file);
-  };
-  const baseTransform = base.transform as any;
-  return {
-    ...base,
-    name: 'wintook:vue2-jsx',
-    transform(this: any, code: string, id: string, opt: any) {
-      if (id.includes('/node_modules/') || id.includes('?')) return null;
-      if (!/\.(vue|js|jsx|tsx)$/.test(id)) return null;
-      if (!/\.[jt]sx$/.test(id) && !hasJsx(id)) return null;
-      return baseTransform.call(this, code, id, opt);
-    },
-    handleHotUpdate(ctx: any) {
-      cache.delete(ctx.file);
-      return (base as any).handleHotUpdate?.(ctx);
-    },
-  };
-}
+// JSX (Vue 3): los .vue con JSX declaran <script lang="jsx"> y los procesa
+// @vitejs/plugin-vue-jsx directamente (id "...vue?vue&type=script&lang.jsx").
+// Además ui/Tabs/Tabs.js es un .js con JSX, que se incluye explícitamente.
+const vueJsx = () =>
+  VueJsx({ include: [/\.[jt]sx$/, /dashboard\/components\/ui\/Tabs\/Tabs\.js$/] });
+
+// Librerías nativas de Vue 3 cuyos componentes deben ejecutarse en modo Vue 3
+// aunque la app use @vue/compat (si no, sus slots/render se tratan como de
+// Vue 2 y fallan). Se inyecta compatConfig: { MODE: 3 } en sus definiciones
+// tanto al pre-empaquetar dependencias (esbuild) como en el build (rollup).
+const VUE3_NATIVE_LIBS = [
+  {
+    file: /node_modules\/(\.pnpm\/[^/]+\/node_modules\/)?floating-vue\/dist\/floating-vue\.mjs$/,
+    component: /\bname: "(V[A-Za-z]+|ResizeObserver)",/g,
+  },
+];
+const markVue3Mode = (code, id) => {
+  const lib = VUE3_NATIVE_LIBS.find(l => l.file.test(id));
+  return lib
+    ? code.replace(lib.component, m => `compatConfig: { MODE: 3 }, ${m}`)
+    : null;
+};
+const vue3ModeEsbuildPlugin = {
+  name: 'wintook:vue3-mode-libs',
+  setup(build) {
+    VUE3_NATIVE_LIBS.forEach(lib => {
+      build.onLoad({ filter: lib.file }, async args => ({
+        contents: markVue3Mode(await fs.promises.readFile(args.path, 'utf8'), args.path),
+        loader: 'js',
+      }));
+    });
+  },
+};
+const vue3ModeVitePlugin = () => ({
+  name: 'wintook:vue3-mode-libs',
+  enforce: 'pre' as const,
+  transform(code, id) {
+    const out = markVue3Mode(code, id.split('?')[0]);
+    return out ? { code: out, map: null } : null;
+  },
+});
 
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env };
@@ -143,29 +138,29 @@ export default defineConfig(({ mode }) => {
       // Rutas relativas a la raíz de Vite, que vite-plugin-ruby fija en
       // app/javascript (sourceCodeDir).
       entries: ['**/*.{js,vue}', '!**/*.{spec,stories}.js', '!**/specs/**'],
-      esbuildOptions: { plugins: [scanJsxPlugin] },
-      // Dependencias que el escaneo no detecta (imports de efecto y el helper
-      // que inyecta la transformación JSX).
+      esbuildOptions: { plugins: [scanJsxPlugin, vue3ModeEsbuildPlugin] },
+      // Dependencias que el escaneo no detecta (imports de efecto).
       include: [
         '@chatwoot/ninja-keys',
         '@fullcalendar/core/vdom',
-        '@vue/babel-helper-vue-jsx-merge-props',
         'videojs-record/dist/videojs.record.js',
         'videojs-wavesurfer/dist/videojs.wavesurfer.js',
       ],
     },
     plugins: [
       ...(isVitest ? [] : [ruby()]),
-      // Como vue-loader 15: las URLs absolutas ("/assets/...", en public/)
-      // se dejan tal cual en las plantillas.
-      Vue2({
+      vue3ModeVitePlugin(),
+      Vue({
         template: {
-          // base: undefined -> en desarrollo también se resuelven como import
-          // ("~dashboard/...", "./img.png"), igual que vue-loader y que el build.
-          transformAssetUrlsOptions: { includeAbsolute: false, base: undefined },
+          // Etapa 5 (migración a Vue 3): modo de compatibilidad con Vue 2
+          // (@vue/compat). Se irá desactivando por componente.
+          compilerOptions: { compatConfig: { MODE: 2 } },
+          // Como vue-loader 15: las URLs absolutas ("/assets/...", en public/)
+          // se dejan tal cual en las plantillas.
+          transformAssetUrls: { includeAbsolute: false },
         },
       }),
-      vue2JsxLikeWebpack(),
+      vueJsx(),
     ],
     define: isVitest
       ? {}
@@ -202,11 +197,8 @@ export default defineConfig(({ mode }) => {
       // Webpack resolvía imports sin extensión .vue; Vite necesita saberlo.
       extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json', '.vue'],
       alias: [
-        // Build completo de Vue 2 (con compilador de plantillas), como
-        // el alias vue$ -> vue/dist/vue.common.js de webpack.
-        ...(isVitest
-          ? []
-          : [{ find: /^vue$/, replacement: 'vue/dist/vue.esm.js' }]),
+        // Vue 3 en modo compatibilidad (build con compilador de plantillas).
+        ...(isVitest ? [] : [{ find: /^vue$/, replacement: '@vue/compat' }]),
         // Imports SCSS estilo webpack: @import '~dashboard/...' (carpetas
         // propias) y '~paquete/...' (node_modules).
         ...Object.entries(folderAliases).map(([find, replacement]) => ({

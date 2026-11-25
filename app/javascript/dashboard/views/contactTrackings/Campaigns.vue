@@ -1,4 +1,4 @@
-<script>
+<script lang="jsx">
 // ================================================================================
 // @campanas_vendedor — Campañas de seguimiento (Dashboard de Seguimientos)
 // Entra a la tabla de campañas; "+ Agregar campaña" abre el formulario (con el preview
@@ -190,15 +190,13 @@ export default {
             const mode = row.mode || 'batch';
             const tooltip = {
               content: this.$t(`TRACKING_CAMPAIGNS_VIEW.MODE_HINT.${mode}`),
-              classes: 'max-w-xs',
-            };
-            // Un solo spread (sin más atributos): el plugin de JSX no mezcla props.
-            const attrs = {
-              class: 'border-b border-dotted border-slate-400 cursor-help',
-              directives: [{ name: 'tooltip', value: tooltip }],
+              popperClass: 'max-w-xs',
             };
             return (
-              <span {...attrs}>
+              <span
+                class="border-b border-dotted border-slate-400 cursor-help"
+                v-tooltip={tooltip}
+              >
                 {this.$t(`TRACKING_CAMPAIGNS_VIEW.MODE.${mode}`)}
               </span>
             );

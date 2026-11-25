@@ -1,4 +1,4 @@
-<script>
+<script lang="jsx">
 import { mapGetters } from 'vuex';
 import { VeTable } from 'vue-easytable';
 import { getCountryFlag } from 'dashboard/helper/flag';

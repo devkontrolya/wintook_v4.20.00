@@ -4,7 +4,7 @@
   (vue-easytable) + paginado inferior, con el resumen SI/ENTONCES en celdas; el
   builder visual (modal) se conserva. Tailwind + dark mode.
 -->
-<script>
+<script lang="jsx">
 import { mapGetters } from 'vuex';
 import { VeTable } from 'vue-easytable';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';

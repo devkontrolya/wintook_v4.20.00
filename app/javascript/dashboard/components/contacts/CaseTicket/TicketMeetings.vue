@@ -6,9 +6,9 @@
   F2 no habla con Google: toda reunión vive `local_only` hasta que F3 encienda el
   espejo. Por eso la columna de sincronización avisa en vez de prometer.
 -->
-<script>
+<script lang="jsx">
 import { VeTable } from 'vue-easytable';
-import { mixin as clickaway } from 'vue-clickaway';
+import { mixin as clickaway } from 'vue3-click-away';
 import CaseMeetingsAPI from 'dashboard/api/caseMeetings';
 import TaskReportModal from 'dashboard/views/gestorTickets/tasks/TaskReportModal.vue';
 import taskReportFlow from 'dashboard/mixins/taskReportFlow';

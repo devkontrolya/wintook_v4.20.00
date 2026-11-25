@@ -73,7 +73,7 @@
     </div>
 </template>
 
-<script>
+<script lang="jsx">
 import { VeTable } from 'vue-easytable';
 import Spinner from 'shared/components/Spinner.vue';
 import {

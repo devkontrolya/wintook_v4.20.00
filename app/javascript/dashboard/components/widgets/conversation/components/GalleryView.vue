@@ -212,7 +212,7 @@ onMounted(() => {
 <template>
   <woot-modal
     full-width
-    :show.sync="show"
+    :show="show"
     :show-close-button="false"
     :on-close="onClose"
   >

@@ -196,7 +196,7 @@ export default {
 
 <!-- eslint-disable vue/no-mutating-props -->
 <template>
-    <woot-modal :show.sync="show" :on-close="onClose" size="modal-big">
+  <woot-modal :show="show" :on-close="onClose" size="modal-big">
         <woot-modal-header :header-title="modalHeaderContent" />
         <form class="flex flex-col w-full modal-content" @submit.prevent="applyText">
             <div class="flex flex-col">

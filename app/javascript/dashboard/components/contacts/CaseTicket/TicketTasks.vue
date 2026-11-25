@@ -4,7 +4,7 @@
   (fecha/hora + quién), que el backend deriva del cambio de estado.
   Autónomo (usa caseTasks API).
 -->
-<script>
+<script lang="jsx">
 import { mapGetters } from 'vuex';
 import { dueDateInput, dueToIso, formatDueDay } from 'dashboard/helper/taskDue'; // vence: solo fecha
 import { useAlert } from 'dashboard/composables';

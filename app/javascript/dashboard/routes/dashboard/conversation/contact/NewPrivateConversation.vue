@@ -199,7 +199,7 @@ export default {
 
 <!-- eslint-disable vue/no-mutating-props -->
 <template>
-  <woot-modal :show.sync="show" :on-close="onCancel">
+  <woot-modal :show="show" :on-close="onCancel">
     <div class="flex flex-col h-auto overflow-auto">
       <!-- Loading state while checking conversations -->
       <div v-if="isCheckingConversations" class="flex items-center justify-center p-8">

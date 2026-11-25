@@ -5,7 +5,7 @@
   ticket, sumando una columna con el contexto del ticket (folio, tipo, prioridad)
   porque aquí las tareas son de todos los tickets. Paginación en servidor.
 -->
-<script>
+<script lang="jsx">
 import { mapGetters } from 'vuex';
 import { dueDateInput, dueToIso, formatDueDay } from 'dashboard/helper/taskDue'; // vence: solo fecha
 import { VeTable } from 'vue-easytable';

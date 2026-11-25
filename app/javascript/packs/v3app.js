@@ -1,6 +1,5 @@
-import Vue from 'vue';
-import VueI18n from 'vue-i18n';
-import VueRouter from 'vue-router';
+import Vue, { createApp } from 'vue';
+import { createLegacyI18n } from '../shared/helpers/i18n';
 import i18n from 'dashboard/i18n';
 import * as Sentry from '@sentry/vue';
 import { Integrations } from '@sentry/tracing';
@@ -41,24 +40,26 @@ if (window.errorLoggingConfig) {
   });
 }
 
-Vue.use(VueRouter);
-Vue.use(VueI18n);
 
 Vue.use(AnalyticsPlugin);
 Vue.prototype.$emitter = emitter;
 Vue.component('fluent-icon', FluentIcon);
 
-const i18nConfig = new VueI18n({ locale: 'en', messages: i18n });
+const i18nConfig = createLegacyI18n(i18n);
 
 initializeChatwootEvents();
 initializeAnalyticsEvents();
 initalizeRouter();
 window.onload = () => {
-  new Vue({
-    router,
-    store,
-    i18n: i18nConfig,
-    components: { App },
-    template: '<App/>',
-  }).$mount('#app');
+  const app = createApp(App);
+  // Como Vue 2: un error al renderizar un componente se registra en la
+  // consola y no tumba el resto de la página (Vue 3 en dev lo relanza).
+  app.config.errorHandler = (err, vm, info) => {
+    // eslint-disable-next-line no-console
+    console.error(err, info);
+  };
+  app.use(router);
+  app.use(store);
+  app.use(i18nConfig);
+  app.mount('#app');
 };

@@ -25,17 +25,18 @@ function destroyResizeObserver(el) {
   }
 }
 
+// Hooks de directiva de Vue 3 (antes bind/update/unbind de Vue 2).
 export default {
-  bind(el, binding) {
+  beforeMount(el, binding) {
     createResizeObserver(el, binding);
   },
-  update(el, binding) {
+  updated(el, binding) {
     if (binding.oldValue !== binding.value) {
       destroyResizeObserver(el);
       createResizeObserver(el, binding);
     }
   },
-  unbind(el) {
+  unmounted(el) {
     destroyResizeObserver(el);
   },
 };

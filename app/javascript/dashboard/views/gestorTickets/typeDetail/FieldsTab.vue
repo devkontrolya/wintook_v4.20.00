@@ -4,7 +4,7 @@
   con los campos personalizados + paginado inferior, y un modal enfocado para
   alta/edición. Estos campos se piden al crear/editar un ticket de este tipo.
 -->
-<script>
+<script lang="jsx">
 import { mapGetters } from 'vuex';
 import { VeTable } from 'vue-easytable';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';

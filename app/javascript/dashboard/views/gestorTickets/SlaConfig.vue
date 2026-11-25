@@ -4,7 +4,7 @@
   nativa de Chatwoot (vue-easytable) + paginado inferior, badge de prioridad y
   toggle de activo, en lugar de la tabla HTML plana.
 -->
-<script>
+<script lang="jsx">
 import { mapGetters } from 'vuex';
 import { VeTable } from 'vue-easytable';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';

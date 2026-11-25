@@ -192,8 +192,8 @@ export default {
         <tbody
           class="divide-y divide-slate-50 dark:divide-slate-800 text-slate-700 dark:text-slate-300"
         >
-          <template v-for="version in versions">
-            <tr :key="`fila-${version.id}`">
+          <template v-for="version in versions" :key="`fila-${version.id}`">
+            <tr>
               <td class="py-4 pr-4 font-medium whitespace-nowrap">
                 {{ t('LABEL', { number: version.version }) }}
                 <woot-label
@@ -256,7 +256,6 @@ export default {
             </tr>
             <tr
               v-if="openId === version.id && detail"
-              :key="`diff-${version.id}`"
             >
               <td colspan="7" class="py-4">
                 <label

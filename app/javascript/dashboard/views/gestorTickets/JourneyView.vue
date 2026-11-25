@@ -611,9 +611,11 @@ export default {
         <!-- ── Vista 3: Stepper de ciclo de vida ──────────────────── -->
         <div v-else class="flex flex-col gap-3">
           <div class="flex items-start">
-            <template v-for="(step, idx) in lifecycleSteps">
+            <template
+              v-for="(step, idx) in lifecycleSteps"
+              :key="`step-${step.state}`"
+            >
               <div
-                :key="`step-${step.state}`"
                 class="flex flex-col items-center flex-1 min-w-0"
                 :title="stepTooltip(step)"
               >
@@ -640,7 +642,6 @@ export default {
               </div>
               <span
                 v-if="idx < lifecycleSteps.length - 1"
-                :key="`conn-${step.state}`"
                 class="flex-shrink-0 h-px mt-2 w-3 sm:w-6"
                 :class="
                   lifecycleSteps[idx + 1].visited

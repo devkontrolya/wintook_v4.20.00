@@ -1,6 +1,5 @@
-import Vue from 'vue';
-import VueI18n from 'vue-i18n';
-import VueRouter from 'vue-router';
+import Vue, { createApp } from 'vue';
+import { createLegacyI18n } from '../shared/helpers/i18n';
 import axios from 'axios';
 // Global Components
 import hljs from 'highlight.js';
@@ -9,7 +8,8 @@ import VueFormulate from '@braid/vue-formulate';
 import WootSwitch from 'components/ui/Switch';
 import WootWizard from 'components/ui/Wizard';
 import { sync } from 'vuex-router-sync';
-import VTooltip from 'v-tooltip';
+import FloatingVue from 'floating-vue';
+import 'floating-vue/dist/style.css';
 import WootUiKit from '../dashboard/components';
 import App from '../dashboard/App';
 import i18n from '../dashboard/i18n';
@@ -32,7 +32,7 @@ import VueDOMPurifyHTML from 'vue-dompurify-html';
 import { domPurifyConfig } from '../shared/helpers/HTMLSanitizer';
 import AnalyticsPlugin from '../dashboard/helper/AnalyticsHelper/plugin';
 import resizeDirective from '../dashboard/helper/directives/resize.js';
-import { directive as onClickaway } from 'vue-clickaway';
+import { directive as onClickaway } from 'vue3-click-away';
 
 Vue.config.env = process.env;
 
@@ -61,16 +61,11 @@ if (window.errorLoggingConfig) {
 }
 
 Vue.use(VueDOMPurifyHTML, domPurifyConfig);
-Vue.use(VueRouter);
-Vue.use(VueI18n);
 Vue.use(WootUiKit);
 Vue.use(VueFormulate, {
   rules: {
     JSON: ({ value }) => isJSONValid(value),
   },
-});
-Vue.use(VTooltip, {
-  defaultHtml: false,
 });
 Vue.use(hljs.vuePlugin);
 Vue.use(AnalyticsPlugin);
@@ -82,10 +77,8 @@ Vue.component('fluent-icon', FluentIcon);
 
 Vue.directive('resize', resizeDirective);
 Vue.directive('on-clickaway', onClickaway);
-const i18nConfig = new VueI18n({
-  locale: 'en',
-  messages: i18n,
-});
+const i18nConfig = createLegacyI18n(i18n);
+
 
 sync(store, router);
 // load common helpers into js
@@ -100,13 +93,25 @@ initializeAnalyticsEvents();
 initalizeRouter();
 
 window.onload = () => {
-  window.WOOT = new Vue({
-    router,
-    store,
-    i18n: i18nConfig,
-    components: { App },
-    template: '<App/>',
-  }).$mount('#app');
+  // Vue 3: router, store e i18n se instalan en la app (app.use). Los
+  // registros globales de Vue.use/Vue.component de arriba los hereda (compat).
+  const app = createApp(App);
+  // Como Vue 2: un error al renderizar un componente se registra en la
+  // consola y no tumba el resto de la página (Vue 3 en dev lo relanza).
+  app.config.errorHandler = (err, vm, info) => {
+    // eslint-disable-next-line no-console
+    console.error(err, info);
+  };
+  app.use(router);
+  app.use(store);
+  app.use(i18nConfig);
+  // Tooltips (antes v-tooltip 2): mismo uso de v-tooltip / .top / .left...
+  app.use(FloatingVue, {
+    themes: {
+      tooltip: { html: false, distance: 4 },
+    },
+  });
+  window.WOOT = app.mount('#app');
 };
 
 window.addEventListener('load', () => {

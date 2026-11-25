@@ -40,9 +40,29 @@
   @apply bg-slate-900 text-white py-1 px-2 z-40 text-xs rounded-md dark:bg-slate-200 dark:text-slate-900;
 }
 
+// Tooltips de floating-vue (Vue 3): mismo aspecto que el .tooltip de
+// v-tooltip 2 de arriba (sin flecha).
+.v-popper__popper.v-popper--theme-tooltip {
+  .v-popper__inner {
+    @apply bg-slate-900 text-white py-1 px-2 text-xs rounded-md dark:bg-slate-200 dark:text-slate-900;
+  }
+
+  .v-popper__arrow-container {
+    @apply hidden;
+  }
+}
+
 .hide {
   @apply hidden;
 }
+
+// Vue 3 monta la app DENTRO de #app (Vue 2 lo reemplazaba); el contenedor
+// debe ocupar todo el alto para que funcionen los h-full (igual que en v4).
+// scss-lint:disable IdSelector
+#app {
+  @apply h-full w-full;
+}
+// scss-lint:enable IdSelector
 
 @layer base {
 

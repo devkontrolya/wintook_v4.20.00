@@ -248,18 +248,13 @@ export default {
               {{ $t('WHATSAPP_TEMPLATE_DETAIL.STATUS_TITLE') }}
             </span>
             <div class="flex flex-wrap items-center gap-2">
-              <template v-for="(paso, i) in steps">
-                <span
-                  :key="`p-${paso.key}`"
-                  class="status-step"
-                  :class="stepClass(paso)"
-                >
+              <template v-for="(paso, i) in steps" :key="`p-${paso.key}`">
+                <span class="status-step" :class="stepClass(paso)">
                   <fluent-icon :icon="paso.icon" size="16" />
                   {{ paso.label }}
                 </span>
                 <fluent-icon
                   v-if="i < steps.length - 1"
-                  :key="`f-${paso.key}`"
                   icon="chevron-right"
                   size="14"
                   class="text-slate-300 dark:text-slate-600"
