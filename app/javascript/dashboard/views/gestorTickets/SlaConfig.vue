@@ -6,7 +6,7 @@
 -->
 <script lang="jsx">
 import { mapGetters } from 'vuex';
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';
 
 const PER_PAGE_OPTIONS = [25, 50, 100];

@@ -22,7 +22,8 @@ import router, { initalizeRouter } from '../dashboard/routes';
 import store from '../dashboard/store';
 import constants from 'dashboard/constants/globals';
 import * as Sentry from '@sentry/vue';
-import 'vue-easytable/libs/theme-default/index.css';
+// CSS de vue-easytable 2.5.5 (las tablas propias usan las mismas clases).
+import '../dashboard/assets/vendor/vue-easytable-2.5.5.css';
 import { Integrations } from '@sentry/tracing';
 import {
   initializeAnalyticsEvents,

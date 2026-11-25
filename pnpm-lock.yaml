@@ -223,9 +223,6 @@ importers:
       vue-dompurify-html:
         specifier: 5.3.0
         version: 5.3.0(vue@3.5.12(typescript@5.6.2))
-      vue-easytable:
-        specifier: 2.5.5
-        version: 2.5.5(lodash@4.17.21)(vue@3.5.12(typescript@5.6.2))
       vue-i18n:
         specifier: 9.14.5
         version: 9.14.5(vue@3.5.12(typescript@5.6.2))
@@ -5228,9 +5225,6 @@ packages:
   requires-port@1.0.0:
     resolution: {integrity: sha512-KigOCHcocU3XODJxsu8i/j8T9tzT4adHiecwORRQ0ZZFcp7ahwXuRU1m+yuO90C5ZUyGeGfocHDI14M3L3yDAQ==}
 
-  resize-observer-polyfill@1.5.1:
-    resolution: {integrity: sha512-LwZrotdHOo12nQuZlHEmtuXdqGoOD0OhaxopaNFxWzInpEgaLWoVuAMbTzixuosCx2nEG58ngzW3vxdWoxIgdg==}
-
   resolve-cwd@3.0.0:
     resolution: {integrity: sha512-OrZaX2Mb+rJCpH/6CpSqt9xFVpN++x01XnN2ie9g6P5/3xelLAkXWVADpdz1IHD/KFfEXyE6V0U01OQ3UO2rEg==}
     engines: {node: '>=8'}
@@ -5945,12 +5939,6 @@ packages:
     resolution: {integrity: sha512-HJQGBHbfSPcb6Mu97McdKbX7TqRHZa6Ji8OCpCNyuHca5QvQZ8IiuwghFPSO8OkSQfqXPNPKFMZdCOrnGGmOSQ==}
     peerDependencies:
       vue: ^3.4.36
-
-  vue-easytable@2.5.5:
-    resolution: {integrity: sha512-2dp2+OWYgCn8+g6p+7tNoCuU85OGHqk1hnQ7QnS4HUyPFVAN1n4mmG+6WkIuRKrc5wsFpsg7ZiFxHQnplos3jw==}
-    peerDependencies:
-      lodash: ^4.17.20
-      vue: '>= 2.6.0'
 
   vue-eslint-parser@9.4.3:
     resolution: {integrity: sha512-2rYRLWlIpaiN8xbPiDyXZXRgLGOtWxERV7ND5fFAv5qo1D2N9Fu9MNajBNc6o13lZ+24DAWCkQCvj4klgmcITg==}
@@ -11556,8 +11544,6 @@ snapshots:
 
   requires-port@1.0.0: {}
 
-  resize-observer-polyfill@1.5.1: {}
-
   resolve-cwd@3.0.0:
     dependencies:
       resolve-from: 5.0.0
@@ -12324,13 +12310,6 @@ snapshots:
     dependencies:
       dompurify: 3.5.0
       vue: 3.5.12(typescript@5.6.2)
-
-  vue-easytable@2.5.5(lodash@4.17.21)(vue@3.5.12(typescript@5.6.2)):
-    dependencies:
-      lodash: 4.17.21
-      resize-observer-polyfill: 1.5.1
-      vue: 3.5.12(typescript@5.6.2)
-      vue-template-compiler: 2.7.16
 
   vue-eslint-parser@9.4.3(eslint@8.50.0):
     dependencies:

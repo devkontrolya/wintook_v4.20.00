@@ -6,7 +6,7 @@
 -->
 <script lang="jsx">
 import { mapGetters } from 'vuex';
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';
 import TypeFormModal from './typeDetail/TypeFormModal.vue';
 import ChangeClassModal from './typeDetail/ChangeClassModal.vue';

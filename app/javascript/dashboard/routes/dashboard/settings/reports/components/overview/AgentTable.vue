@@ -1,6 +1,6 @@
 <script lang="jsx">
 import { mapGetters } from 'vuex';
-import { VeTable, VePagination } from 'vue-easytable';
+import { VeTable, VePagination } from 'shared/components/table';
 import Spinner from 'shared/components/Spinner.vue';
 import EmptyState from 'dashboard/components/widgets/EmptyState.vue';
 import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';

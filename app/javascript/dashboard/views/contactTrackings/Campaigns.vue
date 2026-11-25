@@ -9,7 +9,7 @@
 // el detalle): abre «Nueva campaña» llena con sus datos y la copia nace Guardada.
 // La tabla es la de Contactos (VeTable): clic en una columna la ordena (en cliente).
 // ================================================================================
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import { useAlert } from 'dashboard/composables';
 import TrackingCampaignsAPI from 'dashboard/api/trackingCampaigns';
 import Motor2CampaignsAPI from 'dashboard/api/motor2Campaigns';

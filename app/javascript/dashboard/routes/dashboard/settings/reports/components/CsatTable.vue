@@ -1,5 +1,5 @@
 <script lang="jsx">
-import { VeTable, VePagination } from 'vue-easytable';
+import { VeTable, VePagination } from 'shared/components/table';
 import UserAvatarWithName from 'dashboard/components/widgets/UserAvatarWithName.vue';
 import { CSAT_RATINGS } from 'shared/constants/messages';
 import { mapGetters } from 'vuex';

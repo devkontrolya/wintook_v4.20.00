@@ -1,6 +1,6 @@
 <script lang="jsx">
 import { mapGetters } from 'vuex';
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import { getCountryFlag } from 'dashboard/helper/flag';
 
 import Spinner from 'shared/components/Spinner.vue';

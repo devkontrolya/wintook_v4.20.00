@@ -8,7 +8,7 @@
 <script lang="jsx">
 import { mapGetters } from 'vuex';
 import { dueDateInput, dueToIso, formatDueDay } from 'dashboard/helper/taskDue'; // vence: solo fecha
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';
 import WootMessageEditor from 'dashboard/components/widgets/WootWriter/Editor.vue';
 import WootDropdownMenu from 'shared/components/ui/dropdown/DropdownMenu.vue';

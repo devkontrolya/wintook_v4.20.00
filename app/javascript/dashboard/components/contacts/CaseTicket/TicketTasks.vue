@@ -8,7 +8,7 @@
 import { mapGetters } from 'vuex';
 import { dueDateInput, dueToIso, formatDueDay } from 'dashboard/helper/taskDue'; // vence: solo fecha
 import { useAlert } from 'dashboard/composables';
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import CaseTasksAPI from 'dashboard/api/caseTasks';
 import CaseMeetingsAPI from 'dashboard/api/caseMeetings';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';

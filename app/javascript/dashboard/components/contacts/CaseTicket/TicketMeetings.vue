@@ -7,7 +7,7 @@
   espejo. Por eso la columna de sincronización avisa en vez de prometer.
 -->
 <script lang="jsx">
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import { mixin as clickaway } from 'vue3-click-away';
 import CaseMeetingsAPI from 'dashboard/api/caseMeetings';
 import TaskReportModal from 'dashboard/views/gestorTickets/tasks/TaskReportModal.vue';

@@ -4,7 +4,7 @@
   La nota NUNCA sale al cliente: vive en case_events, que el User Portal no expone.
 -->
 <script lang="jsx">
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import CaseNotesAPI from 'dashboard/api/caseNotes';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue';
 import WootMessageEditor from 'dashboard/components/widgets/WootWriter/Editor.vue';

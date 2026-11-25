@@ -1,6 +1,6 @@
 <script lang="jsx">
 // import ScheduleMessagesForm from './ScheduleMessagesForm.vue';
-import { VeTable } from "vue-easytable";
+import { VeTable } from "shared/components/table";
 import { mapGetters } from "vuex";
 
 export default {

@@ -435,7 +435,7 @@
      cleanup instead of bundling it into an unrelated change. -->
 <script lang="jsx">
 import { mapGetters } from 'vuex';
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import { useAlert } from 'dashboard/composables';
 import TableFooter from 'dashboard/components/widgets/TableFooter.vue'; // @tickets_cases — paginado estándar
 import CaseTicketInternalModal from './CaseTicketInternalModal.vue'; // @tickets_cases Fase C

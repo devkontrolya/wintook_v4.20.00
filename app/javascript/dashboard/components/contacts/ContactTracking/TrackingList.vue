@@ -74,7 +74,7 @@
 </template>
 
 <script lang="jsx">
-import { VeTable } from 'vue-easytable';
+import { VeTable } from 'shared/components/table';
 import Spinner from 'shared/components/Spinner.vue';
 import {
     formatDateTime,
