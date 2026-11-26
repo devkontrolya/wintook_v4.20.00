@@ -8,7 +8,6 @@ import { createTypingIndicator } from '@chatwoot/utils';
 
 const TYPING_INDICATOR_IDLE_TIME = 4000;
 export default {
-  emits: ['blur', 'focus', 'update:modelValue', 'typingOff', 'typingOn'],
   props: {
     placeholder: {
       type: String,
@@ -41,6 +40,7 @@ export default {
       default: false,
     },
   },
+  emits: ['blur', 'focus', 'update:modelValue', 'typingOff', 'typingOn'],
   data() {
     return {
       typingIndicator: createTypingIndicator(
@@ -60,12 +60,10 @@ export default {
       // any markdown formatted text in the signature
       return extractTextFromMarkdown(this.signature);
     },
-    computed: {
-      // v-model de Vue 3: la prop es modelValue; `value` la expone
-      // con el nombre que usa el resto del componente.
-      value() {
-        return this.modelValue;
-      },
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
     },
   },
   watch: {
