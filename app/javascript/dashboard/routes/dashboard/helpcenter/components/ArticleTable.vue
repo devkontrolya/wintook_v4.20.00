@@ -50,8 +50,12 @@ export default {
     },
   },
   watch: {
-    articles() {
-      this.localArticles = [...this.articles];
+    articles: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.localArticles = [...this.articles];
+      },
     },
   },
   methods: {

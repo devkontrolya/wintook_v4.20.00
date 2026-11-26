@@ -71,7 +71,8 @@ export default {
   transition: all 0.25s ease;
 }
 .case-toast-fade-enter,
-.case-toast-fade-leave-to {
+.case-toast-fade-leave-to,
+.case-toast-fade-enter-from {
   opacity: 0;
   transform: translateX(1rem);
 }

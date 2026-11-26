@@ -147,8 +147,12 @@ export default {
         this.$nextTick(() => this.$refs.input?.focus());
       },
     },
-    flat() {
-      if (this.active >= this.flat.length) this.active = 0;
+    flat: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        if (this.active >= this.flat.length) this.active = 0;
+      },
     },
   },
   beforeUnmount() {

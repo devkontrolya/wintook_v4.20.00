@@ -96,7 +96,11 @@ export default {
       immediate: true,
       handler: 'openGroupOfCurrentInbox',
     },
-    inboxes: 'openGroupOfCurrentInbox',
+    inboxes: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler: 'openGroupOfCurrentInbox',
+    },
     // Menú v2: al estar en una pantalla de un grupo plegable, el grupo se abre.
     '$route.name': {
       immediate: true,

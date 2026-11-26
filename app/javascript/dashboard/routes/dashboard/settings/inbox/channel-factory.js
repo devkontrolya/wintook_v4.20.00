@@ -1,3 +1,4 @@
+import { h } from 'vue';
 import Facebook from './channels/Facebook.vue';
 import Website from './channels/Website.vue';
 import Twitter from './channels/Twitter.vue';
@@ -34,8 +35,9 @@ export default {
         },
       },
       name: 'new-channel-view',
-      render(h) {
-        return h(channelViewList[this.channel_name] || null);
+      render() {
+        const view = channelViewList[this.channel_name];
+        return view ? h(view) : null;
       },
     };
   },

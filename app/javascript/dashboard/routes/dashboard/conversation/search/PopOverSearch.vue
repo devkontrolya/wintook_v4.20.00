@@ -9,7 +9,7 @@ export default {
   },
   directives: {
     focus: {
-      inserted(el) {
+      mounted(el) {
         el.focus();
       },
     },

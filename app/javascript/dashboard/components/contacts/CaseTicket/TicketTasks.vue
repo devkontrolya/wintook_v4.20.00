@@ -533,16 +533,20 @@ export default {
       this.load();
     },
     // @tickets_cases P4 — reporta el total al padre (badge del tab "Tareas").
-    tasks() {
-      this.$emit('count', this.tasks.length);
-      // Las que faltan: la pestaña dice «pendientes/total».
-      this.$emit(
-        'pending',
-        this.tasks.filter(t => t.status === 'pending').length
-      );
-      // Si borrar dejó la última página vacía, retroceder para no ver un hueco.
-      if (this.currentPage > this.totalPages)
-        this.currentPage = this.totalPages;
+    tasks: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.$emit('count', this.tasks.length);
+        // Las que faltan: la pestaña dice «pendientes/total».
+        this.$emit(
+          'pending',
+          this.tasks.filter(t => t.status === 'pending').length
+        );
+        // Si borrar dejó la última página vacía, retroceder para no ver un hueco.
+        if (this.currentPage > this.totalPages)
+          this.currentPage = this.totalPages;
+      },
     },
     // Al filtrar, vuelve a la primera página para no quedar en una vacía.
     filterText() {

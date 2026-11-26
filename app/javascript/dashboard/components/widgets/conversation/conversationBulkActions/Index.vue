@@ -293,7 +293,8 @@ export default {
   transition: transform ease-out 0.1s;
 }
 
-.popover-animation-enter {
+.popover-animation-enter,
+.popover-animation-enter-from {
   transform: scale(0.95);
   @apply opacity-0;
 }
@@ -303,7 +304,8 @@ export default {
   @apply opacity-100;
 }
 
-.popover-animation-leave {
+.popover-animation-leave,
+.popover-animation-leave-from {
   transform: scale(1);
   @apply opacity-100;
 }

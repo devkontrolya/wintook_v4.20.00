@@ -234,10 +234,14 @@ export default {
       this.load();
     },
     // Reporta el total al padre (badge del tab "Notas").
-    notes() {
-      this.$emit('count', this.notes.length);
-      if (this.currentPage > this.totalPages)
-        this.currentPage = this.totalPages;
+    notes: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.$emit('count', this.notes.length);
+        if (this.currentPage > this.totalPages)
+          this.currentPage = this.totalPages;
+      },
     },
     // Al filtrar, vuelve a la primera página para no quedar en una vacía.
     filterText() {

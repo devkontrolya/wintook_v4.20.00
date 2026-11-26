@@ -156,10 +156,14 @@ export default {
     },
   },
   watch: {
-    'chat.messages'() {
-      // feat/chat_interno_pulido: en «Interno» no hay bot del cliente que consultar.
-      if (this.internalRoom) return;
-      this.getBotConversation();
+    'chat.messages': {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        // feat/chat_interno_pulido: en «Interno» no hay bot del cliente que consultar.
+        if (this.internalRoom) return;
+        this.getBotConversation();
+      },
     },
     // Los miembros de la sala para «N miembros» (el panel los usa también).
     'chat.id': {

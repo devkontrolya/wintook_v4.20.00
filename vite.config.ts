@@ -220,10 +220,9 @@ export default defineConfig(({ mode }) => {
       vue3ModeVitePlugin(),
       Vue({
         template: {
-          // Etapa 5 (migración a Vue 3): modo de compatibilidad con Vue 2
-          // (@vue/compat). Se irá desactivando por componente.
+          // Etapa 5c: el compilador de plantillas ya en modo Vue 3.
           compilerOptions: {
-            compatConfig: { MODE: 2 },
+            compatConfig: { MODE: 3 },
             // <ninja-keys> (barra de comandos) es un web component.
             isCustomElement: tag => tag === 'ninja-keys',
           },

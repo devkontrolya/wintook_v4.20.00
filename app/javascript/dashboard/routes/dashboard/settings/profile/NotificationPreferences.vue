@@ -53,11 +53,19 @@ export default {
     },
   },
   watch: {
-    emailFlags(value) {
-      this.selectedEmailFlags = value;
+    emailFlags: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler(value) {
+        this.selectedEmailFlags = value;
+      },
     },
-    pushFlags(value) {
-      this.selectedPushFlags = value;
+    pushFlags: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler(value) {
+        this.selectedPushFlags = value;
+      },
     },
   },
   mounted() {

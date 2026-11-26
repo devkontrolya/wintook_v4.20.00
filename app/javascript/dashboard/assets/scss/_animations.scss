@@ -7,12 +7,14 @@
 }
 
 .slide-fade-enter,
-.slide-fade-leave-to {
+.slide-fade-leave-to,
+.slide-fade-enter-from {
   opacity: 0;
   transform: translateX(10px);
 }
 
-.slide-fade-enter {
+.slide-fade-enter,
+.slide-fade-enter-from {
   transform: translateX($space-micro);
 }
 
@@ -26,7 +28,8 @@
 }
 
 .conversations-list-enter,
-.conversations-list-leave-to {
+.conversations-list-leave-to,
+.conversations-list-enter-from {
   opacity: 0;
   transform: translateX($space-medium);
 }
@@ -43,7 +46,8 @@
   transform: translateX($space-small);
 }
 
-.menu-list-enter {
+.menu-list-enter,
+.menu-list-enter-from {
   opacity: 0;
   transform: translateX(-$space-small);
 }
@@ -57,7 +61,8 @@
 }
 
 .slide-up-enter,
-.slide-up-leave-to {
+.slide-up-leave-to,
+.slide-up-enter-from {
   opacity: 0;
   transform: translateY(-$space-medium);
 }
@@ -70,7 +75,8 @@
 }
 
 .menu-slide-enter,
-.menu-slide-leave-to {
+.menu-slide-leave-to,
+.menu-slide-enter-from {
   opacity: 0;
   transform: translateY($space-small);
 }
@@ -84,7 +90,8 @@
 }
 
 .toast-fade-enter,
-.toast-fade-leave-to {
+.toast-fade-leave-to,
+.toast-fade-enter-from {
   opacity: 0;
   transform: translateY(-$space-small);
 }
@@ -98,7 +105,8 @@
 }
 
 .modal-fade-enter,
-.modal-fade-leave-to {
+.modal-fade-leave-to,
+.modal-fade-enter-from {
   opacity: 0;
 }
 
@@ -111,7 +119,8 @@
 }
 
 .network-notification-fade-enter,
-.network-notification-fade-leave-to {
+.network-notification-fade-leave-to,
+.network-notification-fade-enter-from {
   opacity: 0;
   transform: translateY(-$space-small);
 }

@@ -639,7 +639,8 @@ export default {
 }
 
 .view-switch-enter,
-.view-switch-leave-to {
+.view-switch-leave-to,
+.view-switch-enter-from {
   opacity: 0;
   transform: translateY(6px);
 }

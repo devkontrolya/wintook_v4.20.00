@@ -42,7 +42,11 @@ export default {
     // Al cambiar de clase o al llegar los tipos, se elige el tipo recordado de
     // esa clase (o ninguno / el primero si el tablero exige uno).
     caseClass: { immediate: true, handler: 'restore' },
-    options: 'restore',
+    options: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler: 'restore',
+    },
   },
   methods: {
     restore() {

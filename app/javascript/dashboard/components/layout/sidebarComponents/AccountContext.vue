@@ -100,7 +100,8 @@ export default {
 }
 
 .fade-enter,
-.fade-leave-to {
+.fade-leave-to,
+.fade-enter-from {
   @apply opacity-0;
 }
 </style>

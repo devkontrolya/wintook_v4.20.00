@@ -1,4 +1,4 @@
-import { Fragment, cloneVNode } from 'vue';
+import { Fragment, cloneVNode, h, resolveComponent } from 'vue';
 
 export default {
   name: 'WootTabs',
@@ -45,25 +45,26 @@ export default {
         behavior: 'smooth',
       });
     },
-    createScrollButton(createElement, direction) {
+    createScrollButton(direction) {
       if (!this.hasScroll) {
         return false;
       }
-      return createElement(
+      return h(
         'button',
         {
           class: 'tabs--scroll-button button clear secondary button--only-icon',
-          on: { click: () => this.onScrollClick(direction) },
+          onClick: () => this.onScrollClick(direction),
         },
         [
-          createElement('fluent-icon', {
-            props: { icon: `chevron-${direction}`, size: 16 },
+          h(resolveComponent('fluent-icon'), {
+            icon: `chevron-${direction}`,
+            size: 16,
           }),
         ]
       );
     },
   },
-  render(createElement) {
+  render() {
     // Vue 3: el slot es una función y un v-for llega como Fragment; los
     // woot-tabs-item se reconocen por el nombre del componente y reciben su
     // índice clonando el vnode (antes se mutaba componentOptions.propsData).
@@ -82,8 +83,8 @@ export default {
     const Tabs = flat
       .filter(node => node.type && node.type.name === 'WootTabsItem')
       .map((node, index) => cloneVNode(node, { index }));
-    const leftButton = this.createScrollButton(createElement, 'left');
-    const rightButton = this.createScrollButton(createElement, 'right');
+    const leftButton = this.createScrollButton('left');
+    const rightButton = this.createScrollButton('right');
     return (
       <div
         class={{

@@ -501,8 +501,12 @@ export default {
       this.resetAndFetchData();
       this.updateVirtualListProps('foldersId', this.foldersId);
     },
-    chatLists() {
-      this.chatsOnView = this.conversationList;
+    chatLists: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.chatsOnView = this.conversationList;
+      },
     },
     showAssigneeInConversationCard(newVal) {
       this.updateVirtualListProps('showAssignee', newVal);

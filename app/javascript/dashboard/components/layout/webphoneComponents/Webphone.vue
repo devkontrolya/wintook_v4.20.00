@@ -102,12 +102,16 @@ export default {
     },
   },
   watch: {
-    inboxes(newInboxes) {
-      newInboxes.forEach(inbox => {
-        if (inbox.external_token) {
-          this.startWavoip(inbox.name, inbox.external_token);
-        }
-      });
+    inboxes: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler(newInboxes) {
+        newInboxes.forEach(inbox => {
+          if (inbox.external_token) {
+            this.startWavoip(inbox.name, inbox.external_token);
+          }
+        });
+      },
     },
     callInfo(newCallInfo) {
       let instances = this.$store.state.webphone.wavoip;

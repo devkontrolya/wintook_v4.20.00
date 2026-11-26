@@ -86,17 +86,25 @@ export default {
   },
   watch: {
     // Otra conversación (o una nueva): lo desplegado era de la anterior.
-    messages(nuevos, viejos) {
-      if (!viejos || nuevos.length < viejos.length || nuevos[0] !== viejos[0])
-        this.expanded = {};
-      this.$nextTick(this.scrollToBottom);
+    messages: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler(nuevos, viejos) {
+        if (!viejos || nuevos.length < viejos.length || nuevos[0] !== viejos[0])
+          this.expanded = {};
+        this.$nextTick(this.scrollToBottom);
+      },
     },
     // Cada turno trae sus propias preguntas: lo elegido en el anterior ya se
     // envió y dejarlo marcado haría que la respuesta siguiente arrastre cosas
     // que la persona no volvió a elegir.
-    options() {
-      this.picked = {};
-      this.$nextTick(this.scrollToBottom);
+    options: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.picked = {};
+        this.$nextTick(this.scrollToBottom);
+      },
     },
   },
   methods: {

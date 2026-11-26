@@ -38,6 +38,8 @@ export default {
   },
   watch: {
     saved: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
       immediate: true,
       handler(ids) {
         this.selected = [...ids];

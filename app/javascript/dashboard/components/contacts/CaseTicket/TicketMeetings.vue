@@ -296,15 +296,19 @@ export default {
       this.currentPage = 1;
       this.load();
     },
-    meetings() {
-      this.$emit('count', this.meetings.length);
-      // Las que faltan (agendadas): la pestaña dice «pendientes/total».
-      this.$emit(
-        'pending',
-        this.meetings.filter(m => m.status === 'scheduled').length
-      );
-      if (this.currentPage > this.totalPages)
-        this.currentPage = this.totalPages;
+    meetings: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.$emit('count', this.meetings.length);
+        // Las que faltan (agendadas): la pestaña dice «pendientes/total».
+        this.$emit(
+          'pending',
+          this.meetings.filter(m => m.status === 'scheduled').length
+        );
+        if (this.currentPage > this.totalPages)
+          this.currentPage = this.totalPages;
+      },
     },
     filterText() {
       this.currentPage = 1;

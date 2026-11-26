@@ -151,11 +151,15 @@ export default {
   }
 }
 .modal-enter,
-.modal-leave {
+.modal-leave,
+.modal-enter-from,
+.modal-leave-from {
   @apply opacity-0;
 }
 .modal-enter .modal-container,
-.modal-leave .modal-container {
+.modal-leave .modal-container,
+.modal-enter-from .modal-container,
+.modal-leave-from .modal-container {
   transform: scale(1.1);
 }
 </style>

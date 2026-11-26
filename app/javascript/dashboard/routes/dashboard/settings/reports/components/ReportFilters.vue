@@ -100,12 +100,20 @@ export default {
     },
   },
   watch: {
-    filterItemsList(val) {
-      this.currentSelectedFilter = val[0];
-      this.changeFilterSelection();
+    filterItemsList: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler(val) {
+        this.currentSelectedFilter = val[0];
+        this.changeFilterSelection();
+      },
     },
-    groupByFilterItemsList() {
-      this.currentSelectedGroupByFilter = this.selectedGroupByFilter;
+    groupByFilterItemsList: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.currentSelectedGroupByFilter = this.selectedGroupByFilter;
+      },
     },
     businessHoursSelected() {
       this.$emit('businessHoursToggle', this.businessHoursSelected);

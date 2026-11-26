@@ -47,9 +47,13 @@ export default {
   },
   watch: {
     routes: { immediate: true, handler: 'loadStructure' },
-    tests() {
-      if (this.selected !== null && !this.tests[this.selected])
-        this.selected = null;
+    tests: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        if (this.selected !== null && !this.tests[this.selected])
+          this.selected = null;
+      },
     },
   },
   methods: {

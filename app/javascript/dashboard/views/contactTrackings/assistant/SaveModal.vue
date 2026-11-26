@@ -99,8 +99,12 @@ export default {
     templateId() {
       this.preselectCalendars();
     },
-    calendarIntegrations() {
-      this.preselectCalendars();
+    calendarIntegrations: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.preselectCalendars();
+      },
     },
   },
   methods: {

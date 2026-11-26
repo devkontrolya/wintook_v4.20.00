@@ -1,4 +1,5 @@
 <script>
+import { defineAsyncComponent } from 'vue';
 import Sidebar from '../../components/layout/Sidebar.vue';
 import AssistantPanel from 'dashboard/components/assistant/AssistantPanel.vue'; // Asistente (Dali)
 import AssistantTopBar from 'dashboard/components/assistant/AssistantTopBar.vue'; // barra «Pregúntale a Dali…»
@@ -12,7 +13,9 @@ import AddLabelModal from 'dashboard/routes/dashboard/settings/labels/AddLabel.v
 import NotificationPanel from 'dashboard/routes/dashboard/notifications/components/NotificationPanel.vue';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import wootConstants from 'dashboard/constants/globals';
-const CommandBar = () => import('./commands/commandbar.vue');
+const CommandBar = defineAsyncComponent(() =>
+  import('./commands/commandbar.vue')
+);
 
 export default {
   components: {

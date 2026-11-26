@@ -255,6 +255,8 @@ export default {
   watch: {
     // Observar cambios en los datos del store
     kanbanTypes: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
       handler(newTypes) {
         console.log('🔄 kanbanTypes cambió:', newTypes);
 
@@ -317,6 +319,8 @@ export default {
 
     // 🆕 WATCH PARA RECALCULAR SCROLL WIDTH CUANDO CAMBIEN LAS COLUMNAS
     sortedTypeProcesses: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
       handler() {
         this.$nextTick(() => {
           // Forzar recálculo del scroll width

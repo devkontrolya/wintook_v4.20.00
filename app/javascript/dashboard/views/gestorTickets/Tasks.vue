@@ -634,21 +634,25 @@ export default {
     // Si un agente guardado en las preferencias ya no existe (lo dieron de baja),
     // el select quedaría en blanco filtrando por un id fantasma: se limpia en
     // todas las pestañas.
-    agents(list) {
-      if (!list.length) return;
-      const known = id =>
-        id === '' || list.some(a => String(a.id) === String(id));
-      let changed = false;
-      QUICK_FILTERS.forEach(({ key: tab }) => {
-        ['assignee_id', 'requester_id'].forEach(key => {
-          if (known(this.tabFilters[tab][key])) return;
-          this.tabFilters[tab][key] = '';
-          changed = true;
+    agents: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler(list) {
+        if (!list.length) return;
+        const known = id =>
+          id === '' || list.some(a => String(a.id) === String(id));
+        let changed = false;
+        QUICK_FILTERS.forEach(({ key: tab }) => {
+          ['assignee_id', 'requester_id'].forEach(key => {
+            if (known(this.tabFilters[tab][key])) return;
+            this.tabFilters[tab][key] = '';
+            changed = true;
+          });
         });
-      });
-      if (!changed) return;
-      this.persistFilters();
-      this.fetch();
+        if (!changed) return;
+        this.persistFilters();
+        this.fetch();
+      },
     },
   },
   created() {

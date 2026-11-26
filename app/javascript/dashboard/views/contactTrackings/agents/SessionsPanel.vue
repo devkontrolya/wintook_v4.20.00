@@ -107,9 +107,13 @@ export default {
     },
   },
   watch: {
-    sessions(list) {
-      const pages = Math.max(1, Math.ceil(list.length / SESSIONS_PER_PAGE));
-      if (this.sessionsPage > pages) this.sessionsPage = pages;
+    sessions: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler(list) {
+        const pages = Math.max(1, Math.ceil(list.length / SESSIONS_PER_PAGE));
+        if (this.sessionsPage > pages) this.sessionsPage = pages;
+      },
     },
   },
   mounted() {

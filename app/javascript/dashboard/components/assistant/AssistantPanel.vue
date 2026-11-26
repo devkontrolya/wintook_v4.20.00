@@ -153,7 +153,8 @@ export default {
   transition: transform 0.2s ease;
 }
 .assistant-slide-enter,
-.assistant-slide-leave-to {
+.assistant-slide-leave-to,
+.assistant-slide-enter-from {
   transform: translateX(100%);
 }
 </style>

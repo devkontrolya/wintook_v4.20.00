@@ -122,17 +122,33 @@ export default {
     },
   },
   watch: {
-    events() {
-      this.syncEvents();
+    events: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.syncEvents();
+      },
     },
-    agendaItems() {
-      this.syncEvents();
+    agendaItems: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.syncEvents();
+      },
     },
-    availability() {
-      this.syncEvents();
+    availability: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.syncEvents();
+      },
     },
-    calendars() {
-      this.syncEvents();
+    calendars: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.syncEvents();
+      },
     },
   },
   methods: {

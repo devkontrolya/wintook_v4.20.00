@@ -15,8 +15,12 @@ export default {
     };
   },
   watch: {
-    preChatFields() {
-      this.preChatFieldOptions = this.preChatFields;
+    preChatFields: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler() {
+        this.preChatFieldOptions = this.preChatFields;
+      },
     },
   },
   methods: {

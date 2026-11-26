@@ -262,8 +262,12 @@ export default {
         this.fetchPile();
       },
     },
-    cases(lista) {
-      this.$emit('cases', lista);
+    cases: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler(lista) {
+        this.$emit('cases', lista);
+      },
     },
     // Al terminar una corrida en vivo, sus resultados ya están en cada prueba.
     stateStatus(estado) {

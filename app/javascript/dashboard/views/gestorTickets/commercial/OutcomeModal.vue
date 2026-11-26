@@ -60,8 +60,12 @@ export default {
       this.reasonId = '';
     },
     // Desde el tablero las cotizaciones llegan después (las manda el servidor).
-    quotes(list) {
-      if (list.length === 1) this.acceptedQuoteId = list[0].id;
+    quotes: {
+      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      deep: true,
+      handler(list) {
+        if (list.length === 1) this.acceptedQuoteId = list[0].id;
+      },
     },
   },
   async mounted() {

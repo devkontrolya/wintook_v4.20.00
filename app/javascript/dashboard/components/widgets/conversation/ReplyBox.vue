@@ -1,4 +1,5 @@
 <script>
+import { defineAsyncComponent } from 'vue';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import { useUISettings } from 'dashboard/composables/useUISettings';
@@ -44,7 +45,9 @@ import { LocalStorage } from 'shared/helpers/localStorage';
 import { internalDisplay, isInternalChat } from 'dashboard/helper/internalChat'; // feat/chat_interno_pulido
 import OrganizationsAPI from 'dashboard/api/organizations'; // Plan-Organizaciones O5
 
-const EmojiInput = () => import('shared/components/emoji/EmojiInput.vue');
+const EmojiInput = defineAsyncComponent(() =>
+  import('shared/components/emoji/EmojiInput.vue')
+);
 
 export default {
   emits: ['click', 'update:popoutReplyBox'],
