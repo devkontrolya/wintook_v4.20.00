@@ -8,7 +8,9 @@ const plugins = () => [
       loose: true,
     },
   ],
-  [require('babel-plugin-transform-vue-jsx')],
+  // Solo sintaxis JSX: Babel lo usa hoy únicamente el parser de ESLint (el JSX
+  // de Vue 3 lo compila @vitejs/plugin-vue-jsx).
+  require('@babel/plugin-syntax-jsx').default,
 ];
 
 module.exports = api => {

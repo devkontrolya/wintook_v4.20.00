@@ -153,7 +153,7 @@ export default defineConfig(({ mode }) => {
           inline: ['tinykeys', '@material/mwc-icon'],
         },
       },
-      setupFiles: ['fake-indexeddb/auto'],
+      setupFiles: ['fake-indexeddb/auto', 'vitest.setup.js'],
       mockReset: true,
       clearMocks: true,
     },
