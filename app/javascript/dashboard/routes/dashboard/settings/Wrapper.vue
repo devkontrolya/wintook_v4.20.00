@@ -59,9 +59,11 @@ export default {
       :show-new-button="showNewButton"
       :show-sidemenu-icon="showSidemenuIcon"
     />
-    <keep-alive v-if="keepAlive">
-      <router-view />
-    </keep-alive>
-    <router-view v-else />
+    <router-view v-slot="{ Component }">
+      <keep-alive v-if="keepAlive">
+        <component :is="Component" />
+      </keep-alive>
+      <component :is="Component" v-else />
+    </router-view>
   </div>
 </template>
