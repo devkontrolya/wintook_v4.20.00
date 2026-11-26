@@ -62,7 +62,7 @@ export default {
       if (busy) this.load();
     }, 5000);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.timer);
   },
   methods: {

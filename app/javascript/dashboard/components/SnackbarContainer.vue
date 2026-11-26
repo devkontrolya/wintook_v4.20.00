@@ -21,7 +21,7 @@ export default {
   mounted() {
     this.$emitter.on('newToastMessage', this.onNewToastMessage);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off('newToastMessage', this.onNewToastMessage);
   },
   methods: {

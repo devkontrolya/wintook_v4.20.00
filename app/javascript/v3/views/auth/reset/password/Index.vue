@@ -94,7 +94,7 @@ export default {
           :has-error="v$.credentials.email.$error"
           :error-message="$t('RESET_PASSWORD.EMAIL.ERROR')"
           :placeholder="$t('RESET_PASSWORD.EMAIL.PLACEHOLDER')"
-          @input="v$.credentials.email.$touch"
+          @update:model-value="v$.credentials.email.$touch"
         />
         <SubmitButton
           :disabled="v$.credentials.email.$invalid || resetPassword.showLoading"

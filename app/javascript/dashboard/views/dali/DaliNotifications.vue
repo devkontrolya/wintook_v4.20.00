@@ -71,7 +71,7 @@ export default {
     });
     this.showOffer = this.pushState === 'off' && !offerDismissed();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (this.unsubscribe) this.unsubscribe();
     clearTimeout(this.bannerTimer);
   },

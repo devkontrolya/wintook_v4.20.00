@@ -132,7 +132,7 @@ export default {
       this.scheduleTrainingPreview({ text: texto }, { replaceStructure: true });
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.trainingPreviewTimer);
   },
   methods: {

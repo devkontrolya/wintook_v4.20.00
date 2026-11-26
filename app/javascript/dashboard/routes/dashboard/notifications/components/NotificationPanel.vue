@@ -5,6 +5,7 @@ import NotificationPanelList from './NotificationPanelList.vue';
 import { ACCOUNT_EVENTS } from '../../../../helper/AnalyticsHelper/events';
 
 export default {
+  emits: ['close'],
   components: {
     NotificationPanelList,
   },

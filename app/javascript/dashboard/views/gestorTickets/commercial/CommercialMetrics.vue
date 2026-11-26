@@ -204,8 +204,8 @@ export default {
           <!-- E1.1 — el tipo, junto a la clase -->
           <CaseTypeSelect
             :case-class="caseClass"
-            :value="caseTypeId"
-            @input="onTypeChange"
+            :model-value="caseTypeId"
+            @update:model-value="onTypeChange"
           />
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -229,10 +229,10 @@ export default {
           </select>
           <CalendarPeriodPicker
             v-if="showPeriod"
-            :value="period"
+            :model-value="period"
             :from="customFrom"
             :to="customTo"
-            @input="setPeriod"
+            @update:model-value="setPeriod"
             @custom="setCustom"
           />
           <span

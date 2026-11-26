@@ -3,13 +3,21 @@ import { Chrome } from '@ckpack/vue-color';
 import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 
 export default {
+  emits: ['update:modelValue'],
   components: {
     Chrome: markVue3(Chrome),
   },
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: '',
+    },
+  },
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
     },
   },
   data() {
@@ -27,7 +35,7 @@ export default {
       this.isPickerOpen = !this.isPickerOpen;
     },
     updateColor(e) {
-      this.$emit('input', e.hex);
+      this.$emit('update:modelValue', e.hex);
     },
   },
 };

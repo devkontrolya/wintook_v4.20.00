@@ -12,6 +12,7 @@ const ALLOWED_FILE_TYPES = {
 };
 
 export default {
+  emits: ['error'],
   components: {
     GalleryView,
   },
@@ -137,7 +138,7 @@ export default {
     </audio>
     <GalleryView
       v-if="show"
-      :show.sync="show"
+      v-model:show="show"
       :attachment="attachment"
       :all-attachments="filteredCurrentChatAttachments"
       @error="onImgError"

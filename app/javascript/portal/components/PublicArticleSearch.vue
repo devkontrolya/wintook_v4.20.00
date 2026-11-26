@@ -5,6 +5,7 @@ import PublicSearchInput from './PublicSearchInput.vue';
 import ArticlesAPI from '../api/article';
 
 export default {
+  emits: ['blur', 'input'],
   components: {
     PublicSearchInput,
     SearchSuggestions,
@@ -51,7 +52,7 @@ export default {
     },
   },
 
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.typingTimer);
   },
 

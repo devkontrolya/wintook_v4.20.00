@@ -2,6 +2,7 @@
 import { CSAT_RATINGS } from 'shared/constants/messages';
 
 export default {
+  emits: ['selectRating'],
   props: {
     selectedRating: {
       type: Number,

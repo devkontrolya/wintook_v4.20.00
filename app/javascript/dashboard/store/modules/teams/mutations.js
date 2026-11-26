@@ -1,4 +1,3 @@
-import Vue from 'vue';
 import {
   SET_TEAM_UI_FLAG,
   CLEAR_TEAMS,
@@ -17,31 +16,31 @@ export const mutations = {
   },
 
   [CLEAR_TEAMS]: $state => {
-    Vue.set($state, 'records', {});
+    $state.records = {};
   },
 
   [SET_TEAMS]: ($state, data) => {
     data.forEach(team => {
-      Vue.set($state.records, team.id, {
+      $state.records[team.id] = {
         ...($state.records[team.id] || {}),
         ...team,
-      });
+      };
     });
   },
 
   [SET_TEAM_ITEM]: ($state, data) => {
-    Vue.set($state.records, data.id, {
+    $state.records[data.id] = {
       ...($state.records[data.id] || {}),
       ...data,
-    });
+    };
   },
 
   [EDIT_TEAM]: ($state, data) => {
-    Vue.set($state.records, data.id, data);
+    $state.records[data.id] = data;
   },
 
   [DELETE_TEAM]: ($state, teamId) => {
     const { [teamId]: toDelete, ...records } = $state.records;
-    Vue.set($state, 'records', records);
+    $state.records = records;
   },
 };

@@ -624,7 +624,7 @@ export default {
 
     <!-- Modal de Advertencia de Integraciones -->
     <Modal
-      :show.sync="showIntegrationWarning"
+      v-model:show="showIntegrationWarning"
       :on-close="closeIntegrationWarning"
     >
       <div class="flex flex-col h-auto overflow-auto">

@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['click', 'close'],
   props: {
     bannerMessage: {
       type: String,

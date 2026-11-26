@@ -119,7 +119,7 @@ export default {
   mounted() {
     this.reload();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.searchTimer);
     clearTimeout(this.pollTimer);
   },
@@ -699,7 +699,7 @@ export default {
     </div>
 
     <woot-delete-modal
-      :show.sync="confirmBulkDelete"
+      v-model:show="confirmBulkDelete"
       :on-close="closeBulkDelete"
       :on-confirm="deleteSelected"
       :title="$t('CANNED_MGMT.TABLE.BULK_DELETE_TITLE')"

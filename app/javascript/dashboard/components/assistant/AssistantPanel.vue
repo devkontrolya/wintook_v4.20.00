@@ -49,7 +49,7 @@ export default {
     // Otra pantalla le pide algo al asistente (p. ej. «¿cómo va el seguimiento?»).
     this.$emitter.on('assistant:ask', this.ask);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('keydown', this.onKeydown);
     this.$emitter.off('assistant:ask', this.ask);
   },

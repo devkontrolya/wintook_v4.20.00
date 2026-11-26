@@ -9,6 +9,8 @@ import {
 } from 'shared/helpers/KeyboardHelpers';
 import Hotkey from 'dashboard/components/base/Hotkey.vue';
 
+defineEmits(['close']);
+
 defineProps({
   show: {
     type: Boolean,

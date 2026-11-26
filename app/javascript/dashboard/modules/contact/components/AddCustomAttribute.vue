@@ -4,6 +4,7 @@ import { useVuelidate } from '@vuelidate/core';
 import { required, minLength } from '@vuelidate/validators';
 
 export default {
+  emits: ['cancel', 'create'],
   components: {
     Modal,
   },
@@ -76,7 +77,7 @@ export default {
         :error="attributeNameError"
         :label="$t('CUSTOM_ATTRIBUTES.FORM.NAME.LABEL')"
         :placeholder="$t('CUSTOM_ATTRIBUTES.FORM.NAME.PLACEHOLDER')"
-        @input="v$.attributeName.$touch"
+        @update:model-value="v$.attributeName.$touch"
       />
       <woot-input
         v-model.trim="attributeValue"

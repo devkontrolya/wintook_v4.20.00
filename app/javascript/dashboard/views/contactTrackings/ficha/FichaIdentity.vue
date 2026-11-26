@@ -66,9 +66,8 @@ export const toneExample = (tono, ajustes, trato = 'tu') => {
   return texto;
 };
 export default {
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
     showTone: { type: Boolean, default: false },
     // Al editar: el [ESTILO] que tiene hoy el Entrenamiento (null = no tiene).
     styleText: { type: String, default: null },
@@ -82,11 +81,16 @@ export default {
     objectivePlaceholder: { type: String, default: '' },
     disabled: { type: Boolean, default: false },
   },
-  emits: ['input', 'suggest', 'update:missing'],
+  emits: ['update:modelValue', 'suggest', 'update:missing'],
   data() {
     return { tones: TONES, tratos: TRATOS, adjusts: ADJUSTS };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     nameError() {
       const nombre = (this.value.name || '').trim();
       return nombre.length > 0 && nombre.length < 2;
@@ -106,11 +110,11 @@ export default {
       return this.$t(`TRACKING_TEMPLATES.FICHA.${key}`, args);
     },
     set(campo, valor) {
-      this.$emit('input', { ...this.value, [campo]: valor });
+      this.$emit('update:modelValue', { ...this.value, [campo]: valor });
     },
     // Al cambiar de tono, sus ajustes arrancan como los de ese tono.
     setTone(tono) {
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         ...this.value,
         tone: tono,
         toneAdjust: toneDefaults(tono),

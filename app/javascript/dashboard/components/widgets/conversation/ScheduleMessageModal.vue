@@ -356,6 +356,7 @@ import {
 } from './WhatsappTemplates/templateForm';
 
 export default {
+  emits: ['close'],
   components: {
     WootDateTimePicker,
     WootMessageEditor,

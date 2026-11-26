@@ -631,9 +631,9 @@ export default {
           <!-- Plan-Organizaciones O2 — organización (opcional) y su contacto -->
           <OrganizationContactFields
             v-else
-            :value="form.contact"
-            :organization.sync="form.organization"
-            @input="contact => contact && chooseContact(contact)"
+            :model-value="form.contact"
+            v-model:organization="form.organization"
+            @update:model-value="contact => contact && chooseContact(contact)"
           />
         </div>
         <label>

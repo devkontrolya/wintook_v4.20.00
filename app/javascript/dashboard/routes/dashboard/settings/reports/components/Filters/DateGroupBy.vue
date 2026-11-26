@@ -2,6 +2,7 @@
 import { GROUP_BY_OPTIONS } from '../../constants';
 
 export default {
+  emits: ['onGroupingChange'],
   name: 'ReportsFiltersDateGroupBy',
   props: {
     validGroupOptions: {

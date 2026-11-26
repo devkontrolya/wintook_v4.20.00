@@ -142,7 +142,7 @@ export default {
       this.dismissed = [];
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off('taskReportsChanged', this.refreshDoneToday);
   },
   methods: {

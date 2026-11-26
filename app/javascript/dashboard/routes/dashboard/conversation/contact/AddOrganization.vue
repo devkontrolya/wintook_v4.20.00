@@ -4,6 +4,7 @@ import { VeTable } from "shared/components/table";
 import { mapGetters } from "vuex";
 
 export default {
+  emits: ['close'],
   components: {
     VeTable,
   },

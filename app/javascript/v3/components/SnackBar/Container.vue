@@ -20,7 +20,7 @@ export default {
   mounted() {
     this.$emitter.on(BUS_EVENTS.SHOW_TOAST, this.onNewToastMessage);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off(BUS_EVENTS.SHOW_TOAST, this.onNewToastMessage);
   },
   methods: {

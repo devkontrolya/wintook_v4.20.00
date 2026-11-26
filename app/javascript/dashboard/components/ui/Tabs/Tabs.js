@@ -2,6 +2,8 @@ import { Fragment, cloneVNode } from 'vue';
 
 export default {
   name: 'WootTabs',
+  // TabsItem emite 'change' desde aquí (this.$parent.$emit)
+  emits: ['change'],
   props: {
     index: {
       type: Number,

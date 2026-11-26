@@ -532,11 +532,11 @@ export default {
           <div class="flex-1 rounded-md border border-solid border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
             <WootMessageEditor
               :key="editEditorKey"
-              :value="editContent"
+                :model-value="editContent"
               class="input--note"
               :enable-suggestions="false"
               :focus-on-mount="false"
-              @input="handleEditInput"
+                @update:model-value="handleEditInput"
             />
           </div>
           <div class="flex items-center justify-between gap-2">
@@ -585,7 +585,7 @@ export default {
     <!-- Modal confirmación borrar -->
     <woot-delete-modal
       v-if="showDeleteConfirm"
-      :show.sync="showDeleteConfirm"
+      v-model:show="showDeleteConfirm"
       :on-close="cancelDelete"
       :on-confirm="confirmDelete"
       :title="$t('DELETE_NOTE.CONFIRM.TITLE')"

@@ -71,8 +71,8 @@ export default {
     },
     onInput(userId, period, event) {
       const k = this.key(userId, period);
-      this.$set(this.cells, k, event.target.value);
-      this.$set(this.dirty, k, { userId, period });
+      this.cells[k] = event.target.value;
+      this.dirty[k] = { userId, period };
     },
     rowTotal(userId) {
       return this.months.reduce(

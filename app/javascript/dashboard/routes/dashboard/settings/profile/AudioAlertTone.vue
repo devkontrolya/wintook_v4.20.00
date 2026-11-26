@@ -40,7 +40,6 @@ const selectedValue = computed({
     v-model="selectedValue"
     name="alertTone"
     spacing="compact"
-    :value="selectedValue"
     :options="alertTones"
     :label="label"
     class="max-w-xl"

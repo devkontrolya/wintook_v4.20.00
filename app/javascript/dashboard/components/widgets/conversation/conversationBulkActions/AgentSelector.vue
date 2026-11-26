@@ -4,6 +4,7 @@ import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 import Spinner from 'shared/components/Spinner.vue';
 
 export default {
+  emits: ['close', 'select'],
   components: {
     Thumbnail,
     Spinner,

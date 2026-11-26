@@ -30,7 +30,7 @@ export default {
   name: 'CaseFineFilters',
   props: {
     caseClass: { type: String, required: true },
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
     scope: { type: String, default: 'mine' },
     // Tipo elegido en el encabezado: acota servicios/categorías (F2).
     caseTypeId: { type: [String, Number], default: '' },
@@ -44,11 +44,16 @@ export default {
     stage: { type: String, default: '' },
     board: { type: Boolean, default: false },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return { open: false };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     ...mapGetters({
       services: 'caseTickets/getServices',
       categories: 'caseTickets/getCategories',
@@ -126,11 +131,11 @@ export default {
   },
   methods: {
     set(key, val) {
-      this.$emit('input', { ...this.value, [key]: val });
+      this.$emit('update:modelValue', { ...this.value, [key]: val });
     },
     remove(key) {
       if (key === 'date') {
-        this.$emit('input', {
+        this.$emit('update:modelValue', {
           ...this.value,
           date_preset: '',
           date_from: '',
@@ -144,7 +149,7 @@ export default {
     // (este mes, esta semana…); si no (vencidas → alta), lo suelta.
     setDateField(field) {
       const keep = datePresetsFor(field).includes(this.value.date_preset);
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         ...this.value,
         date_field: field,
         date_preset: keep ? this.value.date_preset : '',
@@ -153,14 +158,14 @@ export default {
     // Se guarda también la fecha que se ve en el combo (si no se tocó, es la de
     // entrada de la clase).
     setDatePreset(preset) {
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         ...this.value,
         date_field: this.dateField,
         date_preset: preset,
       });
     },
     setDateBound(key, val) {
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         ...this.value,
         date_field: this.dateField,
         [key]: val,
@@ -174,7 +179,7 @@ export default {
       return this.$t(`CASE_TICKETS.FILTERS.DATE_FIELDS.${key}`);
     },
     clear() {
-      this.$emit('input', emptyFineFilters());
+      this.$emit('update:modelValue', emptyFineFilters());
     },
     fieldLabel(key) {
       return this.$t(`CASE_TICKETS.FILTERS.FIELDS.${key}`);

@@ -1,4 +1,3 @@
-import Vue from 'vue';
 
 import AssignableAgentsAPI from '../../api/assignableAgents';
 
@@ -52,7 +51,7 @@ export const mutations = {
     };
   },
   [types.SET_INBOX_ASSIGNABLE_AGENTS]: ($state, { inboxId, members }) => {
-    Vue.set($state.records, inboxId, members);
+    $state.records[inboxId] = members;
   },
 };
 

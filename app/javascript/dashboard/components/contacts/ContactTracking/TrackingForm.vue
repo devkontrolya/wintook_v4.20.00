@@ -69,7 +69,7 @@
             <woot-input v-model.trim="formData.objective" :label="$t('CONTACT_TRACKING.FORM.OBJECTIVE.LABEL')"
                 :placeholder="$t('CONTACT_TRACKING.FORM.OBJECTIVE.PLACEHOLDER')" :class="{ error: errors.objective }"
                 :error="errors.objective" type="text" @blur="validateField('objective')"
-                @input="clearError('objective')" />
+                @update:model-value="clearError('objective')" />
 
             
             <!-- Tabs: Entrenamiento | Contexto — proyecto@contact_tracking -->

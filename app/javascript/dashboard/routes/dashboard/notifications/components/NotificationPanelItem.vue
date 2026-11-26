@@ -3,6 +3,7 @@ import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 import { dynamicTime } from 'shared/helpers/timeHelper';
 
 export default {
+  emits: ['openNotification'],
   components: {
     Thumbnail,
   },

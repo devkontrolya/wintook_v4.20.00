@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['close'],
   props: {
     x: {
       type: Number,

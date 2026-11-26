@@ -477,16 +477,20 @@ export default {
       </div>
     </div>
 
-    <woot-delete-modal :show.sync="showDeleteConfirmationQuestion" :on-close="closeDeletePopupQuestion"
+    <woot-delete-modal
+      v-model:show="showDeleteConfirmationQuestion"
+      :on-close="closeDeletePopupQuestion"
       :on-confirm="confirmDeletionQuestion" :title="'Confirmar eliminación de pregunta...'"
       :message="deleteMessageQuestion" :confirm-text="deleteConfirmTextQuestion"
       :reject-text="deleteRejectTextQuestion" />
 
-    <woot-delete-modal :show.sync="showDeleteConfirmationAnswer" :on-close="closeDeletePopupAnswer"
+    <woot-delete-modal
+      v-model:show="showDeleteConfirmationAnswer"
+      :on-close="closeDeletePopupAnswer"
       :on-confirm="confirmDeletionAnswer" :title="'Confirmar eliminación de respuesta...'"
       :message="deleteMessageAnswer" :confirm-text="deleteConfirmTextAnswer" :reject-text="deleteRejectTextAnswer" />
 
-    <woot-modal :show.sync="showModalQuestion" :on-close="hideModalQuestion">
+    <woot-modal v-model:show="showModalQuestion" :on-close="hideModalQuestion">
       <div class="column content-box">
         <woot-modal-header :header-title="headerTitleQuestion" />
         <form @submit.prevent="setQuestion">
@@ -508,7 +512,7 @@ export default {
     </woot-modal>
 
 
-    <woot-modal :show.sync="showModalAnswer" :on-close="hideModalAnswer">
+    <woot-modal v-model:show="showModalAnswer" :on-close="hideModalAnswer">
       <div class="column content-box">
         <woot-modal-header :header-title="headerTitleAnswer" />
         <form @submit.prevent="setAnswer">

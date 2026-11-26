@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['dragged'],
   name: 'DragWrapper',
   props: {
     direction: {

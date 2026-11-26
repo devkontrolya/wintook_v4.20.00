@@ -87,7 +87,7 @@ const handleChange = (event) => {
       :disabled="disabled"
       :min="min"
       :max="max"
-      @input="handleInput"
+      @update:model-value="handleInput"
     />
     
     <!-- Checkbox -->
@@ -144,7 +144,7 @@ const handleChange = (event) => {
       :error="error"
       :disabled="disabled"
       input-type="textarea"
-      @input="handleInput"
+      @update:model-value="handleInput"
     />
   </div>
 </template>

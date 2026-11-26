@@ -19,9 +19,10 @@ const KINDS = ['open', 'converted', 'discarded'];
 const CASE_CLASSES = ['any', 'commercial', 'support', 'work_order', 'project'];
 
 export default {
+  emits: ['update:modelValue'],
   name: 'ColumnFunnelFields',
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
   },
   data() {
     return {
@@ -32,6 +33,11 @@ export default {
     };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     ...mapGetters({ labels: 'labels/getLabels' }),
     triggers() {
       return Array.isArray(this.value.entry_triggers)
@@ -80,7 +86,7 @@ export default {
       }
     },
     update(patch) {
-      this.$emit('input', { ...this.value, ...patch });
+      this.$emit('update:modelValue', { ...this.value, ...patch });
     },
     triggerOf(type) {
       return this.triggers.find(t => t.type === type) || null;

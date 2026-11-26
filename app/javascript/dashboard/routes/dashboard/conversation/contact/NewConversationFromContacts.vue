@@ -20,6 +20,7 @@ import { useVuelidate } from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
 
 export default {
+  emits: ['cancel'],
   components: {
     Thumbnail,
     InboxDropdownItem,

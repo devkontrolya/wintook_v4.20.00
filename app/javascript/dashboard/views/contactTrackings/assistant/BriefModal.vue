@@ -200,7 +200,7 @@ export default {
       this.follow();
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.stopPolling();
   },
   methods: {

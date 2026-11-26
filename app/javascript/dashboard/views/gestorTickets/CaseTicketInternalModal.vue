@@ -637,8 +637,8 @@ export default {
                 {{ $t('ORGANIZATIONS.PICKER.LABEL') }}
               </span>
               <OrganizationPicker
-                :value="organization"
-                @input="chooseOrganization"
+                :model-value="organization"
+                @update:model-value="chooseOrganization"
               />
             </div>
 
@@ -657,9 +657,9 @@ export default {
                 }}
               </span>
               <ContactPicker
-                :value="contact"
+                :model-value="contact"
                 :organization-id="organization && organization.id"
-                @input="chooseContact"
+                @update:model-value="chooseContact"
               />
               <span
                 v-if="!contact"
@@ -773,8 +773,8 @@ export default {
               </label>
               <!-- Plan-Metricas-Comercial — el cliente ya se comprometió -->
               <CommitmentFields
-                :committed.sync="form.committed"
-                :note.sync="form.commit_note"
+                v-model:committed="form.committed"
+                v-model:note="form.commit_note"
               />
             </div>
 

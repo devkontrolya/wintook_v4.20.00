@@ -2,6 +2,7 @@
 import { CSAT_RATINGS } from 'shared/constants/messages';
 
 export default {
+  emits: ['ratingFilterSelection'],
   name: 'ReportFiltersRatings',
   data() {
     const translatedOptions = CSAT_RATINGS.reverse().map(option => ({

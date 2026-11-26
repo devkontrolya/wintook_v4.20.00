@@ -4,6 +4,7 @@ import EmptyState from 'dashboard/components/widgets/EmptyState.vue';
 import NotificationPanelItem from './NotificationPanelItem.vue';
 
 export default {
+  emits: ['close'],
   components: {
     NotificationPanelItem,
     Spinner,

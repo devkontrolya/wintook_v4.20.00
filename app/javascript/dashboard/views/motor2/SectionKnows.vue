@@ -37,9 +37,9 @@ export default {
       <FichaCards
         v-else
         :cards="others"
-        :value="m2.sources"
+        :model-value="m2.sources"
         :show-headers="false"
-        @input="list => setM2('sources', list)"
+        @update:model-value="list => setM2('sources', list)"
       />
     </div>
     <div>
@@ -62,9 +62,9 @@ export default {
       <h4 class="m2-subtitle">{{ t('KNOWS.BUSINESS_OWN') }}</h4>
       <p class="m2-hint">{{ t('KNOWS.BUSINESS_HINT') }}</p>
       <FichaBusiness
-        :value="m2.business"
+        :model-value="m2.business"
         :agent-name="value.customer_display_name"
-        @input="rows => setM2('business', rows)"
+        @update:model-value="rows => setM2('business', rows)"
       />
     </div>
   </div>

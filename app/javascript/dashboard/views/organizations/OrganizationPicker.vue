@@ -9,13 +9,20 @@ import OrganizationsAPI from 'dashboard/api/organizations';
 export default {
   name: 'OrganizationPicker',
   props: {
-    value: { type: Object, default: null },
+    modelValue: { type: Object, default: null },
   },
-  emits: ['input'],
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
+  },
+  emits: ['update:modelValue'],
   data() {
     return { query: '', results: [], timer: null };
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {
@@ -38,7 +45,7 @@ export default {
     },
     pick(organization) {
       const { id, name, stage } = organization;
-      this.$emit('input', { id, name, stage });
+      this.$emit('update:modelValue', { id, name, stage });
       this.query = '';
       this.results = [];
     },
@@ -67,7 +74,7 @@ export default {
         icon="dismiss"
         type="button"
         :title="$t('ORGANIZATIONS.PICKER.CLEAR')"
-        @click="$emit('input', null)"
+        @click="$emit('update:modelValue', null)"
       />
     </div>
     <template v-else>

@@ -1,6 +1,7 @@
 <script>
 import { mapGetters } from 'vuex';
 export default {
+  emits: ['closeAccountModal', 'showCreateAccountModal'],
   props: {
     showAccountModal: {
       type: Boolean,

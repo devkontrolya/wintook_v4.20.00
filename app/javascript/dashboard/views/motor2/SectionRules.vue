@@ -16,8 +16,8 @@ export default {
       <h4 class="m2-subtitle">{{ t('RULES.KEYWORDS') }}</h4>
       <p class="m2-hint">{{ t('RULES.KEYWORDS_HINT') }}</p>
       <KeywordActionsEditor
-        :value="value.keywordActions"
-        @input="list => set('keywordActions', list)"
+        :model-value="value.keywordActions"
+        @update:model-value="list => set('keywordActions', list)"
       />
     </div>
     <label class="block">

@@ -2,6 +2,7 @@
 import InlineDateTimePicker from 'dashboard/components/ui/InlineDateTimePicker.vue';
 
 export default {
+  emits: ['chooseTime', 'close'],
   components: {
     InlineDateTimePicker,
   },

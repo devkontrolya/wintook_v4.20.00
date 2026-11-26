@@ -1,6 +1,7 @@
 <script>
 import PortalSwitch from './PortalSwitch.vue';
 export default {
+  emits: ['closePopover', 'fetchPortal'],
   components: {
     PortalSwitch,
   },

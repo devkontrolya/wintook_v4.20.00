@@ -3,6 +3,7 @@ import PreviewCard from 'dashboard/components/ui/PreviewCard.vue';
 import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 
 export default {
+  emits: ['update'],
   components: {
     PreviewCard,
     Thumbnail,

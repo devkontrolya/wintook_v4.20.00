@@ -11,6 +11,7 @@ import { useDarkMode } from 'widget/composables/useDarkMode';
 import configMixin from 'widget/mixins/configMixin';
 
 export default {
+  emits: ['submit'],
   components: {
     CustomButton,
     Spinner,

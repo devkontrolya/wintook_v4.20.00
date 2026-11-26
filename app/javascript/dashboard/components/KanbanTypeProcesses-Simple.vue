@@ -522,7 +522,7 @@ console.log('🏁 Component setup completed');
 
     <!-- Modal Confirmar Eliminación -->
     <woot-delete-modal
-      :show.sync="showDeleteModal"
+      v-model:show="showDeleteModal"
       :on-close="closeDeleteModal"
       :on-confirm="confirmDelete"
       title="Confirm Deletion"

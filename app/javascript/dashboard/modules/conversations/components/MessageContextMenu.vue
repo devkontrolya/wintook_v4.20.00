@@ -14,6 +14,7 @@ import MenuItem from '../../../components/widgets/conversation/contextMenu/menuI
 import ForwardModal from 'dashboard/components/widgets/conversation/bubble/ForwardModal.vue';
 
 export default {
+  emits: ['close', 'open', 'replyTo'],
   components: {
     AddCannedModal,
     TranslateModal,
@@ -179,7 +180,7 @@ export default {
     <!-- Add To Canned Responses -->
     <woot-modal
       v-if="isCannedResponseModalOpen && enabledOptions['cannedResponse']"
-      :show.sync="isCannedResponseModalOpen"
+      v-model:show="isCannedResponseModalOpen"
       :on-close="hideCannedResponseModal"
     >
       <AddCannedModal
@@ -205,7 +206,7 @@ export default {
     <woot-delete-modal
       v-if="showDeleteModal"
       class="context-menu--delete-modal"
-      :show.sync="showDeleteModal"
+      v-model:show="showDeleteModal"
       :on-close="closeDeleteModal"
       :on-confirm="confirmDeletion"
       :title="$t('CONVERSATION.CONTEXT_MENU.DELETE_CONFIRMATION.TITLE')"

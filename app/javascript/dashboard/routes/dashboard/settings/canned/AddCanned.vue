@@ -80,7 +80,7 @@ export default {
 <template>
   <!-- size="medium": el modal grande del dashboard (900 px). El mensaje y su prompt
        son textos largos: en el ancho de siempre no se leían. -->
-  <Modal :show.sync="show" :on-close="onClose" size="medium">
+  <Modal v-model:show="show" :on-close="onClose" size="medium">
     <div class="flex flex-col h-auto overflow-auto">
       <woot-modal-header
         :header-title="$t('CANNED_MGMT.ADD.TITLE')"

@@ -10,6 +10,7 @@ import { dynamicTime } from 'shared/helpers/timeHelper';
 import FluentIcon from 'shared/components/FluentIcon/DashboardIcon.vue';
 
 export default {
+  emits: ['onSortChange'],
   components: {
     EmptyState,
     Spinner,

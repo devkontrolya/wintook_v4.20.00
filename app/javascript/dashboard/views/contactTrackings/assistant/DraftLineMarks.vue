@@ -78,7 +78,7 @@ export default {
   mounted() {
     this.attach();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.detach();
   },
   methods: {

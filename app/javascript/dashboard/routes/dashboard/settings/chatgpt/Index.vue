@@ -71,7 +71,7 @@ const addDataResource = () => {
       </template>
     </BaseSettingsHeader>
     <EmbeddingIndex />
-    <woot-modal :show.sync="showDataResource" :on-close="hideDataResource">
+    <woot-modal v-model:show="showDataResource" :on-close="hideDataResource">
       <DataResourceForm
         :on-close="hideDataResource"
         :data-resource="dataResource"

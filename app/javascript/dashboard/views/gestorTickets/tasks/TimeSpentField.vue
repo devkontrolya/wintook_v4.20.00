@@ -7,13 +7,17 @@ const PRESETS = [15, 30, 60, 120];
 
 export default {
   name: 'TimeSpentField',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Number, default: null },
+    modelValue: { type: Number, default: null },
     required: { type: Boolean, default: false },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     presets() {
       return PRESETS;
     },
@@ -30,7 +34,7 @@ export default {
     },
     set(hours, minutes) {
       const total = Number(hours || 0) * 60 + Number(minutes || 0);
-      this.$emit('input', total > 0 ? Math.round(total) : null);
+      this.$emit('update:modelValue', total > 0 ? Math.round(total) : null);
     },
     onHours(event) {
       this.set(event.target.value, this.minutes);
@@ -61,7 +65,7 @@ export default {
             ? 'bg-woot-50 border-woot-300 text-woot-700 dark:bg-woot-900/40 dark:border-woot-600 dark:text-woot-200'
             : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700'
         "
-        @click="$emit('input', preset)"
+        @click="$emit('update:modelValue', preset)"
       >
         {{ label(preset) }}
       </button>

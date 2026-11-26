@@ -1,4 +1,5 @@
-import Vue, { createApp, defineAsyncComponent } from 'vue';
+import '../shared/helpers/compatSetup';
+import { createApp, defineAsyncComponent } from 'vue';
 import { createLegacyI18n } from '../shared/helpers/i18n';
 import VueDOMPurifyHTML from 'vue-dompurify-html';
 import Formulate from 'shared/components/formulate';
@@ -18,8 +19,6 @@ const PhoneInput = defineAsyncComponent(() =>
   import('../widget/components/Form/PhoneInput.vue')
 );
 
-Vue.use(VueDOMPurifyHTML, domPurifyConfig);
-Vue.directive('on-clickaway', onClickaway);
 
 const i18nConfig = createLegacyI18n(i18n);
 
@@ -42,10 +41,6 @@ const formulateOptions = {
     error: 'text-red-400 mt-2 text-xs leading-3 font-medium',
   },
 };
-// Event Bus
-Vue.prototype.$emitter = emitter;
-
-Vue.config.productionTip = false;
 
 window.onload = () => {
   const app = createApp(App);
@@ -58,6 +53,10 @@ window.onload = () => {
   app.use(router);
   app.use(store);
   app.use(i18nConfig);
+  app.use(VueDOMPurifyHTML, domPurifyConfig);
+  app.directive('on-clickaway', onClickaway);
+  // Event Bus
+  app.config.globalProperties.$emitter = emitter;
   // Formularios (antes @braid/vue-formulate): mismos <FormulateForm>/<FormulateInput>.
   app.use(Formulate, formulateOptions);
   window.WOOT_WIDGET = app.mount('#app');

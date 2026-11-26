@@ -3,6 +3,7 @@ import ShowMore from 'dashboard/components/widgets/ShowMore.vue';
 import AgentBotType from './AgentBotType.vue';
 
 export default {
+  emits: ['delete', 'edit'],
   components: { ShowMore, AgentBotType },
   props: {
     agentBot: {

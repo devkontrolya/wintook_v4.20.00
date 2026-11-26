@@ -31,6 +31,7 @@ import {
 } from './templateForm';
 
 export default {
+  emits: ['resetTemplate', 'sendMessage'],
   components: { TemplateExtraFields, TemplateVariableHint },
   props: {
     template: {

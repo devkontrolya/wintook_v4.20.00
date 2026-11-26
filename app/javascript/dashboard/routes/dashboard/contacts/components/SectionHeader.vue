@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['conversation', 'events', 'notes'],
   methods: {
     onClickNotes() {
       this.$emit('notes');

@@ -28,6 +28,7 @@ import {
 const ACCESS_CHECKS = { dispatch: canDispatch };
 
 export default {
+  emits: ['addKanbanType', 'addLabel', 'toggleAccounts'],
   components: {
     AccountContext,
     SecondaryNavItem,

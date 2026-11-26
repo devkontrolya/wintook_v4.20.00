@@ -1,6 +1,7 @@
 <script>
 import WithLabel from './WithLabel.vue';
 export default {
+  emits: ['update:modelValue'],
   components: {
     WithLabel,
   },
@@ -17,7 +18,7 @@ export default {
       type: String,
       required: true,
     },
-    value: {
+    modelValue: {
       type: String,
       default: '',
     },
@@ -28,6 +29,13 @@ export default {
     errorMessage: {
       type: String,
       default: '',
+    },
+  },
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
     },
   },
 };
@@ -47,7 +55,7 @@ export default {
         :variant="value === option.value ? '' : 'hollow'"
         :color-scheme="value === option.value ? 'primary' : 'secondary'"
         size="small"
-        @click="$emit('input', option.value)"
+        @click="$emit('update:modelValue', option.value)"
       >
         {{ option.label }}
       </woot-button>

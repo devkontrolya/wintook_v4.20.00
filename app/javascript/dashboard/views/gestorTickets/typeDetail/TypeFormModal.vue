@@ -34,6 +34,7 @@ const OFFERED_CLASSES = ['support', 'commercial', 'work_order', 'project'];
 const CLASS_FLAG = Object.fromEntries(CASE_CLASSES.map(c => [c.key, c.flag]));
 
 export default {
+  emits: ['close', 'saved'],
   name: 'TypeFormModal',
   props: {
     show: {

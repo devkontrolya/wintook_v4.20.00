@@ -3,6 +3,7 @@ import validations from './validations';
 import { useVuelidate } from '@vuelidate/core';
 
 export default {
+  emits: ['input', 'isInValid', 'unit'],
   props: {
     threshold: {
       type: Number,
@@ -93,7 +94,7 @@ export default {
       :label="label"
       :placeholder="placeholder"
       :error="thresholdTimeErrorMessage"
-      @input="onThresholdTimeChange"
+      @update:model-value="onThresholdTimeChange"
     />
     <!-- the mt-7 handles the label offset -->
     <div class="mt-7">

@@ -1,4 +1,5 @@
 <script setup>
+defineEmits(['click', 'input']);
 defineProps({
   inputValue: {
     type: String,

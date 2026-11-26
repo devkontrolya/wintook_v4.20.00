@@ -33,6 +33,7 @@ const recordingType = () =>
   AUDIO_TYPES.find(type => window.MediaRecorder?.isTypeSupported?.(type)) || '';
 
 export default {
+  emits: ['done', 'loaded', 'navigate'],
   name: 'AssistantChat',
   components: { ProposalCard, AssistantDataCard },
   props: {
@@ -77,7 +78,7 @@ export default {
   mounted() {
     this.load();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.stopTimer();
     this.releaseMic();
   },

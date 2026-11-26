@@ -22,6 +22,7 @@ class FunnelMetricsAPI extends ApiClient {
 const api = new FunnelMetricsAPI();
 
 export default {
+  emits: ['close'],
   name: 'FunnelMetricsModal',
   props: {
     show: { type: Boolean, default: false },

@@ -650,7 +650,7 @@ export default {
       </div>
     </div>
 
-    <woot-modal :show.sync="showPrompts" :on-close="hidePrompts">
+    <woot-modal v-model:show="showPrompts" :on-close="hidePrompts">
       <div class="h-auto overflow-auto flex flex-col">
         <woot-modal-header header-title="Prompts de contenido - Foro..." />
         <form class="flex flex-col w-full" @submit.prevent="setContentPrompts()">
@@ -673,7 +673,7 @@ export default {
 
 
 
-    <woot-modal :show.sync="showOptions" :on-close="hideOptions" size="medium">
+    <woot-modal v-model:show="showOptions" :on-close="hideOptions" size="medium">
       <div class="h-auto overflow-auto flex flex-col">
         <woot-modal-header header-title="Control de Foros para entrenamiento." />
         <div class="flex flex-col w-full p-5">
@@ -764,7 +764,7 @@ export default {
       </div>
     </div>
 
-    <woot-modal :show.sync="showPrompts" :on-close="hidePrompts">
+    <woot-modal v-model:show="showPrompts" :on-close="hidePrompts">
       <div class="h-auto overflow-auto flex flex-col">
         <woot-modal-header header-title="Prompts de contenido - Foro..." />
         <form class="flex flex-col w-full" @submit.prevent="setContentPrompts()">
@@ -785,7 +785,11 @@ export default {
       </div>
     </woot-modal>
 
-    <woot-modal :show.sync="showOptions" :on-close="hideOptions" size="medium">
+    <woot-modal
+      v-model:show="showOptions"
+      :on-close="hideOptions"
+      size="medium"
+    >
       <div class="h-auto overflow-auto flex flex-col">
         <woot-modal-header header-title="Control de Foros para entrenamiento." />
         <div class="flex flex-col w-full p-5">

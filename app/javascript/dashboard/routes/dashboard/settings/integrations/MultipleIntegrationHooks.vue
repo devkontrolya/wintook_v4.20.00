@@ -2,6 +2,7 @@
 import { mapGetters } from 'vuex';
 import { useIntegrationHook } from 'dashboard/composables/useIntegrationHook';
 export default {
+  emits: ['delete'],
   props: {
     integrationId: {
       type: String,

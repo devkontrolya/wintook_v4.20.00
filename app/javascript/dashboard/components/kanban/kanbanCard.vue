@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['drag-start'],
   name: 'KanbanCard',
   props: {
     card: {

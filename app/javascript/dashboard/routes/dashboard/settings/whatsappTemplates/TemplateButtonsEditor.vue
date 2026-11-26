@@ -37,12 +37,12 @@ const ICONS = {
 export default {
   components: { Draggable: draggable },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       required: true,
     },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return {
       buttonTypes: BUTTON_TYPES,
@@ -53,12 +53,17 @@ export default {
     };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     quickReplies: {
       get() {
         return this.value.filter(isQuickReply);
       },
       set(lista) {
-        this.$emit('input', [...lista, ...this.actions]);
+        this.$emit('update:modelValue', [...lista, ...this.actions]);
       },
     },
     actions: {
@@ -66,7 +71,7 @@ export default {
         return this.value.filter(b => !isQuickReply(b));
       },
       set(lista) {
-        this.$emit('input', [...this.quickReplies, ...lista]);
+        this.$emit('update:modelValue', [...this.quickReplies, ...lista]);
       },
     },
     quickCount() {
@@ -110,7 +115,7 @@ export default {
       if (this.blocker(tipo)) return;
       const boton = newButton(tipo);
       this.$emit(
-        'input',
+        'update:modelValue',
         isQuickReply(boton)
           ? [...this.quickReplies, boton, ...this.actions]
           : [...this.quickReplies, ...this.actions, boton]
@@ -118,13 +123,13 @@ export default {
     },
     remove(boton) {
       this.$emit(
-        'input',
+        'update:modelValue',
         this.value.filter(b => b !== boton)
       );
     },
     update(boton, cambios) {
       this.$emit(
-        'input',
+        'update:modelValue',
         this.value.map(b => (b === boton ? Object.assign(b, cambios) : b))
       );
     },
@@ -199,7 +204,7 @@ export default {
               <fluent-icon :icon="icon(boton.type)" size="14" class="mt-2.5" />
               <div class="flex-1 min-w-0">
                 <woot-input
-                  :value="boton.text"
+                  :model-value="boton.text"
                   :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT')"
                   :placeholder="
                     $t(
@@ -208,7 +213,7 @@ export default {
                   "
                   :help-text="textCount(boton)"
                   class="!mb-0"
-                  @input="update(boton, { text: $event })"
+                  @update:model-value="update(boton, { text: $event })"
                 />
               </div>
               <woot-button
@@ -248,23 +253,23 @@ export default {
 
                 <woot-input
                   v-if="boton.type !== 'COPY_CODE'"
-                  :value="boton.text"
+                  :model-value="boton.text"
                   :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT')"
                   :placeholder="
                     $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.TEXT_PLACEHOLDER')
                   "
                   :help-text="textCount(boton)"
                   class="!mb-0"
-                  @input="update(boton, { text: $event })"
+                  @update:model-value="update(boton, { text: $event })"
                 />
 
                 <template v-if="boton.type === 'URL'">
                   <woot-input
-                    :value="urlBase(boton)"
+                    :model-value="urlBase(boton)"
                     :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL')"
                     placeholder="https://"
                     class="!mb-0"
-                    @input="setUrlBase(boton, $event)"
+                    @update:model-value="setUrlBase(boton, $event)"
                   />
                   <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                     <label class="inline-flex items-center gap-1 !mb-0">
@@ -288,7 +293,7 @@ export default {
                   </div>
                   <woot-input
                     v-if="isDynamicUrl(boton)"
-                    :value="buttonExample(boton)"
+                    :model-value="buttonExample(boton)"
                     :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_EXAMPLE')"
                     :placeholder="
                       $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.EXAMPLE_URL')
@@ -297,13 +302,13 @@ export default {
                       $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.URL_DYNAMIC_HINT')
                     "
                     class="!mb-0"
-                    @input="setExample(boton, $event)"
+                    @update:model-value="setExample(boton, $event)"
                   />
                 </template>
 
                 <woot-input
                   v-if="boton.type === 'PHONE_NUMBER'"
-                  :value="boton.phone_number"
+                  :model-value="boton.phone_number"
                   :label="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.PHONE')"
                   :placeholder="
                     $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.PHONE_PLACEHOLDER')
@@ -314,12 +319,12 @@ export default {
                       : ''
                   "
                   class="!mb-0"
-                  @input="update(boton, { phone_number: $event })"
+                  @update:model-value="update(boton, { phone_number: $event })"
                 />
 
                 <woot-input
                   v-if="boton.type === 'COPY_CODE'"
-                  :value="buttonExample(boton)"
+                  :model-value="buttonExample(boton)"
                   :label="
                     $t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.EXAMPLE_CODE', {
                       max: copyCodeMax,
@@ -327,7 +332,7 @@ export default {
                   "
                   :help-text="$t('WHATSAPP_TEMPLATE_EDITOR.BUTTONS.CODE_HINT')"
                   class="!mb-0"
-                  @input="setExample(boton, $event)"
+                  @update:model-value="setExample(boton, $event)"
                 />
               </div>
               <woot-button

@@ -1,6 +1,7 @@
 <script>
 import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 export default {
+  emits: ['click'],
   components: {
     Thumbnail,
   },

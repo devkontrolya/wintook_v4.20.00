@@ -550,7 +550,7 @@ export default {
   },
   // ⚠ Era `beforeUnmount`, que en Vue 2.7 con la Options API no existe: el
   // temporizador de validación nunca se limpiaba al salir de la pantalla.
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.validateTimer);
     clearInterval(this.progressTimer);
     emitter.off(ASSISTANT_SOURCES_CHANGED, this.onSourcesChanged);
@@ -1849,14 +1849,14 @@ export default {
                 </h3>
                 <AgentStructure
                   class="flex-1 min-h-0"
-                  :value="trainingStructure"
+                  :model-value="trainingStructure"
                   :definition="proposal"
                   :titles="sectionTitles"
                   :route-options="routeOptions"
                   :issues="nodeIssues"
                   :inbox-id="inboxId"
                   :can-explain="canExplainTraining"
-                  @input="onSectionsInput"
+                  @update:model-value="onSectionsInput"
                   @updateDefinition="updateDefinition"
                   @explain="explainFragment"
                 />

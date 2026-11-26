@@ -8,6 +8,7 @@ import { mapGetters } from 'vuex';
 import { CONTACTS_EVENTS } from '../../helper/AnalyticsHelper/events';
 
 export default {
+  emits: ['close'],
   components: { MergeContact },
   props: {
     primaryContact: {

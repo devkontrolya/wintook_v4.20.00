@@ -36,6 +36,7 @@ import wootConstants from 'dashboard/constants/globals';
 import { LOCAL_STORAGE_KEYS } from 'dashboard/constants/localStorage';
 
 export default {
+  emits: ['contactPanelToggle'],
   components: {
     Message,
     ReplyBox,
@@ -276,7 +277,7 @@ export default {
     this.fetchSuggestions();
   },
 
-  beforeDestroy() {
+  beforeUnmount() {
     this.removeBusListeners();
     this.removeScrollListener();
   },
@@ -598,7 +599,7 @@ export default {
       </div>
       <ReplyBox
         :conversation-id="currentChat.id"
-        :popout-reply-box.sync="isPopOutReplyBox"
+        v-model:popout-reply-box="isPopOutReplyBox"
         @click="showPopOutReplyBox"
       />
     </div>

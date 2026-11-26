@@ -2,6 +2,7 @@
 import TestimonialCard from './TestimonialCard.vue';
 import { getTestimonialContent } from '../../../../../api/testimonials';
 export default {
+  emits: ['resizeContainers'],
   components: { TestimonialCard },
   data() {
     return { testimonials: [] };

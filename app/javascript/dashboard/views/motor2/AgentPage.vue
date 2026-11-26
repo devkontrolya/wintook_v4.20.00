@@ -196,7 +196,7 @@ export default {
         this.templateId,
         !this.agent.testing
       );
-      this.$set(this.agent, 'testing', data.testing);
+      this.agent.testing = data.testing;
     },
     async backToV1() {
       // eslint-disable-next-line no-alert

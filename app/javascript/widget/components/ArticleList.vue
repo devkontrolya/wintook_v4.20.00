@@ -2,6 +2,7 @@
 import ArticleListItem from './ArticleListItem.vue';
 
 export default {
+  emits: ['click'],
   components: {
     ArticleListItem,
   },

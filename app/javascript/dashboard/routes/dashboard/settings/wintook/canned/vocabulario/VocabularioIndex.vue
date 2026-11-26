@@ -25,7 +25,7 @@
       </div>
     </div>
 
-      <woot-modal :show.sync="showPalabra" :on-close="hidePalabra">
+    <woot-modal v-model:show="showPalabra" :on-close="hidePalabra">
         <div class="column content-box">
           <woot-modal-header
             :header-title="'Vocabulario EVAi'"
@@ -143,7 +143,7 @@
       </woot-modal>
 
       <woot-delete-modal
-        :show.sync="showDeleteConfirmationPalabra"
+      v-model:show="showDeleteConfirmationPalabra"
         :on-close="closeDeletePopupPalabra"
         :on-confirm="confirmDeletionPalabra"
         :title="'Confirmar eliminación'"

@@ -53,7 +53,7 @@ export default {
 
     document.body.addEventListener('mouseup', this.onMouseUp);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     document.body.removeEventListener('mouseup', this.onMouseUp);
   },
   methods: {

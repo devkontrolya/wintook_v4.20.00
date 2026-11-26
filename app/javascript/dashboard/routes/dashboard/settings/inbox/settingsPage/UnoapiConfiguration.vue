@@ -267,7 +267,6 @@ export default {
       <label :class="{ error: v$.sendAgentName.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="sendAgentName"
-          :value="sendAgentName"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
           {{ $t('INBOX_MGMT.ADD.WHATSAPP.SEND_AGENT_NAME.LABEL') }}
@@ -281,7 +280,6 @@ export default {
       <label :class="{ error: v$.ignoreGroupMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="ignoreGroupMessages"
-          :value="ignoreGroupMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.IGNORE_GROUPS.LABEL') }}
@@ -295,7 +293,6 @@ export default {
       <label :class="{ error: v$.ignoreHistoryMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="ignoreHistoryMessages"
-          :value="ignoreHistoryMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
           {{ $t('INBOX_MGMT.ADD.WHATSAPP.IGNORE_HISTORY.LABEL') }}
@@ -309,7 +306,6 @@ export default {
       <label :class="{ error: v$.webhookSendNewMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="webhookSendNewMessages"
-          :value="webhookSendNewMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
           {{ $t('INBOX_MGMT.ADD.WHATSAPP.WEBWOOK_SEND_NEW_MESSAGES.LABEL') }}
@@ -322,7 +318,6 @@ export default {
       <label :class="{ error: v$.ignoreBroadcastStatuses.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="ignoreBroadcastStatuses"
-          :value="ignoreBroadcastStatuses"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.IGNORE_BROADCAST_STATUSES.LABEL') }}
@@ -336,7 +331,6 @@ export default {
       <label :class="{ error: v$.ignoreBroadcastMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="ignoreBroadcastMessages"
-          :value="ignoreBroadcastMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.IGNORE_BROADCAST_MESSAGES.LABEL') }}
@@ -350,7 +344,6 @@ export default {
       <label :class="{ error: v$.ignoreOwnMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="ignoreOwnMessages"
-          :value="ignoreOwnMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.IGNORE_OWN_MESSAGES.LABEL') }}
@@ -364,7 +357,6 @@ export default {
       <label :class="{ error: v$.ignoreYourselfMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="ignoreYourselfMessages"
-          :value="ignoreYourselfMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.IGNORE_YOURSELF_MESSAGES.LABEL') }}
@@ -378,7 +370,6 @@ export default {
       <label :class="{ error: v$.sendConnectionStatus.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="sendConnectionStatus"
-          :value="sendConnectionStatus"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.SEND_CONNECTION_STATUS.LABEL') }}
@@ -392,7 +383,6 @@ export default {
       <label :class="{ error: v$.notifyFailedMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="notifyFailedMessages"
-          :value="notifyFailedMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.NOTIFY_FAILED_MESSAGES.LABEL') }}
@@ -406,7 +396,6 @@ export default {
       <label :class="{ error: v$.composingMessage.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="composingMessage"
-          :value="composingMessage"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.COMPOSING_MESSAGE.LABEL') }}
@@ -420,7 +409,6 @@ export default {
       <label :class="{ error: v$.sendReactionAsReply.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="sendReactionAsReply"
-          :value="sendReactionAsReply"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.SEND_REACTION_AS_REPLY.LABEL') }}
@@ -434,7 +422,6 @@ export default {
       <label :class="{ error: v$.sendProfilePicture.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="sendProfilePicture"
-          :value="sendProfilePicture"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.SEND_PROFILE_PICTURE.LABEL') }}

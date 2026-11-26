@@ -10,6 +10,7 @@ import { URLPattern } from 'urlpattern-polyfill';
 import { CAMPAIGNS_EVENTS } from '../../../../helper/AnalyticsHelper/events';
 
 export default {
+  emits: ['onClose'],
   components: {
     WootDateTimePicker,
     WootMessageEditor,

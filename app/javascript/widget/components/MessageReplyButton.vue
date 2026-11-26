@@ -2,6 +2,7 @@
 import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 
 export default {
+  emits: ['click'],
   name: 'MessageReplyButton',
   components: { FluentIcon },
 };

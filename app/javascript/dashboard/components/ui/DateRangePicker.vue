@@ -2,6 +2,7 @@
 import DatePicker from 'vue-datepicker-next';
 import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 export default {
+  emits: ['change'],
   components: { DatePicker: markVue3(DatePicker) },
   props: {
     confirmText: {

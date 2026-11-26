@@ -32,6 +32,7 @@
 import { mapGetters } from 'vuex';
 
 export default {
+  emits: ['active-questions'],
   props: {
     onToggleCreateQuestion: {
       type: Function,

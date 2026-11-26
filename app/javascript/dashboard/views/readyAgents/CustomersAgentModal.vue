@@ -405,7 +405,7 @@ export default {
     hoursOf(key) {
       const area = this.area(key);
       if (!area.hours)
-        this.$set(area, 'hours', { from: '', to: '', days: 'weekdays' });
+        area.hours = { from: '', to: '', days: 'weekdays' };
       return area.hours;
     },
     area(key) {

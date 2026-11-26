@@ -1,6 +1,7 @@
 <script>
 import { debounce } from '@chatwoot/utils';
 export default {
+  emits: ['search'],
   props: {
     placeholder: {
       type: String,

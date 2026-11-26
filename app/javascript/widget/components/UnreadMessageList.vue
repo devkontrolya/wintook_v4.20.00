@@ -7,6 +7,7 @@ import UnreadMessage from 'widget/components/UnreadMessage.vue';
 import { isWidgetColorLighter } from 'shared/helpers/colorHelper';
 
 export default {
+  emits: ['close'],
   name: 'Unread',
   components: {
     FluentIcon,

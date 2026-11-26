@@ -6,6 +6,7 @@ import { getRandomColor } from 'dashboard/helper/labelColor';
 import { useVuelidate } from '@vuelidate/core';
 
 export default {
+  emits: ['close'],
   props: {
     prefillTitle: {
       type: String,
@@ -76,7 +77,7 @@ export default {
         :placeholder="$t('LABEL_MGMT.FORM.NAME.PLACEHOLDER')"
         :error="labelTitleErrorMessage"
         data-testid="label-title"
-        @input="v$.title.$touch"
+        @update:model-value="v$.title.$touch"
       />
 
       <woot-input
@@ -86,7 +87,7 @@ export default {
         :label="$t('LABEL_MGMT.FORM.DESCRIPTION.LABEL')"
         :placeholder="$t('LABEL_MGMT.FORM.DESCRIPTION.PLACEHOLDER')"
         data-testid="label-description"
-        @input="v$.description.$touch"
+        @update:model-value="v$.description.$touch"
       />
 
       <div class="w-full">

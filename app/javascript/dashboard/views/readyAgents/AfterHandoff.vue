@@ -6,15 +6,19 @@
 <script>
 export default {
   name: 'AfterHandoff',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
     templates: { type: Array, default: () => [] },
     // ¿Agenda citas? (si no, no se enseña el recordatorio de la cita).
     appointments: { type: Boolean, default: false },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     notice() {
       return this.value.appointment_notice || { on: false, template: '' };
     },
@@ -24,7 +28,7 @@ export default {
       return this.$t(`READY_AGENTS.FIELDS.${key}`, params);
     },
     set(field, val) {
-      this.$emit('input', { ...this.value, [field]: val });
+      this.$emit('update:modelValue', { ...this.value, [field]: val });
     },
     setNotice(field, val) {
       this.set('appointment_notice', { ...this.notice, [field]: val });

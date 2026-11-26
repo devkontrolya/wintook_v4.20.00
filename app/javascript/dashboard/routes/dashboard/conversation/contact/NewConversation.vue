@@ -2,6 +2,7 @@
 import ConversationForm from './ConversationForm.vue';
 
 export default {
+  emits: ['cancel'],
   components: {
     ConversationForm,
   },

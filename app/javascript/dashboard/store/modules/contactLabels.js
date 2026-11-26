@@ -1,4 +1,3 @@
-import Vue from 'vue';
 import types from '../mutation-types';
 import ContactAPI from '../../api/contacts';
 
@@ -76,7 +75,7 @@ export const mutations = {
     };
   },
   [types.SET_CONTACT_LABELS]: ($state, { id, data }) => {
-    Vue.set($state.records, id, data);
+    $state.records[id] = data;
   },
 };
 

@@ -1,5 +1,5 @@
 <template>
-  <woot-modal :show.sync="show" :on-close="onClose">
+  <woot-modal v-model:show="show" :on-close="onClose">
     <div class="column content-box">
       <woot-modal-header :header-title="'OpenAI - Origen de Datos'"
         :header-content="'Entrenamiento de origenes de datos para ChatGPT.'" />

@@ -10,6 +10,12 @@ import { GROUP_BY_FILTER } from '../constants';
 const CUSTOM_DATE_RANGE_ID = 5;
 
 export default {
+  emits: [
+    'businessHoursToggle',
+    'dateRangeChange',
+    'filterChange',
+    'groupByFilterChange',
+  ],
   components: {
     WootDateRangePicker,
     Thumbnail,

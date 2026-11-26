@@ -15,6 +15,17 @@ import PriorityMark from './PriorityMark.vue';
 import SLACardLabel from './components/SLACardLabel.vue';
 
 export default {
+  emits: [
+    'assignAgent',
+    'assignLabel',
+    'assignPriority',
+    'assignTeam',
+    'contextMenuToggle',
+    'deSelectConversation',
+    'markAsUnread',
+    'selectConversation',
+    'updateConversationStatus',
+  ],
   components: {
     CardLabels,
     InboxName,

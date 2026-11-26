@@ -76,7 +76,7 @@ export default {
     this.fetch();
     this.loadSegments();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {

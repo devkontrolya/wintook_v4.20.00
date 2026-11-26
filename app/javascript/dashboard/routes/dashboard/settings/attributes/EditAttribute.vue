@@ -5,6 +5,7 @@ import { required, minLength } from '@vuelidate/validators';
 import { getRegexp } from 'shared/helpers/Validators';
 import { ATTRIBUTE_TYPES } from './constants';
 export default {
+  emits: ['onClose'],
   components: {},
   props: {
     selectedAttribute: {

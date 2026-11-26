@@ -378,7 +378,7 @@ export default {
       this.loading = false;
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('focus', this.refreshOptions);
   },
   methods: {
@@ -1239,8 +1239,8 @@ export default {
             </p>
             <WhatsappFlow
               v-if="isWhatsapp"
-              :touches.sync="form.touches"
-              :brief.sync="form.brief"
+              v-model:touches="form.touches"
+              v-model:brief="form.brief"
               :templates="inbox.templates"
               :attempts="attempts"
               :kind="kind"
@@ -1286,9 +1286,9 @@ export default {
               </div>
               <EmailEditor
                 :key="touchTab"
-                :value="currentEmail"
+                :model-value="currentEmail"
                 :signature="form.attend ? form.attend.email_signature : ''"
-                @input="setEmail(touchTab, $event)"
+                @update:model-value="setEmail(touchTab, $event)"
               />
               <div>
                 <woot-button

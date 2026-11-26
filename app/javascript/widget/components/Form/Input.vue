@@ -1,6 +1,7 @@
 <script>
 import { useDarkMode } from 'widget/composables/useDarkMode';
 export default {
+  emits: ['update:modelValue'],
   props: {
     label: {
       type: String,
@@ -14,7 +15,7 @@ export default {
       type: String,
       default: '',
     },
-    value: {
+    modelValue: {
       type: [String, Number],
       required: true,
     },
@@ -32,6 +33,11 @@ export default {
     return { getThemeClass };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     labelClass() {
       return this.error
         ? `text-red-400 ${this.getThemeClass(
@@ -63,7 +69,7 @@ export default {
   },
   methods: {
     onChange(event) {
-      this.$emit('input', event.target.value);
+      this.$emit('update:modelValue', event.target.value);
     },
   },
 };

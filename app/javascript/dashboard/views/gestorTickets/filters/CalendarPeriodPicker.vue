@@ -15,15 +15,20 @@ import {
 export default {
   name: 'CalendarPeriodPicker',
   props: {
-    value: { type: String, required: true },
+    modelValue: { type: String, required: true },
     from: { type: String, default: '' },
     to: { type: String, default: '' },
   },
-  emits: ['input', 'custom'],
+  emits: ['update:modelValue', 'custom'],
   data() {
     return { draftFrom: this.from, draftTo: this.to };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     periods() {
       return CALENDAR_PERIODS;
     },
@@ -60,7 +65,7 @@ export default {
       :value="value"
       class="!mb-0 text-sm w-44"
       :aria-label="$t('CASE_TICKETS.FILTERS.CAL_PERIODS.LABEL')"
-      @change="$emit('input', $event.target.value)"
+      @change="$emit('update:modelValue', $event.target.value)"
     >
       <option v-for="p in periods" :key="p" :value="p">
         {{ $t(`CASE_TICKETS.FILTERS.CAL_PERIODS.${p}`) }}

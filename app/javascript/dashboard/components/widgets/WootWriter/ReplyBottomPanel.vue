@@ -17,6 +17,12 @@ import { REPLY_EDITOR_MODES } from './constants';
 import { mapGetters } from 'vuex';
 
 export default {
+  emits: [
+    'replaceText',
+    'selectWhatsappTemplate',
+    'toggleEditor',
+    'toggleInsertArticle',
+  ],
   name: 'ReplyBottomPanel',
   components: { FileUpload, VideoCallButton, AIAssistanceButton },
   mixins: [inboxMixin],

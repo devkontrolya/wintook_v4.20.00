@@ -1,6 +1,7 @@
 <script>
 import ChannelSelector from '../ChannelSelector.vue';
 export default {
+  emits: ['channelItemClick'],
   components: { ChannelSelector },
   props: {
     channel: {

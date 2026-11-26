@@ -95,7 +95,7 @@ export default {
     },
     // «Lo revisé»: los números que no venían en las instrucciones los confirmó la persona.
     confirm(item) {
-      this.$set(item, 'checkedByHand', true);
+      item.checkedByHand = true;
       this.picked = { ...this.picked, [item.key]: true };
     },
     toggle(item) {

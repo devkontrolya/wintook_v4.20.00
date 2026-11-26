@@ -54,10 +54,9 @@ const normalize = text =>
 
 export default {
   components: { FichaSheet, FichaTicket, FichaModal },
-  model: { prop: 'value', event: 'input' },
   props: {
     cards: { type: Array, default: () => [] },
-    value: { type: Array, default: () => [] },
+    modelValue: { type: Array, default: () => [] },
     disabled: { type: Boolean, default: false },
     only: { type: Array, default: null },
     query: { type: String, default: '' },
@@ -70,13 +69,18 @@ export default {
     // Lo capturado (para ✨ en hojas y tickets): { name, items }.
     suggestContext: { type: Object, default: () => ({}) },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     // modalKey: la hoja o el ticket que se está configurando (modal amplio).
     // modalDraft: lo capturado en el modal; solo se guarda (y se marca) con Aceptar.
     return { open: [], modalKey: null, modalDraft: null };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     visibleCards() {
       const texto = normalize(this.query.trim());
       return this.cards.filter(card => {
@@ -131,7 +135,7 @@ export default {
       const lista = marcar
         ? [...this.value, { key: card.key }]
         : this.value.filter(item => item.key !== card.key);
-      this.$emit('input', lista);
+      this.$emit('update:modelValue', lista);
     },
     // La casilla del navegador se palomea sola con el clic: si se abrió el modal (aún no
     // está marcada), se regresa a vacía hasta que se dé Aceptar.
@@ -166,7 +170,7 @@ export default {
             item.key === card.key ? conConfig(item) : item
           )
         : [...this.value, conConfig({ key: card.key })];
-      this.$emit('input', lista);
+      this.$emit('update:modelValue', lista);
       this.closeModal();
     },
     sheetOf(card) {
@@ -194,12 +198,12 @@ export default {
       const listas = group.cards
         .filter(card => card.status === 'ready' && !this.isOn(card))
         .map(card => ({ key: card.key }));
-      this.$emit('input', [...this.value, ...listas]);
+      this.$emit('update:modelValue', [...this.value, ...listas]);
     },
     clearGroup(group) {
       const llaves = group.cards.map(card => card.key);
       this.$emit(
-        'input',
+        'update:modelValue',
         this.value.filter(item => !llaves.includes(item.key))
       );
     },
@@ -231,7 +235,7 @@ export default {
     },
     togglePart(card, part) {
       if (!this.isOn(card)) {
-        this.$emit('input', [
+        this.$emit('update:modelValue', [
           ...this.value,
           { key: card.key, parts: [part.key] },
         ]);
@@ -246,13 +250,13 @@ export default {
       const parts = elegidos.length === todas.length ? undefined : elegidos;
       if (parts && !parts.length) {
         this.$emit(
-          'input',
+          'update:modelValue',
           this.value.filter(item => item.key !== card.key)
         );
         return;
       }
       this.$emit(
-        'input',
+        'update:modelValue',
         this.value.map(item =>
           item.key === card.key ? { key: card.key, parts } : item
         )
@@ -498,19 +502,19 @@ export default {
         <FichaSheet
           v-if="modalCard.kind === 'sheet'"
           :card="modalCard"
-          :value="modalDraft"
+          :model-value="modalDraft"
           :disabled="disabled"
           :suggest-context="suggestContext"
-          @input="modalDraft = $event"
+          @update:model-value="modalDraft = $event"
         />
         <FichaTicket
           v-else
           :card="modalCard"
-          :value="modalDraft"
+          :model-value="modalDraft"
           :disabled="disabled"
           :escalation-options="escalationOptions"
           :suggest-context="suggestContext"
-          @input="modalDraft = $event"
+          @update:model-value="modalDraft = $event"
         />
       </template>
     </FichaModal>

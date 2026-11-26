@@ -30,9 +30,11 @@ const varFromText = (texto, indice) => {
 };
 
 export default {
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, default: () => ({ questions: [], when: 'start' }) },
+    modelValue: {
+      type: Object,
+      default: () => ({ questions: [], when: 'start' }),
+    },
     // [{ value, label }]: rutas donde pueden ir las preguntas.
     routeOptions: { type: Array, default: () => [] },
     // Lo capturado (para ✨): { name, items, objective }.
@@ -42,11 +44,16 @@ export default {
     hasWelcome: { type: Boolean, default: false },
     disabled: { type: Boolean, default: false },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return { suggesting: false };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     questions() {
       return this.value.questions || [];
     },
@@ -59,7 +66,7 @@ export default {
       return this.$t(`TRACKING_TEMPLATES.FICHA.${key}`, args);
     },
     emit(cambios) {
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         questions: this.questions,
         when: this.when,
         ...cambios,

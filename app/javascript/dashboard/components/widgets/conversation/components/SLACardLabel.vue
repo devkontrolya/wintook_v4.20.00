@@ -74,7 +74,7 @@ export default {
     this.updateSlaStatus();
     this.createTimer();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (this.timer) {
       clearTimeout(this.timer);
     }

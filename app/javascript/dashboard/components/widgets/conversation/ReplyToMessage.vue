@@ -2,6 +2,7 @@
 import MessagePreview from 'dashboard/components/widgets/conversation/MessagePreview.vue';
 
 export default {
+  emits: ['dismiss'],
   components: { MessagePreview },
   props: {
     message: {

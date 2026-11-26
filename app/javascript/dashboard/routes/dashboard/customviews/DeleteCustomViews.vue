@@ -2,6 +2,7 @@
 import { useAlert } from 'dashboard/composables';
 import { CONTACTS_EVENTS } from '../../../helper/AnalyticsHelper/events';
 export default {
+  emits: ['close'],
   props: {
     showDeletePopup: {
       type: Boolean,

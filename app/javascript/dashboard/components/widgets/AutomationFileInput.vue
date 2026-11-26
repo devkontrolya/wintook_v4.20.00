@@ -2,6 +2,7 @@
 import { useAlert } from 'dashboard/composables';
 import Spinner from 'shared/components/Spinner.vue';
 export default {
+  emits: ['input'],
   components: {
     Spinner,
   },

@@ -4,6 +4,7 @@ import FormButton from 'v3/components/Form/Button.vue';
 import { useVuelidate } from '@vuelidate/core';
 import { required, minLength, email } from '@vuelidate/validators';
 export default {
+  emits: ['updateUser'],
   components: {
     FormButton,
   },
@@ -100,7 +101,7 @@ export default {
       :error="`${
         v$.userName.$error ? $t('PROFILE_SETTINGS.FORM.NAME.ERROR') : ''
       }`"
-      @input="v$.userName.$touch"
+      @update:model-value="v$.userName.$touch"
     />
     <woot-input
       v-model="userDisplayName"
@@ -113,7 +114,7 @@ export default {
           ? $t('PROFILE_SETTINGS.FORM.DISPLAY_NAME.ERROR')
           : ''
       }`"
-      @input="v$.userDisplayName.$touch"
+      @update:model-value="v$.userDisplayName.$touch"
     />
     <woot-input
       v-if="emailEnabled"
@@ -125,7 +126,7 @@ export default {
       :error="`${
         v$.userEmail.$error ? $t('PROFILE_SETTINGS.FORM.EMAIL.ERROR') : ''
       }`"
-      @input="v$.userEmail.$touch"
+      @update:model-value="v$.userEmail.$touch"
     />
     <FormButton
       type="submit"

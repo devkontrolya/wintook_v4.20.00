@@ -2,6 +2,7 @@
 import Attribute from './ContactAttribute.vue';
 
 export default {
+  emits: ['createAttribute', 'update'],
   components: { Attribute },
   props: {
     contact: {

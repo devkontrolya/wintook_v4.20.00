@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['messageProcessed'],
     components: {
         // TemplatesPicker,
         // TemplateParser,

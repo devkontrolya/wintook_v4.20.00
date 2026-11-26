@@ -14,6 +14,7 @@ import caseAiWriter from 'dashboard/mixins/caseAiWriter';
 const PER_PAGE = 10;
 
 export default {
+  emits: ['changed', 'count'],
   name: 'TicketNotes',
   components: { VeTable, TableFooter, WootMessageEditor },
   mixins: [caseAiWriter],

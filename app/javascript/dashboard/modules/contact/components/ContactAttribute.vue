@@ -2,6 +2,7 @@
 import EmojiOrIcon from 'shared/components/EmojiOrIcon.vue';
 
 export default {
+  emits: ['update'],
   components: {
     EmojiOrIcon,
   },

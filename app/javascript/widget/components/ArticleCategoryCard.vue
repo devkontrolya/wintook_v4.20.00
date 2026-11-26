@@ -4,6 +4,7 @@ import ArticleList from './ArticleList.vue';
 import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 
 export default {
+  emits: ['view', 'viewAll'],
   components: { FluentIcon, ArticleList },
   props: {
     title: {

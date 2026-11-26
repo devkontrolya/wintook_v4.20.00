@@ -94,7 +94,7 @@ export default {
             ? $t('PROFILE_SETTINGS.FORM.CURRENT_PASSWORD.ERROR')
             : ''
         }`"
-        @input="v$.currentPassword.$touch"
+        @update:model-value="v$.currentPassword.$touch"
       />
 
       <woot-input
@@ -107,7 +107,7 @@ export default {
         :error="`${
           v$.password.$error ? $t('PROFILE_SETTINGS.FORM.PASSWORD.ERROR') : ''
         }`"
-        @input="v$.password.$touch"
+        @update:model-value="v$.password.$touch"
       />
 
       <woot-input
@@ -124,7 +124,7 @@ export default {
             ? $t('PROFILE_SETTINGS.FORM.PASSWORD_CONFIRMATION.ERROR')
             : ''
         }`"
-        @input="v$.passwordConfirmation.$touch"
+        @update:model-value="v$.passwordConfirmation.$touch"
       />
 
       <FormButton

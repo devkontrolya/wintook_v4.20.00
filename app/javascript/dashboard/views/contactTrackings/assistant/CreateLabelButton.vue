@@ -44,7 +44,7 @@ export default {
     >
       {{ $t('TRACKING_TEMPLATES.FORM.TRAINING.ROUTE_TAG_ADD') }}
     </woot-button>
-    <woot-modal :show.sync="show" :on-close="close">
+    <woot-modal v-model:show="show" :on-close="close">
       <AddLabel v-if="show" :prefill-title="title" @close="close" />
     </woot-modal>
   </span>

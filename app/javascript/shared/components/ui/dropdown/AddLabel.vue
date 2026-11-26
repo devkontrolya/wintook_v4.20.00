@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['add'],
   props: {
     // Texto del botón; por omisión el de la conversación.
     text: { type: String, default: '' },

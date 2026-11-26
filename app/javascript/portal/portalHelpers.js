@@ -1,10 +1,23 @@
 import slugifyWithCounter from '@sindresorhus/slugify';
-import Vue from 'vue';
+import { createApp, h } from 'vue';
+import VueDOMPurifyHTML from 'vue-dompurify-html';
+import { domPurifyConfig } from '../shared/helpers/HTMLSanitizer';
 
 import PublicArticleSearch from './components/PublicArticleSearch.vue';
 import TableOfContents from './components/TableOfContents.vue';
 import { initializeTheme } from './portalThemeHelper.js';
 import { directive as onClickaway } from 'vue3-click-away';
+
+// Como $mount de Vue 2: el componente ocupa el lugar del elemento (Vue 3
+// monta dentro). Sus raíces son fijas, así que se puede sacar del contenedor.
+const mountReplacing = (app, selector) => {
+  const target = document.querySelector(selector);
+  app.directive('on-clickaway', onClickaway);
+  app.use(VueDOMPurifyHTML, domPurifyConfig);
+  app.mount(target);
+  target.replaceWith(...target.childNodes);
+  return app;
+};
 
 export const getHeadingsfromTheArticle = () => {
   const rows = [];
@@ -79,24 +92,18 @@ export const InitializationHelpers = {
   initializeSearch: () => {
     const isSearchContainerAvailable = document.querySelector('#search-wrap');
     if (isSearchContainerAvailable) {
-      new Vue({
-        components: { PublicArticleSearch },
-        directives: {
-          'on-clickaway': onClickaway,
-        },
-        template: '<PublicArticleSearch />',
-      }).$mount('#search-wrap');
+      mountReplacing(createApp(PublicArticleSearch), '#search-wrap');
     }
   },
 
   initializeTableOfContents: () => {
     const isOnArticlePage = document.querySelector('#cw-hc-toc');
     if (isOnArticlePage) {
-      new Vue({
-        components: { TableOfContents },
-        data: { rows: getHeadingsfromTheArticle() },
-        template: '<table-of-contents :rows="rows" />',
-      }).$mount('#cw-hc-toc');
+      const rows = getHeadingsfromTheArticle();
+      mountReplacing(
+        createApp({ render: () => h(TableOfContents, { rows }) }),
+        '#cw-hc-toc'
+      );
     }
   },
 

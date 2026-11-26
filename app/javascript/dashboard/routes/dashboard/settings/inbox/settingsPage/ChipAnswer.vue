@@ -16,6 +16,7 @@
   
   <script>
   export default {
+  emits: ['edit', 'remove'],
     props: {
       dataRow: {
         type: Object, // Cambiado a Object porque esperas un objeto

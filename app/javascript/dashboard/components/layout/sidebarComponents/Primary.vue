@@ -10,6 +10,7 @@ import { ACCOUNT_EVENTS } from '../../../helper/AnalyticsHelper/events';
 import WebphoneMinimized from './WebphoneMinimized.vue';
 
 export default {
+  emits: ['openKeyShortcutModal', 'openNotificationPanel', 'toggleAccounts'],
   components: {
     PrimaryNavItem,
     OptionsMenu,

@@ -5,6 +5,7 @@ import MultiselectDropdownItems from 'shared/components/ui/MultiselectDropdownIt
 
 import FluentIcon from 'shared/components/FluentIcon/DashboardIcon.vue';
 export default {
+  emits: ['changeLocale', 'close', 'newArticlePage', 'open', 'openModal'],
   components: {
     FluentIcon,
     WootDropdownItem,

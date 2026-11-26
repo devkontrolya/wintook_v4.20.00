@@ -134,7 +134,7 @@ export default {
   mounted() {
     this.load();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {

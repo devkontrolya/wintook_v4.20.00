@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['delete', 'edit'],
   props: {
     categories: {
       type: Array,

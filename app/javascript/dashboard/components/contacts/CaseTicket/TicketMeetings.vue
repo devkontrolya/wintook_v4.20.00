@@ -28,6 +28,7 @@ import { useAlert } from 'dashboard/composables';
 const PER_PAGE = 10;
 
 export default {
+  emits: ['changed', 'count', 'pending', 'tasksChanged', 'viewTask'],
   name: 'TicketMeetings',
   components: {
     VeTable,

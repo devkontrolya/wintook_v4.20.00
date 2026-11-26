@@ -2,6 +2,8 @@
 import { computed } from 'vue';
 import TableFooterResults from './TableFooterResults.vue';
 import TableFooterPagination from './TableFooterPagination.vue';
+
+defineEmits(['pageChange']);
 const props = defineProps({
   currentPage: {
     type: Number,

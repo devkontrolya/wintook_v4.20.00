@@ -112,7 +112,7 @@ export default {
       return out;
     },
     rate(index, value) {
-      this.$set(this.chat[index], 'rating', value);
+      this.chat[index].rating = value;
       this.$emit('rate', { index, value, message: this.chat[index] });
     },
   },

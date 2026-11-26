@@ -74,6 +74,7 @@
   import { format } from 'date-fns';
   
   export default {
+  emits: ['delete', 'edit'],
     name: 'KanbanTypeProcessCard',
     mixins: [kanbanMixin],
     props: {

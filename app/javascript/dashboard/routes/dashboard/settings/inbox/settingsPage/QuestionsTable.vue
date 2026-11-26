@@ -11,6 +11,7 @@
   import EmptyState from 'dashboard/components/widgets/EmptyState.vue';
   import ChipAnswer from './ChipAnswer.vue'
   export default {
+  emits: ['delete-answer', 'edit-answer'],
     components: {
       EmptyState,
       Spinner,

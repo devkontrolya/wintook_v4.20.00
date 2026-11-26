@@ -345,8 +345,8 @@ export default {
             />
           </label>
           <CommitmentFields
-            :committed.sync="draft.committed"
-            :note.sync="draft.commit_note"
+            v-model:committed="draft.committed"
+            v-model:note="draft.commit_note"
             compact
             class="w-full"
           />

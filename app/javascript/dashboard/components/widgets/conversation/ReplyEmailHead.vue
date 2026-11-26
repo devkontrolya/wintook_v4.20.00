@@ -3,6 +3,7 @@ import { validEmailsByComma } from './helpers/emailHeadHelper';
 import { useVuelidate } from '@vuelidate/core';
 
 export default {
+  emits: ['update:bccEmails', 'update:ccEmails', 'update:toEmails'],
   props: {
     ccEmails: {
       type: String,

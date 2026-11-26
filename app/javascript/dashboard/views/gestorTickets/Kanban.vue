@@ -293,7 +293,7 @@ export default {
     this.restoreState();
     this.loadBoard();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off('caseConflictResolved', this.onConflictResolved);
   },
   methods: {
@@ -868,9 +868,9 @@ export default {
           <!-- E1.1 — el tipo decide las columnas; el embudo exige uno -->
           <CaseTypeSelect
             :case-class="caseClass"
-            :value="filters.case_type_id"
+            :model-value="filters.case_type_id"
             :allow-all="!isCommercialBoard"
-            @input="onTypeChange"
+            @update:model-value="onTypeChange"
           />
         </template>
         <div class="relative flex-1 min-w-[220px] max-w-md">
@@ -897,12 +897,12 @@ export default {
         </div>
         <CaseFineFilters
           :case-class="caseClass"
-          :value="fine"
+          :model-value="fine"
           :scope="quickFilter"
           :case-type-id="filters.case_type_id"
           :itil="itilEnabled"
           board
-          @input="onFineChange"
+          @update:model-value="onFineChange"
         />
         <!-- E1.3 — cuántos cerrados se pintan (abiertos siempre completos) -->
         <label

@@ -7,6 +7,7 @@ import { useIntegrationHook } from 'dashboard/composables/useIntegrationHook';
 import axios from 'axios';
 
 export default {
+  emits: ['close'],
   props: {
     integrationId: {
       type: String,

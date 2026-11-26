@@ -9,6 +9,14 @@ import MenuItemWithSubmenu from './menuItemWithSubmenu.vue';
 import wootConstants from 'dashboard/constants/globals';
 import AgentLoadingPlaceholder from './agentLoadingPlaceholder.vue';
 export default {
+  emits: [
+    'assignAgent',
+    'assignLabel',
+    'assignPriority',
+    'assignTeam',
+    'markAsUnread',
+    'updateConversation',
+  ],
   components: {
     MenuItem,
     MenuItemWithSubmenu,

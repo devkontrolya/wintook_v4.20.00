@@ -112,7 +112,7 @@ export default {
       this.now = Date.now();
     }, 1000);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.clockTimer);
     this.stopRingtone();
   },

@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['submit', 'update:name', 'update:visibility'],
   inject: ['v$'],
   props: {
     macroName: {
@@ -33,12 +34,12 @@ export default {
   >
     <div>
       <woot-input
-        :value="macroName"
+        :model-value="macroName"
         :label="$t('MACROS.ADD.FORM.NAME.LABEL')"
         :placeholder="$t('MACROS.ADD.FORM.NAME.PLACEHOLDER')"
         :error="v$.macro.name.$error ? $t('MACROS.ADD.FORM.NAME.ERROR') : null"
         :class="{ error: v$.macro.name.$error }"
-        @input="onUpdateName($event)"
+        @update:model-value="onUpdateName($event)"
       />
     </div>
     <div class="mt-2">

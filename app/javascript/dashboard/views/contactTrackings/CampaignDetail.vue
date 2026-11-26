@@ -421,7 +421,7 @@ export default {
     this.kpiTimer = setInterval(this.refreshKpis, KPI_REFRESH_MS);
     document.addEventListener('visibilitychange', this.onVisibilityChange);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.kpiTimer);
     document.removeEventListener('visibilitychange', this.onVisibilityChange);
   },
@@ -1094,7 +1094,7 @@ export default {
       </div>
 
       <woot-modal
-        :show.sync="showScoringModal"
+        v-model:show="showScoringModal"
         size="medium"
         :on-close="closeScoringModal"
       >
@@ -1167,7 +1167,7 @@ export default {
           </div>
         </div>
       </div>
-      <woot-modal :show.sync="showHandoffModal" :on-close="closeHandoffModal">
+      <woot-modal v-model:show="showHandoffModal" :on-close="closeHandoffModal">
         <CampaignHandoffSettings
           v-if="showHandoffModal"
           :campaign="campaign"

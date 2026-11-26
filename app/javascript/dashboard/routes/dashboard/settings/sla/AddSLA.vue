@@ -3,6 +3,7 @@ import { useAlert } from 'dashboard/composables';
 import SlaForm from './SlaForm.vue';
 
 export default {
+  emits: ['close'],
   components: {
     SlaForm,
   },

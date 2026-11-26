@@ -7,6 +7,7 @@
 import { describeTemplate } from './templateForm';
 
 export default {
+  emits: ['onSelect'],
   props: {
     inboxId: {
       type: Number,

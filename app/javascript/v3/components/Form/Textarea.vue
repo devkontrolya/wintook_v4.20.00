@@ -1,6 +1,7 @@
 <script>
 import WithLabel from './WithLabel.vue';
 export default {
+  emits: ['blur', 'update:modelValue'],
   components: {
     WithLabel,
   },
@@ -21,7 +22,7 @@ export default {
       type: String,
       default: '',
     },
-    value: {
+    modelValue: {
       type: [String, Number],
       default: '',
     },
@@ -46,9 +47,16 @@ export default {
       default: '',
     },
   },
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
+  },
   methods: {
     onInput(e) {
-      this.$emit('input', e.target.value);
+      this.$emit('update:modelValue', e.target.value);
     },
   },
 };

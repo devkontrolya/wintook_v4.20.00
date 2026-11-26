@@ -4,6 +4,7 @@ import TextArea from 'shared/components/TextArea.vue';
 import Spinner from 'shared/components/Spinner.vue';
 
 export default {
+  emits: ['sendFeedback'],
   name: 'Feedback',
   components: {
     CustomButton,

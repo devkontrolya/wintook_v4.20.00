@@ -33,7 +33,7 @@ export default {
       this.now = Date.now();
     }, 30000);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.timer);
   },
 };

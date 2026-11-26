@@ -451,7 +451,7 @@ export default {
 
     <!-- Confirmación de borrado -->
     <woot-delete-modal
-      :show.sync="showDeleteModal"
+      v-model:show="showDeleteModal"
       :on-close="closeDelete"
       :on-confirm="confirmDelete"
       :title="$t('CASE_TICKETS.TYPES.DELETE.TITLE')"

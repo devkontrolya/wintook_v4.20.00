@@ -6,6 +6,12 @@ import WootDropdownMenu from 'shared/components/ui/dropdown/DropdownMenu.vue';
 import AvailabilityStatus from 'dashboard/components/layout/AvailabilityStatus.vue';
 
 export default {
+  emits: [
+    'close',
+    'openKeyShortcutModal',
+    'showSupportChatWindow',
+    'toggleAccounts',
+  ],
   components: {
     WootDropdownMenu,
     WootDropdownItem,

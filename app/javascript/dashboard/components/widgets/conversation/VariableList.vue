@@ -4,6 +4,7 @@ import { MESSAGE_VARIABLES } from 'shared/constants/messages';
 import MentionBox from '../mentions/MentionBox.vue';
 
 export default {
+  emits: ['click'],
   components: { MentionBox },
   props: {
     searchKey: {

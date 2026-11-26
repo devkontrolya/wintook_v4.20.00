@@ -191,7 +191,7 @@ export default {
             :label="$t('LOGIN.EMAIL.LABEL')"
             :placeholder="$t('LOGIN.EMAIL.PLACEHOLDER')"
             :has-error="v$.credentials.email.$error"
-            @input="v$.credentials.email.$touch"
+            @update:model-value="v$.credentials.email.$touch"
           />
           <FormInput
             v-model.trim="credentials.password"
@@ -203,7 +203,7 @@ export default {
             :label="$t('LOGIN.PASSWORD.LABEL')"
             :placeholder="$t('LOGIN.PASSWORD.PLACEHOLDER')"
             :has-error="v$.credentials.password.$error"
-            @input="v$.credentials.password.$touch"
+            @update:model-value="v$.credentials.password.$touch"
           >
             <p v-if="!globalConfig.disableUserProfileUpdate">
               <router-link

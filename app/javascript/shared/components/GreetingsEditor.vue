@@ -3,12 +3,13 @@ import WootMessageEditor from 'dashboard/components/widgets/WootWriter/Editor.vu
 import ResizableTextArea from 'shared/components/ResizableTextArea.vue';
 
 export default {
+  emits: ['update:modelValue'],
   components: {
     WootMessageEditor,
     ResizableTextArea,
   },
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: '',
     },
@@ -25,6 +26,13 @@ export default {
       default: '',
     },
   },
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
+  },
   data() {
     return {
       greetingsMessage: this.value,
@@ -37,7 +45,7 @@ export default {
   },
   methods: {
     handleInput() {
-      this.$emit('input', this.greetingsMessage);
+      this.$emit('update:modelValue', this.greetingsMessage);
     },
   },
 };
@@ -56,7 +64,7 @@ export default {
         class="bg-white input dark:bg-slate-900"
         :placeholder="placeholder"
         :min-height="4"
-        @input="handleInput"
+        @update:model-value="handleInput"
       />
     </div>
     <ResizableTextArea
@@ -67,7 +75,7 @@ export default {
       class="greetings--textarea"
       :label="label"
       :placeholder="placeholder"
-      @input="handleInput"
+      @update:model-value="handleInput"
     />
   </section>
 </template>

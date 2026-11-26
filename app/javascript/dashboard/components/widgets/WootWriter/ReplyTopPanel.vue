@@ -7,6 +7,7 @@ import { mapGetters } from 'vuex';
 import { useKeyboardEvents } from 'dashboard/composables/useKeyboardEvents';
 import { REPLY_EDITOR_MODES, CHAR_LENGTH_WARNING } from './constants';
 export default {
+  emits: ['click', 'setReplyMode'],
   name: 'ReplyTopPanel',
   props: {
     mode: {

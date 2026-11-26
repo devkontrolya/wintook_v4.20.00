@@ -10,6 +10,7 @@ import { IFrameHelper } from 'widget/helpers/utils';
 import { CHATWOOT_ON_START_CONVERSATION } from '../constants/sdkEvents';
 
 export default {
+  emits: ['startConversation'],
   name: 'TeamAvailability',
   components: {
     AvailableAgents,

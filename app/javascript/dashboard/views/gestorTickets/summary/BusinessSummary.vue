@@ -399,10 +399,10 @@ export default {
       </div>
       <div class="ml-auto">
         <CalendarPeriodPicker
-          :value="period"
+          :model-value="period"
           :from="customFrom"
           :to="customTo"
-          @input="setPeriod"
+          @update:model-value="setPeriod"
           @custom="setCustom"
         />
       </div>

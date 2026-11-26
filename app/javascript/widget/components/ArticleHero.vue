@@ -1,6 +1,7 @@
 <script>
 import CategoryCard from './ArticleCategoryCard.vue';
 export default {
+  emits: ['view', 'viewAll'],
   components: { CategoryCard },
   props: {
     articles: {

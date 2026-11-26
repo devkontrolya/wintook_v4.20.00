@@ -4,6 +4,7 @@ import MacroNode from './MacroNode.vue';
 import { getFileName } from './macroHelper';
 
 export default {
+  emits: ['addNewNode', 'deleteNode', 'update:modelValue', 'resetAction'],
   components: {
     Draggable,
     MacroNode,
@@ -13,7 +14,7 @@ export default {
       type: Object,
       default: () => ({}),
     },
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -23,12 +24,17 @@ export default {
     },
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     actionData: {
       get() {
         return this.value;
       },
       set(value) {
-        this.$emit('input', value);
+        this.$emit('update:modelValue', value);
       },
     },
   },

@@ -6,6 +6,7 @@ import ContactForm from './ContactForm.vue';
 import Synchronizer from './Synchronizer';
 
 export default {
+  emits: ['cancel', 'suppress-alerts'],
   components: {
     ContactForm,
   },

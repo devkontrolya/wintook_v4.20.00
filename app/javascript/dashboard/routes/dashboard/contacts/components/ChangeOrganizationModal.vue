@@ -149,8 +149,8 @@ export default {
           </span>
           <OrganizationPicker
             v-if="!noOrganization"
-            :value="target"
-            @input="chooseTarget"
+            :model-value="target"
+            @update:model-value="chooseTarget"
           />
           <p v-if="sameTarget" class="m-0 text-xs text-red-600">
             {{ $t('ORGANIZATIONS.CHANGE.SAME') }}

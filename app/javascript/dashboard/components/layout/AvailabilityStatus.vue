@@ -129,8 +129,8 @@ export default {
       <woot-switch
         size="small"
         class="mx-1 mt-px mb-0"
-        :value="currentUserAutoOffline"
-        @input="updateAutoOffline"
+        :model-value="currentUserAutoOffline"
+        @update:model-value="updateAutoOffline"
       />
     </WootDropdownItem>
     <WootDropdownDivider />

@@ -4,6 +4,7 @@ import { required, url } from '@vuelidate/validators';
 import { useAlert } from 'dashboard/composables';
 
 export default {
+  emits: ['close'],
   props: {
     show: {
       type: Boolean,
@@ -123,7 +124,7 @@ export default {
               : null
           "
           data-testid="app-title"
-          @input="v$.app.title.$touch"
+          @update:model-value="v$.app.title.$touch"
         />
         <woot-input
           v-model.trim="app.content.url"
@@ -139,7 +140,7 @@ export default {
               : null
           "
           data-testid="app-url"
-          @input="v$.app.content.url.$touch"
+          @update:model-value="v$.app.content.url.$touch"
         />
         <div class="flex flex-row justify-end w-full gap-2 px-0 py-2">
           <woot-button

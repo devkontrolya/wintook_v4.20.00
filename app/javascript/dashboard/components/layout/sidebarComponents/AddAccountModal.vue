@@ -5,6 +5,7 @@ import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 
 export default {
+  emits: ['closeAccountCreateModal'],
   props: {
     show: {
       type: Boolean,

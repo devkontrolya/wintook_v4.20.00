@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['close', 'save'],
   name: 'ProcessModal',
   props: {
     show: {

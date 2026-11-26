@@ -9,6 +9,7 @@ import InternalMembersPanel from 'dashboard/components/internalChat/InternalMemb
 import { isInternalChat } from 'dashboard/helper/internalChat';
 
 export default {
+  emits: ['contactPanelToggle'],
   components: {
     ContactPanel,
     ConversationHeader,

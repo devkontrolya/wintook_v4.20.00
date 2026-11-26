@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['completed', 'delete', 'edit'],
   props: {
     id: {
       type: Number,

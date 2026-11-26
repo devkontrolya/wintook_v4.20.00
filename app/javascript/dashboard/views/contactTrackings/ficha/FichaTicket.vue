@@ -28,17 +28,16 @@ const SUGGESTED = [
 const MAX_REASONS = 8;
 
 export default {
-  model: { prop: 'value', event: 'input' },
   props: {
     // La tarjeta del tipo de ticket (name, summary con los campos que pide).
     card: { type: Object, required: true },
-    value: { type: Object, default: null },
+    modelValue: { type: Object, default: null },
     disabled: { type: Boolean, default: false },
     // Rutas de fuente que pueden escalar a este ticket si no encuentran la respuesta.
     escalationOptions: { type: Array, default: () => [] },
     suggestContext: { type: Object, default: () => ({}) },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     // offered: motivos que se muestran sin ser fijos (los de ✨ y los escritos), para que
     // al desmarcarlos no desaparezcan.
@@ -51,6 +50,11 @@ export default {
     };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     reasons() {
       return (this.value && this.value.reasons) || [];
     },
@@ -80,7 +84,7 @@ export default {
     },
     emit(cambios) {
       if (this.disabled) return;
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         reasons: this.reasons,
         priority: this.priority,
         escalate_from: this.escalateFrom,

@@ -83,7 +83,7 @@ export default {
 
 <template>
   <!-- size="medium": el modal grande del dashboard (900 px), como el de agregar. -->
-  <Modal :show.sync="show" :on-close="onClose" size="medium">
+  <Modal v-model:show="show" :on-close="onClose" size="medium">
     <div class="flex flex-col h-auto overflow-auto">
       <woot-modal-header :header-title="pageTitle" />
       <CannedResponseForm

@@ -169,7 +169,7 @@ export default {
       return this.selectedTab === 'all';
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.query = '';
     this.$store.dispatch('conversationSearch/clearSearchResults');
   },

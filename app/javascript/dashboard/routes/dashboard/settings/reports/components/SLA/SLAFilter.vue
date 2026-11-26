@@ -10,6 +10,7 @@ import ActiveFilterChip from '../Filters/v3/ActiveFilterChip.vue';
 import AddFilterChip from '../Filters/v3/AddFilterChip.vue';
 
 export default {
+  emits: ['filterChange'],
   components: {
     FilterButton,
     ActiveFilterChip,

@@ -2,6 +2,7 @@
 import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 
 export default {
+  emits: ['continue'],
   components: { FluentIcon },
   props: {
     title: {

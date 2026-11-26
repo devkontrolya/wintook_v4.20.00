@@ -2,6 +2,7 @@
 <script>
 import { dynamicTime } from 'shared/helpers/timeHelper';
 export default {
+  emits: ['more'],
   props: {
     eventType: {
       type: String,

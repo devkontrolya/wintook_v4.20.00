@@ -5,6 +5,7 @@ import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import { messageStamp } from 'shared/helpers/timeHelper';
 
 export default {
+  emits: ['delete', 'edit'],
   components: {
     UserAvatarWithName,
     InboxName,

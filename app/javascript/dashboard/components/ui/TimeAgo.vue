@@ -80,7 +80,7 @@ export default {
       this.createTimer();
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {

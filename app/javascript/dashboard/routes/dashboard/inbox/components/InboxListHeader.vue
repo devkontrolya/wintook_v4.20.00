@@ -5,6 +5,7 @@ import InboxOptionMenu from './InboxOptionMenu.vue';
 import InboxDisplayMenu from './InboxDisplayMenu.vue';
 
 export default {
+  emits: ['filter', 'redirect'],
   components: {
     InboxOptionMenu,
     InboxDisplayMenu,

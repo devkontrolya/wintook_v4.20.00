@@ -25,20 +25,24 @@ export const sheetVar = columna => {
 };
 
 export default {
-  model: { prop: 'value', event: 'input' },
   props: {
     // La tarjeta de la hoja (id, name, columns, search_by, answer_with sugeridos).
     card: { type: Object, required: true },
-    value: { type: Object, default: null },
+    modelValue: { type: Object, default: null },
     disabled: { type: Boolean, default: false },
     // Lo capturado (nombre del agente, lo marcado) para ✨.
     suggestContext: { type: Object, default: () => ({}) },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return { preview: null, loading: false, error: false, suggesting: false };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     columns() {
       return (this.preview && this.preview.columns) || this.card.columns || [];
     },
@@ -81,7 +85,7 @@ export default {
       const siguiente = { ...this.config, [campo]: valor };
       if (campo === 'search_by')
         siguiente.answer_with = siguiente.answer_with.filter(c => c !== valor);
-      this.$emit('input', siguiente);
+      this.$emit('update:modelValue', siguiente);
     },
     // ✨ La IA lee la hoja y propone para qué sirve y cómo buscar en ella.
     async analyze() {
@@ -91,7 +95,7 @@ export default {
           this.card.id,
           this.suggestContext
         );
-        this.$emit('input', {
+        this.$emit('update:modelValue', {
           purpose: data.purpose || this.config.purpose,
           search_by: data.search_by || this.config.search_by,
           answer_with: (data.answer_with || []).length

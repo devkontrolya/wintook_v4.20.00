@@ -1076,7 +1076,7 @@ export default {
     </woot-modal>
 
     <woot-delete-modal
-      :show.sync="showDeleteModal"
+      v-model:show="showDeleteModal"
       :on-close="closeDeleteModal"
       :on-confirm="confirmDelete"
       title="Eliminar fuente de conocimiento"

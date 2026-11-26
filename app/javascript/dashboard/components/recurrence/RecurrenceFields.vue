@@ -6,17 +6,24 @@
 import { UNITS, WEEKDAYS } from './recurrence';
 
 export default {
+  emits: ['update:modelValue'],
   name: 'RecurrenceFields',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
+  },
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
   },
   data() {
     return { units: UNITS, weekdays: WEEKDAYS };
   },
   methods: {
     set(field, val) {
-      this.$emit('input', { ...this.value, [field]: val });
+      this.$emit('update:modelValue', { ...this.value, [field]: val });
     },
     toggleDay(day) {
       const days = this.value.weekdays.includes(day)

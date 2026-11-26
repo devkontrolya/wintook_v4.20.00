@@ -12,15 +12,19 @@ import { VOICE_FIELDS } from './CompanyVoice.vue';
 
 export default {
   name: 'AgentVoice',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return { company: {}, loaded: false };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     fields() {
       return VOICE_FIELDS;
     },
@@ -64,14 +68,14 @@ export default {
         const voice = Object.fromEntries(
           VOICE_FIELDS.map(k => [k, this.voice[k] || this.company[k] || ''])
         );
-        this.$emit('input', {
+        this.$emit('update:modelValue', {
           ...this.value,
           voice_mode: 'own',
           voice,
           tone: 'empresa',
         });
       } else {
-        this.$emit('input', {
+        this.$emit('update:modelValue', {
           ...this.value,
           voice_mode: 'company',
           voice: {},
@@ -79,7 +83,7 @@ export default {
       }
     },
     setField(key, text) {
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         ...this.value,
         voice_mode: 'own',
         voice: { ...this.voice, [key]: text },

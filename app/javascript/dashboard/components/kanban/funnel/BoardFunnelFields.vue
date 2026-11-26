@@ -6,13 +6,19 @@
 import { mapGetters } from 'vuex';
 
 export default {
+  emits: ['update:modelValue'],
   name: 'BoardFunnelFields',
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
     // Al crear solo se eligen las bandejas: lo demás ya viene de la plantilla.
     creating: { type: Boolean, default: false },
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     ...mapGetters({ inboxes: 'inboxes/getInboxes' }),
     selectedInboxes() {
       return (this.value.entry_inbox_ids || []).map(Number);
@@ -25,7 +31,7 @@ export default {
   },
   methods: {
     update(patch) {
-      this.$emit('input', { ...this.value, ...patch });
+      this.$emit('update:modelValue', { ...this.value, ...patch });
     },
     toggleInbox(id) {
       const ids = this.selectedInboxes.includes(id)

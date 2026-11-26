@@ -15,6 +15,7 @@ const validations = {
 };
 
 export default {
+  emits: ['close', 'saved'],
   mixins: [kanbanMixin],
   
   props: {
@@ -161,7 +162,7 @@ export default {
         placeholder="Ej: Ventas, Soporte, Desarrollo"
         :error="v$.name.$error ? (v$.name.required ? 'El nombre es requerido' : 'Mínimo 2 caracteres') : ''"
         data-testid="kanban-type-name"
-        @input="v$.name.$touch"
+        @update:model-value="v$.name.$touch"
       />
       <woot-input
         v-model.trim="description"
@@ -170,7 +171,7 @@ export default {
         label="Descripción"
         placeholder="Describe el propósito de este tipo de proceso"
         data-testid="kanban-type-description"
-        @input="v$.description.$touch"
+        @update:model-value="v$.description.$touch"
       />
       <div class="w-full">
         <label>

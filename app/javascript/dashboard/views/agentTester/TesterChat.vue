@@ -146,8 +146,8 @@ export default {
           lastId = data.messages[data.messages.length - 1].id;
           lastAt = Date.now();
         }
-        this.$set(this.session, 'tracking_status', data.tracking_status);
-        this.$set(this.session, 'outdated', data.outdated);
+        this.session.tracking_status = data.tracking_status;
+        this.session.outdated = data.outdated;
         this.scroll();
         if (lastAt && Date.now() - lastAt > QUIET_MS) return;
       }
@@ -161,7 +161,7 @@ export default {
       });
     },
     rate(index, value) {
-      this.$set(this.chat[index], 'rating', value);
+      this.chat[index].rating = value;
       this.pending = value === 'down' ? index : null;
       this.feedback = '';
       this.note = '';
@@ -226,7 +226,7 @@ export default {
     async apply(message) {
       try {
         const { data } = await AgentTesterAPI.apply(message.info.log_id);
-        this.$set(message.info, 'applied', true);
+        message.info.applied = true;
         this.chat.push({
           role: 'trainer',
           content: `✏️ ${data.message.text}`,
@@ -273,16 +273,12 @@ export default {
     async fixWith(message, call) {
       try {
         await call();
-        this.$set(message.info, 'fixed', true);
-        this.$set(message.info, 'fixError', null);
+        message.info.fixed = true;
+        message.info.fixError = null;
       } catch (e) {
         const data = e && e.response ? e.response.data : null;
-        this.$set(
-          message.info,
-          'fixError',
-          (data && data.error) || this.t('ERROR')
-        );
-        this.$set(message.info, 'tooLong', !!(data && data.too_long));
+        message.info.fixError = (data && data.error) || this.t('ERROR');
+        message.info.tooLong = !!(data && data.too_long);
       }
     },
     openCanned(cannedId) {

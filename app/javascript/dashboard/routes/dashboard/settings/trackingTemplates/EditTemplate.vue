@@ -838,13 +838,9 @@ export default {
         id => id !== calId
       );
       if (current.length) {
-        this.$set(
-          this.form.booking_calendar_ids,
-          String(integrationId),
-          current
-        );
+        this.form.booking_calendar_ids[String(integrationId)] = current;
       } else {
-        this.$delete(this.form.booking_calendar_ids, String(integrationId));
+        delete this.form.booking_calendar_ids[String(integrationId)];
         this.form.calendar_integration_ids =
           this.form.calendar_integration_ids.filter(id => id !== integrationId);
       }
@@ -881,7 +877,7 @@ export default {
       } else {
         current.splice(idx, 1);
       }
-      this.$set(this.calendarModalSelection, key, current);
+      this.calendarModalSelection[key] = current;
     },
     confirmCalendarModal() {
       const booking = {};

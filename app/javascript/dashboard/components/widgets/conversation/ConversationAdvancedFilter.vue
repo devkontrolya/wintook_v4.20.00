@@ -11,6 +11,7 @@ import { CONVERSATION_EVENTS } from '../../../helper/AnalyticsHelper/events';
 import { validateConversationOrContactFilters } from 'dashboard/helper/validations.js';
 
 export default {
+  emits: ['applyFilter', 'updateFolder'],
   components: {
     FilterInputBox,
   },

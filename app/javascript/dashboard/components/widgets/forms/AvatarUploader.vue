@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['change', 'onAvatarDelete'],
   props: {
     label: {
       type: String,

@@ -14,7 +14,7 @@ export default {
   mounted() {
     this.$emitter.on('caseToastMessage', this.onToast);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off('caseToastMessage', this.onToast);
   },
   methods: {

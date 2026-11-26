@@ -223,7 +223,7 @@ export default {
           template.id,
           !template.testing
         );
-        this.$set(template, 'testing', data.testing);
+        template.testing = data.testing;
       } catch (e) {
         useAlert(this.$t('TRACKING_TEMPLATES.TESTING.ERROR'));
       }
@@ -997,7 +997,7 @@ export default {
 
       <!-- Delete Confirmation -->
       <woot-delete-modal
-        :show.sync="showDeleteConfirmation"
+        v-model:show="showDeleteConfirmation"
         :on-close="closeDeleteConfirm"
         :on-confirm="confirmDelete"
         :title="$t('TRACKING_TEMPLATES.DELETE.TITLE')"

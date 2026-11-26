@@ -3,6 +3,7 @@ import { mapGetters } from 'vuex';
 import SwitchLayout from './SwitchLayout.vue';
 import { frontendURL } from 'dashboard/helper/URLHelper';
 export default {
+  emits: ['toggleConversationLayout'],
   components: {
     SwitchLayout,
   },

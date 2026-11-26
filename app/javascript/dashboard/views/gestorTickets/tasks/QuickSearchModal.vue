@@ -151,7 +151,7 @@ export default {
       if (this.active >= this.flat.length) this.active = 0;
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {

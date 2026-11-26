@@ -242,7 +242,7 @@ export default {
     </div>
 
     <!-- Modal de filtros -->
-    <woot-modal :show.sync="showFiltersModal" :on-close="closeFiltersModal">
+    <woot-modal v-model:show="showFiltersModal" :on-close="closeFiltersModal">
       <div class="flex flex-col h-auto overflow-auto">
         <woot-modal-header header-title="Filtrar seguimientos" />
         <div class="flex flex-col gap-4 p-8">

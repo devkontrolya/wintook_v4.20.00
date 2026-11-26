@@ -1,8 +1,9 @@
-import Vue, { createApp } from 'vue';
+import '../shared/helpers/compatSetup';
+import { createApp } from 'vue';
 import { createLegacyI18n } from '../shared/helpers/i18n';
 import axios from 'axios';
 // Global Components
-import hljs from 'highlight.js';
+import Highlightjs from 'shared/components/Highlightjs.vue';
 import Multiselect from 'vue-multiselect';
 import { markVue3 } from '../shared/helpers/vue3LibRuntime';
 import Formulate from 'shared/components/formulate';
@@ -36,44 +37,6 @@ import AnalyticsPlugin from '../dashboard/helper/AnalyticsHelper/plugin';
 import resizeDirective from '../dashboard/helper/directives/resize.js';
 import { directive as onClickaway } from 'vue3-click-away';
 
-Vue.config.env = process.env;
-
-if (window.errorLoggingConfig) {
-  Sentry.init({
-    Vue,
-    dsn: window.errorLoggingConfig,
-    denyUrls: [
-      // Chrome extensions
-      /^chrome:\/\//i,
-      /chrome-extension:/i,
-      /extensions\//i,
-
-      // Locally saved copies
-      /file:\/\//i,
-
-      // Safari extensions.
-      /safari-web-extension:/i,
-      /safari-extension:/i,
-    ],
-    integrations: [new Integrations.BrowserTracing()],
-    ignoreErrors: [
-      'ResizeObserver loop completed with undelivered notifications',
-    ],
-  });
-}
-
-Vue.use(VueDOMPurifyHTML, domPurifyConfig);
-Vue.use(WootUiKit);
-Vue.use(hljs.vuePlugin);
-Vue.use(AnalyticsPlugin);
-
-Vue.component('multiselect', markVue3(Multiselect));
-Vue.component('woot-switch', WootSwitch);
-Vue.component('woot-wizard', WootWizard);
-Vue.component('fluent-icon', FluentIcon);
-
-Vue.directive('resize', resizeDirective);
-Vue.directive('on-clickaway', onClickaway);
 const i18nConfig = createLegacyI18n(i18n);
 
 sync(store, router);
@@ -82,15 +45,12 @@ commonHelpers();
 
 window.WootConstants = constants;
 window.axios = createAxios(axios);
-Vue.prototype.$emitter = emitter;
-
 initializeChatwootEvents();
 initializeAnalyticsEvents();
 initalizeRouter();
 
 window.onload = () => {
-  // Vue 3: router, store e i18n se instalan en la app (app.use). Los
-  // registros globales de Vue.use/Vue.component de arriba los hereda (compat).
+  // Vue 3: plugins, componentes y directivas globales se registran en la app.
   const app = createApp(App);
   // Como Vue 2: un error al renderizar un componente se registra en la
   // consola y no tumba el resto de la página (Vue 3 en dev lo relanza).
@@ -98,9 +58,44 @@ window.onload = () => {
     // eslint-disable-next-line no-console
     console.error(err, info);
   };
+  if (window.errorLoggingConfig) {
+    Sentry.init({
+      app,
+      dsn: window.errorLoggingConfig,
+      denyUrls: [
+        // Chrome extensions
+        /^chrome:\/\//i,
+        /chrome-extension:/i,
+        /extensions\//i,
+
+        // Locally saved copies
+        /file:\/\//i,
+
+        // Safari extensions.
+        /safari-web-extension:/i,
+        /safari-extension:/i,
+      ],
+      integrations: [new Integrations.BrowserTracing()],
+      ignoreErrors: [
+        'ResizeObserver loop completed with undelivered notifications',
+      ],
+    });
+  }
   app.use(router);
   app.use(store);
   app.use(i18nConfig);
+  app.use(VueDOMPurifyHTML, domPurifyConfig);
+  app.use(WootUiKit);
+  app.use(AnalyticsPlugin);
+  app.component('highlightjs', Highlightjs);
+  app.component('multiselect', markVue3(Multiselect));
+  app.component('woot-switch', WootSwitch);
+  app.component('woot-wizard', WootWizard);
+  app.component('fluent-icon', FluentIcon);
+  app.directive('resize', resizeDirective);
+  app.directive('on-clickaway', onClickaway);
+  // Event Bus
+  app.config.globalProperties.$emitter = emitter;
   // Formularios (antes @braid/vue-formulate): mismos <FormulateForm>/<FormulateInput>.
   app.use(Formulate, {
     rules: {

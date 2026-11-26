@@ -3,6 +3,7 @@ import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 import SocialIcons from 'dashboard/routes/dashboard/conversation/contact/SocialIcons.vue';
 
 export default {
+  emits: ['edit', 'message'],
   components: {
     Thumbnail,
     SocialIcons,

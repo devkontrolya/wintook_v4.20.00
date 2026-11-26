@@ -47,7 +47,7 @@ export default {
         this.$emit('changed');
     }, 4000);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.timer);
   },
   methods: {

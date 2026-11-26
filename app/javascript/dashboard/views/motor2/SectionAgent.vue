@@ -72,8 +72,8 @@ export default {
     <div>
       <h4 class="m2-subtitle">{{ t('AGENT.CHANNEL') }}</h4>
       <FichaChannel
-        :value="value.channel"
-        @input="channel => set('channel', channel)"
+        :model-value="value.channel"
+        @update:model-value="channel => set('channel', channel)"
       />
     </div>
   </div>

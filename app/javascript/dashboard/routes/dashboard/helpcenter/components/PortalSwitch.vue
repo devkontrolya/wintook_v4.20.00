@@ -3,6 +3,7 @@ import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 import portalMixin from '../mixins/portalMixin';
 
 export default {
+  emits: ['fetchPortal', 'openPortalPage'],
   components: {
     Thumbnail,
   },

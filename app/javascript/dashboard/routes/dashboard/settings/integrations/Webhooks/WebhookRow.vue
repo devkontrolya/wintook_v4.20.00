@@ -4,6 +4,8 @@ import { getI18nKey } from 'dashboard/routes/dashboard/settings/helper/settingsH
 import ShowMore from 'dashboard/components/widgets/ShowMore.vue';
 import { useI18n } from 'dashboard/composables/useI18n';
 
+defineEmits(['delete', 'edit']);
+
 const props = defineProps({
   webhook: {
     type: Object,

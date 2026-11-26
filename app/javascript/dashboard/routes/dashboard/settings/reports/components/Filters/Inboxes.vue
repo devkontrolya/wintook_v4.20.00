@@ -2,6 +2,7 @@
 import { mapGetters } from 'vuex';
 
 export default {
+  emits: ['inboxFilterSelection'],
   name: 'ReportsFiltersInboxes',
   data() {
     return {

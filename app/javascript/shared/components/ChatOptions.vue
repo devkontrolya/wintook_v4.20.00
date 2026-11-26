@@ -3,6 +3,7 @@ import ChatOption from 'shared/components/ChatOption.vue';
 import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 
 export default {
+  emits: ['click'],
   components: {
     ChatOption,
   },

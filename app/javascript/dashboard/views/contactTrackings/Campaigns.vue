@@ -911,7 +911,7 @@ export default {
     </template>
 
     <woot-delete-modal
-      :show.sync="showDeleteModal"
+      v-model:show="showDeleteModal"
       :on-close="closeDelete"
       :on-confirm="confirmDelete"
       :title="$t('TRACKING_CAMPAIGNS_VIEW.DELETE')"

@@ -82,7 +82,7 @@ export default {
   mounted() {
     this.load();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.stopPreview();
   },
   methods: {

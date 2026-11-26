@@ -6,6 +6,7 @@ import { mapGetters } from 'vuex';
 import { messageStamp, dynamicTime } from 'shared/helpers/timeHelper';
 
 export default {
+  emits: ['pageChange'],
   components: {
     VeTable,
     VePagination,

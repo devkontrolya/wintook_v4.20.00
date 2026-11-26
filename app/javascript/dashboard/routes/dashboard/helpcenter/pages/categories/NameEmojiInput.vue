@@ -2,6 +2,7 @@
 const EmojiInput = () => import('shared/components/emoji/EmojiInput.vue');
 
 export default {
+  emits: ['iconChange', 'nameChange'],
   components: { EmojiInput },
   props: {
     label: {
@@ -101,7 +102,7 @@ export default {
       :label="label"
       :placeholder="placeholder"
       :help-text="helpText"
-      @input="onNameChange"
+      @update:model-value="onNameChange"
     />
     <EmojiInput
       v-if="showEmojiPicker"

@@ -3,13 +3,19 @@
 // Una sección a la vez: Datos del agente · Fuentes de datos · Agenda · Tickets · Archivos.
 // Cada una con su contador (o ✓ / ! en Datos del agente).
 export default {
-  model: { prop: 'value', event: 'input' },
   props: {
     // [{ id, icon, label, count, total, state: 'ok' | 'todo' | null }]
     items: { type: Array, default: () => [] },
-    value: { type: String, default: '' },
+    modelValue: { type: String, default: '' },
   },
-  emits: ['input'],
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
+  },
+  emits: ['update:modelValue'],
 };
 </script>
 
@@ -28,7 +34,7 @@ export default {
           : 'text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800'
       "
       :data-section="item.id"
-      @click="$emit('input', item.id)"
+      @click="$emit('update:modelValue', item.id)"
     >
       <fluent-icon :icon="item.icon" size="16" class="shrink-0" />
       <span class="flex-1 truncate">{{ item.label }}</span>

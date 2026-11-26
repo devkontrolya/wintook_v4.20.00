@@ -4,6 +4,7 @@ import { useAI } from 'dashboard/composables/useAI';
 import AILoader from './AILoader.vue';
 
 export default {
+  emits: ['applyText', 'close'],
   components: {
     AILoader,
   },

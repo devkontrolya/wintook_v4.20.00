@@ -26,9 +26,8 @@ export const varName = texto =>
     .replace(/^[_0-9]+|_+$/g, '');
 
 export default {
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Array, default: () => [] },
+    modelValue: { type: Array, default: () => [] },
     // [{ name, column, sheet }]: las que recuerdan una columna (casilla en la hoja).
     sheetVars: { type: Array, default: () => [] },
     // [{ name, n }]: las que guardan la respuesta de una pregunta.
@@ -36,11 +35,16 @@ export default {
     suggestContext: { type: Object, default: () => ({}) },
     disabled: { type: Boolean, default: false },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return { suggesting: false, any: ANY };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     derived() {
       return [
         ...this.sheetVars.map(v => ({
@@ -66,7 +70,7 @@ export default {
     },
     emitList(lista) {
       if (this.disabled) return;
-      this.$emit('input', lista);
+      this.$emit('update:modelValue', lista);
     },
     update(indice, cambios) {
       this.emitList(

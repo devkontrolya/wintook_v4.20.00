@@ -1,4 +1,5 @@
-import Vue, { createApp } from 'vue';
+import '../shared/helpers/compatSetup';
+import { createApp } from 'vue';
 import { createLegacyI18n } from '../shared/helpers/i18n';
 import i18n from 'dashboard/i18n';
 import * as Sentry from '@sentry/vue';
@@ -14,37 +15,6 @@ import store from '../v3/store';
 import FluentIcon from 'shared/components/FluentIcon/DashboardIcon';
 import { emitter } from '../shared/helpers/mitt';
 
-Vue.config.env = process.env;
-
-if (window.errorLoggingConfig) {
-  Sentry.init({
-    Vue,
-    dsn: window.errorLoggingConfig,
-    denyUrls: [
-      // Chrome extensions
-      /^chrome:\/\//i,
-      /chrome-extension:/i,
-      /extensions\//i,
-
-      // Locally saved copies
-      /file:\/\//i,
-
-      // Safari extensions.
-      /safari-web-extension:/i,
-      /safari-extension:/i,
-    ],
-    integrations: [new Integrations.BrowserTracing()],
-    ignoreErrors: [
-      'ResizeObserver loop completed with undelivered notifications',
-    ],
-  });
-}
-
-
-Vue.use(AnalyticsPlugin);
-Vue.prototype.$emitter = emitter;
-Vue.component('fluent-icon', FluentIcon);
-
 const i18nConfig = createLegacyI18n(i18n);
 
 initializeChatwootEvents();
@@ -58,8 +28,34 @@ window.onload = () => {
     // eslint-disable-next-line no-console
     console.error(err, info);
   };
+  if (window.errorLoggingConfig) {
+    Sentry.init({
+      app,
+      dsn: window.errorLoggingConfig,
+      denyUrls: [
+        // Chrome extensions
+        /^chrome:\/\//i,
+        /chrome-extension:/i,
+        /extensions\//i,
+
+        // Locally saved copies
+        /file:\/\//i,
+
+        // Safari extensions.
+        /safari-web-extension:/i,
+        /safari-extension:/i,
+      ],
+      integrations: [new Integrations.BrowserTracing()],
+      ignoreErrors: [
+        'ResizeObserver loop completed with undelivered notifications',
+      ],
+    });
+  }
   app.use(router);
   app.use(store);
   app.use(i18nConfig);
+  app.use(AnalyticsPlugin);
+  app.component('fluent-icon', FluentIcon);
+  app.config.globalProperties.$emitter = emitter;
   app.mount('#app');
 };

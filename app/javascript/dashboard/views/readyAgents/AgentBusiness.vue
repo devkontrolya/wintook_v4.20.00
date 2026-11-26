@@ -13,15 +13,19 @@ const FIELDS = ['what', 'who', 'coverage', 'why', 'practical'];
 
 export default {
   name: 'AgentBusiness',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return { company: {}, loaded: false };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     fields() {
       return FIELDS;
     },
@@ -60,10 +64,10 @@ export default {
         next[key] =
           mode === 'own' ? this.value[key] || this.company[f] || '' : '';
       });
-      this.$emit('input', next);
+      this.$emit('update:modelValue', next);
     },
     setField(field, text) {
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         ...this.value,
         business_mode: 'own',
         [`business_${field}`]: text,

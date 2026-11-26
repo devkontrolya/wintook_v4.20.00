@@ -65,7 +65,6 @@
       <label :class="{ error: v$.sendAgentName.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="sendAgentName"
-          :value="sendAgentName"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.SEND_AGENT_NAME.LABEL') }}
@@ -79,7 +78,6 @@
       <label :class="{ error: v$.ignoreGroupMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="ignoreGroupMessages"
-          :value="ignoreGroupMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.IGNORE_GROUPS.LABEL') }}
@@ -93,7 +91,6 @@
       <label :class="{ error: v$.ignoreHistoryMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="ignoreHistoryMessages"
-          :value="ignoreHistoryMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.IGNORE_HISTORY.LABEL') }}
@@ -107,7 +104,6 @@
       <label :class="{ error: v$.webhookSendNewMessages.$error }" style="display: flex; align-items: center;">
         <woot-switch
           v-model="webhookSendNewMessages"
-          :value="webhookSendNewMessages"
           style="flex: 0 0 auto; margin-right: 10px;"
         />
         {{ $t('INBOX_MGMT.ADD.WHATSAPP.WEBWOOK_SEND_NEW_MESSAGES.LABEL') }}

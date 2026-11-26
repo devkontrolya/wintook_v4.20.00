@@ -4,6 +4,7 @@ import TableFooter from 'dashboard/components/widgets/TableFooter.vue';
 import draggable from 'vuedraggable';
 
 export default {
+  emits: ['pageChange', 'reorder'],
   components: {
     ArticleItem,
     TableFooter,

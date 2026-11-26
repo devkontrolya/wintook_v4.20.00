@@ -29,7 +29,7 @@ export default {
     this.$store.dispatch('agents/get');
     this.$emitter.on('agendaChanged', this.fetch);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off('agendaChanged', this.fetch);
   },
   methods: {

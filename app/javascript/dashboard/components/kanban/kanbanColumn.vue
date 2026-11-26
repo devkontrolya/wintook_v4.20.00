@@ -134,7 +134,11 @@
   <script>
   import KanbanConversationCard from './KanbanConversationCard.vue';
   
+// Columnas montadas (antes se buscaban con $parent.$children, que Vue 3 quitó).
+const mountedColumns = new Set();
+
   export default {
+  emits: ['drag-start'],
     name: 'KanbanColumn',
     
     components: {
@@ -210,6 +214,12 @@
       },
     },
   
+  created() {
+    mountedColumns.add(this);
+  },
+  unmounted() {
+    mountedColumns.delete(this);
+  },
     async mounted() {
       console.log(`🚀 MOUNTED: Column "${this.typeProcess.type_process_name}" (ID: ${this.typeProcess.id})`);
       
@@ -555,7 +565,8 @@
         console.log(`🔍 SEARCH: Looking for conversation ${conversationId} in other columns to remove`);
         
         // Buscar todas las instancias de KanbanColumn en el DOM
-        const allColumns = this.$parent.$children.filter(child => 
+      const allColumns = [...mountedColumns].filter(
+        child =>
           child.$options.name === 'KanbanColumn' && 
           child.typeProcess.id !== this.typeProcess.id
         );

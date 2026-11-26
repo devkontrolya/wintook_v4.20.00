@@ -4,6 +4,7 @@ import WootDropdownMenu from 'shared/components/ui/dropdown/DropdownMenu.vue';
 import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 
 export default {
+  emits: ['click'],
   components: {
     WootDropdownItem,
     WootDropdownMenu,

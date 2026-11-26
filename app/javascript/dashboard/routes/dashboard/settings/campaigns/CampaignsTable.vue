@@ -5,6 +5,7 @@ import { useCampaign } from 'shared/composables/useCampaign';
 import CampaignCard from './CampaignCard.vue';
 
 export default {
+  emits: ['delete', 'edit'],
   components: {
     EmptyState,
     Spinner,

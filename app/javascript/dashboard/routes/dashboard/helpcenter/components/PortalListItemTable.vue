@@ -1,6 +1,7 @@
 <script>
 import portalMixin from '../mixins/portalMixin';
 export default {
+  emits: ['changeDefaultLocale', 'delete'],
   mixins: [portalMixin],
   props: {
     locales: {

@@ -138,8 +138,8 @@ export default {
         </button>
         <woot-switch
           v-if="key !== 'files'"
-          :value="isOn(key)"
-          @input="toggle(key)"
+          :model-value="isOn(key)"
+          @update:model-value="toggle(key)"
         />
       </div>
 
@@ -399,11 +399,11 @@ export default {
           <div v-for="a in attachments" :key="a.id" class="space-y-1">
             <span class="text-sm font-medium">{{ a.name }}</span>
             <FileRule
-              :value="value.fileRules[a.name]"
+              :model-value="value.fileRules[a.name]"
               :attempts="value.channel.attempts"
               :ticket-options="ticketOptions"
               :show-booking="value.calendarIds.length > 0"
-              @input="rule => setRule(a.name, rule)"
+              @update:model-value="rule => setRule(a.name, rule)"
             />
           </div>
           <label

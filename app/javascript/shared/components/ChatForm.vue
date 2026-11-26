@@ -4,6 +4,7 @@ import { getContrastingTextColor } from '@chatwoot/utils';
 import { useDarkMode } from 'widget/composables/useDarkMode';
 
 export default {
+  emits: ['submit'],
   props: {
     buttonLabel: {
       type: String,

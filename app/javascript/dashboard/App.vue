@@ -114,7 +114,7 @@ export default {
     window.addEventListener(APPEARANCE_EVENT, this.saveAppearance);
     this.setLocale(window.chatwootConfig.selectedLocale);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener(APPEARANCE_EVENT, this.saveAppearance);
     if (this.reconnectService) {
       this.reconnectService.disconnect();

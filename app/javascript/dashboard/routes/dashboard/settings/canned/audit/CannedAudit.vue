@@ -127,7 +127,7 @@ export default {
   mounted() {
     this.load();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.pollTimer);
     clearTimeout(this.recheckTimer);
   },

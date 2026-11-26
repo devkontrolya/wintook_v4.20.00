@@ -318,7 +318,7 @@ export default {
     this.inactive = true;
     window.removeEventListener('beforeunload', this.onBeforeUnload);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('beforeunload', this.onBeforeUnload);
   },
   methods: {

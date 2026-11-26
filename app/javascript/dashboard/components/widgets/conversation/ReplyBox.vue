@@ -47,6 +47,7 @@ import OrganizationsAPI from 'dashboard/api/organizations'; // Plan-Organizacion
 const EmojiInput = () => import('shared/components/emoji/EmojiInput.vue');
 
 export default {
+  emits: ['click', 'update:popoutReplyBox'],
   components: {
     EmojiInput,
     CannedResponse,
@@ -511,7 +512,7 @@ export default {
       this.onNewConversationModalActive
     );
   },
-  destroyed() {
+  unmounted() {
     document.removeEventListener('paste', this.onPaste);
     document.removeEventListener('keydown', this.handleKeyEvents);
     this.$emitter.off(
@@ -519,7 +520,7 @@ export default {
       this.fetchAndSetReplyTo
     );
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off(
       BUS_EVENTS.NEW_CONVERSATION_MODAL,
       this.onNewConversationModalActive
@@ -1177,8 +1178,12 @@ export default {
         class="normal-editor__canned-box" :search-key="mentionSearchKey" @click="replaceText" />
       <EmojiInput v-if="showEmojiPicker" v-on-clickaway="hideEmojiPicker"
         :class="emojiDialogClassOnExpandedLayoutAndRTLView" :on-click="addIntoEditor" />
-      <ReplyEmailHead v-if="showReplyHead" :cc-emails.sync="ccEmails" :bcc-emails.sync="bccEmails"
-        :to-emails.sync="toEmails" />
+      <ReplyEmailHead
+        v-if="showReplyHead"
+        v-model:cc-emails="ccEmails"
+        v-model:bcc-emails="bccEmails"
+        v-model:to-emails="toEmails"
+      />
       <WootAudioRecorder v-if="showAudioRecorderEditor" ref="audioRecorderInput"
         :audio-record-format="audioRecordFormat" @stateRecorderProgressChanged="onStateProgressRecorderChanged"
         @stateRecorderChanged="onStateRecorderChanged" @finishRecord="onFinishRecorder" />

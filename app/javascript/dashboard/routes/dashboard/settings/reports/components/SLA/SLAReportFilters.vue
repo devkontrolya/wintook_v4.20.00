@@ -5,6 +5,7 @@ import { DATE_RANGE_OPTIONS } from '../../constants';
 import { getUnixStartOfDay, getUnixEndOfDay } from 'helpers/DateHelper';
 
 export default {
+  emits: ['filterChange'],
   components: {
     SLAFilter,
   },

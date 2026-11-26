@@ -44,6 +44,7 @@ const nextKey = () => {
 };
 
 export default {
+  emits: ['changed'],
   name: 'ColumnsTab',
   components: { Draggable: draggable, StageTasksModal },
   props: {

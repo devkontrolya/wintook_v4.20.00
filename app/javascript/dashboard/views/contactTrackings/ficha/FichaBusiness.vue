@@ -22,15 +22,19 @@ const PRESETS = [
 ];
 
 export default {
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Array, default: () => [] },
+    modelValue: { type: Array, default: () => [] },
     // «Nombre que verá el cliente»: así se llena solo «Nombre del agente».
     agentName: { type: String, default: '' },
     disabled: { type: Boolean, default: false },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     presets() {
       const usadas = this.value.map(d => (d.label || '').toLowerCase());
       return PRESETS.map(key => ({
@@ -48,7 +52,7 @@ export default {
     },
     emitList(lista) {
       if (this.disabled) return;
-      this.$emit('input', lista);
+      this.$emit('update:modelValue', lista);
     },
     add(preset) {
       if (this.full) return;

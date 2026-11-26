@@ -3,6 +3,8 @@ import BaseSettingsListItem from '../../components/BaseSettingsListItem.vue';
 import SLAResponseTime from './SLAResponseTime.vue';
 import SLABusinessHoursLabel from './SLABusinessHoursLabel.vue';
 
+defineEmits(['click']);
+
 defineProps({
   slaName: {
     type: String,

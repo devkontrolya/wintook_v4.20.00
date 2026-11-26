@@ -10,6 +10,7 @@ import { buildPortalArticleURL } from 'dashboard/helper/portalHelper';
 import portalMixin from '../../mixins/portalMixin';
 
 export default {
+  emits: ['close', 'insert'],
   name: 'ArticleSearchPopover',
   components: {
     SearchHeader,

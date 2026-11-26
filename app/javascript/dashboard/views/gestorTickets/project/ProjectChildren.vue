@@ -61,7 +61,7 @@ export default {
     this.$store.dispatch('caseTickets/fetchTypes');
     this.load();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {

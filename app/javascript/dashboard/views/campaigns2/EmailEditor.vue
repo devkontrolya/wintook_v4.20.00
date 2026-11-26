@@ -22,13 +22,17 @@ export const toMarkdown = blocks =>
 
 export default {
   name: 'EmailEditor',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
     signature: { type: String, default: '' },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     types() {
       return TYPES;
     },
@@ -41,7 +45,7 @@ export default {
       return this.$t(`CAMPAIGNS2.EMAIL.${key}`);
     },
     emit(blocks) {
-      this.$emit('input', { blocks, body: toMarkdown(blocks) });
+      this.$emit('update:modelValue', { blocks, body: toMarkdown(blocks) });
     },
     add(type) {
       this.emit([...this.blocks, { type, text: '', url: '' }]);

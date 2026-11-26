@@ -3,6 +3,7 @@ import SecondaryNavItem from 'dashboard/components/layout/sidebarComponents/Seco
 import SidebarHeader from './SidebarHeader.vue';
 
 export default {
+  emits: ['input', 'openModal', 'openPopover'],
   components: {
     SecondaryNavItem,
     SidebarHeader,

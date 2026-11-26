@@ -25,11 +25,12 @@ const INDICATOR_HINTS = {
 };
 
 export default {
+  emits: ['update:modelValue'],
   name: 'KeywordActionsEditor',
 
   // Vue 2: v-model usa prop "value" + evento "input"
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -44,6 +45,11 @@ export default {
   },
 
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     ...mapGetters({
       labels: 'labels/getLabels',
       agents: 'agents/getAgents',
@@ -138,7 +144,7 @@ export default {
         item => item.keyword && item.keyword.trim() !== ''
       );
       this.$emit(
-        'input',
+        'update:modelValue',
         valid.map(item => this.cleanItem(item))
       );
     },

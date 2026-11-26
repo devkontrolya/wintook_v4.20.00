@@ -1,5 +1,4 @@
 import types from '../../mutation-types';
-import Vue from 'vue';
 
 export const mutations = {
   [types.SET_UI_FLAG](_state, uiFlags) {
@@ -12,21 +11,21 @@ export const mutations = {
   [types.ADD_CATEGORY]: ($state, category) => {
     if (!category.id) return;
 
-    Vue.set($state.categories.byId, category.id, {
+    $state.categories.byId[category.id] = {
       ...category,
-    });
+    };
   },
   [types.CLEAR_CATEGORIES]: $state => {
-    Vue.set($state.categories, 'byId', {});
-    Vue.set($state.categories, 'allIds', []);
-    Vue.set($state.categories.uiFlags, 'byId', {});
+    $state.categories.byId = {};
+    $state.categories.allIds = [];
+    $state.categories.uiFlags.byId = {};
   },
   [types.ADD_MANY_CATEGORIES]($state, categories) {
     const allCategories = { ...$state.categories.byId };
     categories.forEach(category => {
       allCategories[category.id] = category;
     });
-    Vue.set($state.categories, 'byId', allCategories);
+    $state.categories.byId = allCategories;
   },
   [types.ADD_MANY_CATEGORIES_ID]($state, categoryIds) {
     $state.categories.allIds.push(...categoryIds);
@@ -34,8 +33,8 @@ export const mutations = {
 
   [types.SET_CATEGORIES_META]: ($state, data) => {
     const { categories_count: count, current_page: currentPage } = data;
-    Vue.set($state.meta, 'count', count);
-    Vue.set($state.meta, 'currentPage', currentPage);
+    $state.meta.count = count;
+    $state.meta.currentPage = currentPage;
   },
 
   [types.ADD_CATEGORY_ID]: ($state, categoryId) => {
@@ -43,7 +42,7 @@ export const mutations = {
   },
   [types.ADD_CATEGORY_FLAG]: ($state, { categoryId, uiFlags }) => {
     const flags = $state.categories.uiFlags.byId[categoryId];
-    Vue.set($state.categories.uiFlags.byId, categoryId, {
+    $state.categories.uiFlags.byId[categoryId] = {
       ...{
         isFetching: false,
         isUpdating: false,
@@ -51,20 +50,20 @@ export const mutations = {
       },
       ...flags,
       ...uiFlags,
-    });
+    };
   },
   [types.UPDATE_CATEGORY]($state, category) {
     const categoryId = category.id;
 
     if (!$state.categories.allIds.includes(categoryId)) return;
 
-    Vue.set($state.categories.byId, categoryId, {
+    $state.categories.byId[categoryId] = {
       ...category,
-    });
+    };
   },
   [types.REMOVE_CATEGORY]($state, categoryId) {
     const { [categoryId]: toBeRemoved, ...newById } = $state.categories.byId;
-    Vue.set($state.categories, 'byId', newById);
+    $state.categories.byId = newById;
   },
   [types.REMOVE_CATEGORY_ID]($state, categoryId) {
     $state.categories.allIds = $state.categories.allIds.filter(

@@ -4,6 +4,7 @@ import TableHeaderCell from 'dashboard/components/widgets/TableHeaderCell.vue';
 import SLAReportItem from './SLAReportItem.vue';
 import Spinner from 'shared/components/Spinner.vue';
 export default {
+  emits: ['pageChange'],
   name: 'SLATable',
   components: {
     SLAReportItem,

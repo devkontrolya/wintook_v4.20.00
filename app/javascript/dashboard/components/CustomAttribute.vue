@@ -11,6 +11,7 @@ import { useVuelidate } from '@vuelidate/core';
 const DATE_FORMAT = 'yyyy-MM-dd';
 
 export default {
+  emits: ['copy', 'delete', 'update'],
   components: {
     MultiselectDropdown,
     HelperTextPopup,
@@ -139,7 +140,7 @@ export default {
     this.editedValue = this.formattedValue;
     this.$emitter.on(BUS_EVENTS.FOCUS_CUSTOM_ATTRIBUTE, this.onFocusAttribute);
   },
-  destroyed() {
+  unmounted() {
     this.$emitter.off(BUS_EVENTS.FOCUS_CUSTOM_ATTRIBUTE, this.onFocusAttribute);
   },
   methods: {

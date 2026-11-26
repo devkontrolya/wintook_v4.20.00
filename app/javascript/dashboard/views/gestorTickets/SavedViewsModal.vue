@@ -16,6 +16,7 @@ const VIEW_FILTER_TYPE = 'case_ticket';
 const MAX_PER_USER = 50;
 
 export default {
+  emits: ['changed', 'close'],
   name: 'SavedViewsModal',
   data() {
     return {
@@ -135,7 +136,7 @@ export default {
 </script>
 
 <template>
-  <woot-modal :show.sync="show" :on-close="onClose">
+  <woot-modal v-model:show="show" :on-close="onClose">
     <woot-modal-header
       :header-title="$t('CASE_TICKETS.VIEWS.MANAGE.TITLE')"
       :header-content="$t('CASE_TICKETS.VIEWS.MANAGE.SUBTITLE')"
@@ -251,7 +252,7 @@ export default {
 
     <woot-delete-modal
       v-if="pendingDelete"
-      :show.sync="showDeleteModal"
+      v-model:show="showDeleteModal"
       :on-close="closeDelete"
       :on-confirm="confirmDelete"
       :title="$t('CASE_TICKETS.VIEWS.MANAGE.DELETE_TITLE')"

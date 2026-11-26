@@ -7,6 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import { validateActions } from 'dashboard/helper/validations';
 
 export default {
+  emits: ['submit'],
   components: {
     MacroNodes,
     MacroProperties,

@@ -4,6 +4,7 @@ import { mapGetters } from 'vuex';
 import { debounce } from '@chatwoot/utils';
 import { isEmptyObject } from 'dashboard/helper/commons.js';
 export default {
+  emits: ['archiveArticle', 'deleteArticle', 'saveArticle', 'updateMeta'],
   components: {
     MultiselectDropdown,
   },

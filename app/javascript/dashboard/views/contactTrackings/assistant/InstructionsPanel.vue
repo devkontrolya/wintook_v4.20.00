@@ -13,11 +13,16 @@ import { instructionsProgress } from './instructionsProgress';
 
 export default {
   props: {
-    value: { type: String, default: '' },
+    modelValue: { type: String, default: '' },
     busy: { type: Boolean, default: false },
   },
-  emits: ['input', 'create', 'download'],
+  emits: ['update:modelValue', 'create', 'download'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     progress() {
       return instructionsProgress(this.value);
     },
@@ -53,7 +58,7 @@ export default {
         class="flex-1 min-h-0 !mb-0 font-mono text-xs resize-none"
         :value="value"
         :disabled="busy"
-        @input="$emit('input', $event.target.value)"
+        @input="$emit('update:modelValue', $event.target.value)"
       />
       <p class="!m-0 text-sm text-slate-600 dark:text-slate-300 shrink-0">
         {{ $t('TRACKING_ASSISTANT_VIEW.INSTRUCTIONS_HINT') }}

@@ -51,9 +51,8 @@ export const fileProblem = file => {
 
 export default {
   name: 'AgentFiles',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, default: () => ({}) },
+    modelValue: { type: Object, default: () => ({}) },
     kind: { type: String, required: true },
     agentId: { type: Number, default: null },
     // Vendedor de campaña: cuántos toques tiene (botones «En el toque N»).
@@ -63,11 +62,16 @@ export default {
     // Atención a prospectos con citas: «Al agendar».
     booking: { type: Boolean, default: false },
   },
-  emits: ['input', 'pending'],
+  emits: ['update:modelValue', 'pending'],
   data() {
     return { saved: [], pending: [], uploading: false, accept: ACCEPT };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     options() {
       return (OPTIONS[this.kind] || ['ask']).filter(option => {
         if (option === 'confirm') return this.invite;
@@ -117,7 +121,7 @@ export default {
       return { ...blankRule(), ...(this.value[name] || {}) };
     },
     setRule(name, field, val) {
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         ...this.value,
         [name]: { ...this.rule(name), [field]: val },
       });
@@ -162,7 +166,7 @@ export default {
         };
         return { name, file };
       });
-      this.$emit('input', rules);
+      this.$emit('update:modelValue', rules);
       if (this.agentId) await this.upload(added);
       else {
         this.pending = [
@@ -206,7 +210,7 @@ export default {
       }
       const rules = { ...this.value };
       delete rules[row.name];
-      this.$emit('input', rules);
+      this.$emit('update:modelValue', rules);
     },
   },
 };

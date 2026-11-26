@@ -15,13 +15,18 @@ export default {
   name: 'OrganizationContactFields',
   components: { ContactPicker, OrganizationPicker },
   props: {
-    value: { type: Object, default: null },
+    modelValue: { type: Object, default: null },
     // Lado a lado (formularios compactos, p. ej. la captura rápida de tareas).
     horizontal: { type: Boolean, default: false },
     organization: { type: Object, default: null },
   },
-  emits: ['input', 'update:organization'],
+  emits: ['update:modelValue', 'update:organization'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     organizationId() {
       return (this.organization && this.organization.id) || null;
     },
@@ -35,10 +40,10 @@ export default {
         contact &&
         contact.organization_id !== organization.id
       )
-        this.$emit('input', null);
+        this.$emit('update:modelValue', null);
     },
     async chooseContact(contact) {
-      this.$emit('input', contact);
+      this.$emit('update:modelValue', contact);
       if (!contact || this.organization || !contact.organization_id) return;
       try {
         const { data } = await OrganizationsAPI.find(contact.organization_id);
@@ -60,16 +65,19 @@ export default {
       <span class="text-sm font-medium text-slate-800 dark:text-slate-100">
         {{ $t('ORGANIZATIONS.PICKER.LABEL') }}
       </span>
-      <OrganizationPicker :value="organization" @input="chooseOrganization" />
+      <OrganizationPicker
+        :model-value="organization"
+        @update:model-value="chooseOrganization"
+      />
     </div>
     <div>
       <span class="text-sm font-medium text-slate-800 dark:text-slate-100">
         {{ $t('ORGANIZATIONS.PICKER.CONTACT') }}
       </span>
       <ContactPicker
-        :value="value"
+        :model-value="value"
         :organization-id="organizationId"
-        @input="chooseContact"
+        @update:model-value="chooseContact"
       />
     </div>
   </div>

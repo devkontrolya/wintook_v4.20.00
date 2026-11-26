@@ -68,6 +68,7 @@ import { useAlert } from 'dashboard/composables';
 import TimeAgo from 'dashboard/components/ui/TimeAgo';
 const DEFAULT_PAGE = 1;
 export default {
+  emits: ['close'],
   components: {
       TimeAgo,
   },

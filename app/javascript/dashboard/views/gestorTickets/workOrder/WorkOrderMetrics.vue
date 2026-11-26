@@ -184,8 +184,8 @@ export default {
           />
           <CaseTypeSelect
             :case-class="caseClass"
-            :value="caseTypeId"
-            @input="onTypeChange"
+            :model-value="caseTypeId"
+            @update:model-value="onTypeChange"
           />
         </div>
         <div
@@ -209,10 +209,10 @@ export default {
             </option>
           </select>
           <CalendarPeriodPicker
-            :value="period"
+            :model-value="period"
             :from="customFrom"
             :to="customTo"
-            @input="setPeriod"
+            @update:model-value="setPeriod"
             @custom="setCustom"
           />
         </div>

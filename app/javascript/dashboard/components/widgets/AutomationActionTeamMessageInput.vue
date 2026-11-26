@@ -1,8 +1,16 @@
 <script>
 export default {
+  emits: ['update:modelValue'],
   // The value types are dynamic, hence prop validation removed to work with our action schema
   // eslint-disable-next-line vue/require-prop-types
-  props: ['teams', 'value'],
+  props: ['teams', 'modelValue'],
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
+  },
   data() {
     return {
       selectedTeams: [],
@@ -16,7 +24,7 @@ export default {
   },
   methods: {
     updateValue() {
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         team_ids: this.selectedTeams.map(team => team.id),
         message: this.message,
       });

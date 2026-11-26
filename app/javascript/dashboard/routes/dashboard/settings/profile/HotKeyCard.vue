@@ -1,4 +1,5 @@
 <script setup>
+defineEmits(['click']);
 defineProps({
   active: {
     type: Boolean,

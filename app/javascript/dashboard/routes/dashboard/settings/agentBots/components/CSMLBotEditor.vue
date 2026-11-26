@@ -4,6 +4,7 @@ import { required } from '@vuelidate/validators';
 import CsmlMonacoEditor from './CSMLMonacoEditor.vue';
 
 export default {
+  emits: ['submit'],
   components: { CsmlMonacoEditor },
   props: {
     agentBot: {

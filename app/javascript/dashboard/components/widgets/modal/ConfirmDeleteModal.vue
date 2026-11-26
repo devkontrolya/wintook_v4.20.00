@@ -3,6 +3,7 @@ import { useVuelidate } from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
 import Modal from '../../Modal.vue';
 export default {
+  emits: ['onClose', 'onConfirm'],
   components: {
     Modal,
   },

@@ -15,6 +15,7 @@ import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import { dynamicTime } from 'shared/helpers/timeHelper';
 
 export default {
+  emits: ['delete', 'edit'],
   components: {
     Thumbnail,
     WootMessageEditor,
@@ -139,7 +140,7 @@ export default {
       </div>
       <woot-delete-modal
         v-if="showDeleteModal"
-        :show.sync="showDeleteModal"
+        v-model:show="showDeleteModal"
         :on-close="closeDelete"
         :on-confirm="confirmDeletion"
         :title="$t('DELETE_NOTE.CONFIRM.TITLE')"

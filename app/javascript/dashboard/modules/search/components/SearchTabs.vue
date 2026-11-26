@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['tabChange'],
   props: {
     tabs: {
       type: Array,

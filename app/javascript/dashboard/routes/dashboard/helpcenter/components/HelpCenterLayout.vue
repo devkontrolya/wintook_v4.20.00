@@ -221,7 +221,7 @@ export default {
 
     this.fetchPortalAndItsCategories();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off(BUS_EVENTS.TOGGLE_SIDEMENU, this.toggleSidebar);
   },
   updated() {
@@ -332,7 +332,7 @@ export default {
       />
       <AddCategory
         v-if="showAddCategoryModal"
-        :show.sync="showAddCategoryModal"
+        v-model:show="showAddCategoryModal"
         :portal-name="selectedPortalName"
         :locale="selectedLocaleInPortal"
         :portal-slug="selectedPortalSlug"

@@ -9,7 +9,7 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
-  value: {
+  modelValue: {
     type: Object,
     default: () => ({}),
   },
@@ -23,7 +23,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['input', 'resetAction', 'deleteNode']);
+const emit = defineEmits(['update:modelValue', 'resetAction', 'deleteNode']);
 
 const { t } = useI18n();
 
@@ -32,8 +32,8 @@ const macroActionTypes = inject('macroActionTypes');
 const { getMacroDropdownValues } = useMacros();
 
 const actionData = computed({
-  get: () => props.value,
-  set: value => emit('input', value),
+  get: () => props.modelValue,
+  set: value => emit('update:modelValue', value),
 });
 
 const errorMessage = computed(() => {
@@ -54,7 +54,7 @@ const showActionInput = computed(() => {
 });
 
 const dropdownValues = () => {
-  return getMacroDropdownValues(props.value.action_name);
+  return getMacroDropdownValues(props.modelValue.action_name);
 };
 </script>
 

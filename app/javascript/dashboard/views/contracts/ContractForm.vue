@@ -256,7 +256,7 @@ export default {
         <OrganizationContactFields
           v-if="!contactId && !isEdit"
           v-model="contact"
-          :organization.sync="organization"
+          v-model:organization="organization"
         />
 
         <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">

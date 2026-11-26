@@ -3,6 +3,7 @@ import { chatVariableContext } from 'dashboard/helper/whatsappTemplateVariables'
 import TemplatesPicker from './TemplatesPicker.vue';
 import TemplateParser from './TemplateParser.vue';
 export default {
+  emits: ['cancel', 'onSend'],
   components: {
     TemplatesPicker,
     TemplateParser,

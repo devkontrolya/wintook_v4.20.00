@@ -82,7 +82,7 @@ export default {
     }
     this.pollTimer = setInterval(this.poll, POLL_MS);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.pollTimer);
     this.cleanup();
   },

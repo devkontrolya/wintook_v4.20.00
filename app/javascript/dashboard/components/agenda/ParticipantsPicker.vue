@@ -9,10 +9,10 @@ import { mapGetters } from 'vuex';
 import AgendaItemsAPI from 'dashboard/api/agendaItems';
 
 export default {
+  emits: ['update:modelValue'],
   name: 'ParticipantsPicker',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Array, default: () => [] },
+    modelValue: { type: Array, default: () => [] },
     // El responsable no se ofrece: ya está.
     organizerId: { type: [Number, String], default: null },
     startsAt: { type: String, default: '' },
@@ -26,6 +26,11 @@ export default {
     return { busy: [], timer: null };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     ...mapGetters({ agents: 'agents/getAgents' }),
     options() {
       return this.agents.filter(a => a.id !== Number(this.organizerId));
@@ -44,7 +49,7 @@ export default {
     if (!this.agents.length) this.$store.dispatch('agents/get');
     this.checkBusy();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {
@@ -55,7 +60,7 @@ export default {
       const ids = this.selected(id)
         ? this.value.filter(v => v !== id)
         : [...this.value, id];
-      this.$emit('input', ids);
+      this.$emit('update:modelValue', ids);
     },
     declined(id) {
       return this.current.find(p => p.id === id && p.status === 'declined');

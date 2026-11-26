@@ -36,13 +36,17 @@ export const addSource = (keys, key) => {
 
 export default {
   name: 'SourceOrder',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Array, required: true },
+    modelValue: { type: Array, required: true },
     sources: { type: Array, default: () => [] },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     rows() {
       const byKey = Object.fromEntries(this.sources.map(s => [s.key, s]));
       return orderedSources(this.value)
@@ -56,7 +60,7 @@ export default {
       const to = index + step;
       if (to < 0 || to >= list.length) return;
       [list[index], list[to]] = [list[to], list[index]];
-      this.$emit('input', list);
+      this.$emit('update:modelValue', list);
     },
   },
 };

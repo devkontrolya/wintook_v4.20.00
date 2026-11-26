@@ -77,7 +77,7 @@
       <!-- Delete Confirmation Modal -->
       <woot-confirm-delete-modal
         v-if="showDeleteModal"
-        :show.sync="showDeleteModal"
+      v-model:show="showDeleteModal"
         title="Confirm Deletion"
         :message="deleteConfirmMessage"
         confirm-text="Yes, Delete"

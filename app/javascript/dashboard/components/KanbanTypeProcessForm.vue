@@ -103,6 +103,7 @@
   import { format } from 'date-fns';
   
   export default {
+  emits: ['cancel', 'save'],
     name: 'KanbanTypeProcessForm',
     props: {
       process: {

@@ -2,6 +2,7 @@
 import { mapGetters } from 'vuex';
 
 export default {
+  emits: ['assign', 'close', 'update'],
   data() {
     return {
       query: '',

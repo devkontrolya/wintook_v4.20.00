@@ -5,6 +5,7 @@ import WootArticleEditor from 'dashboard/components/widgets/WootWriter/FullEdito
 import { ARTICLE_EDITOR_MENU_OPTIONS } from 'dashboard/constants/editor';
 
 export default {
+  emits: ['blur', 'focus', 'saveArticle'],
   components: {
     WootArticleEditor,
     ResizableTextArea,
@@ -61,7 +62,7 @@ export default {
       :placeholder="$t('HELP_CENTER.EDIT_ARTICLE.TITLE_PLACEHOLDER')"
       @focus="onFocus"
       @blur="onBlur"
-      @input="onTitleInput"
+      @update:model-value="onTitleInput"
     />
     <WootArticleEditor
       v-model="articleContent"
@@ -70,7 +71,7 @@ export default {
       :enabled-menu-options="customEditorMenuOptions"
       @focus="onFocus"
       @blur="onBlur"
-      @input="onContentInput"
+      @update:model-value="onContentInput"
     />
   </div>
 </template>

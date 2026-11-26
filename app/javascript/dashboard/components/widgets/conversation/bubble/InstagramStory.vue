@@ -4,6 +4,7 @@ import BubbleVideo from './Video.vue';
 import InstagramStoryErrorPlaceHolder from './InstagramStoryErrorPlaceHolder.vue';
 
 export default {
+  emits: ['error'],
   components: {
     BubbleImage,
     BubbleVideo,

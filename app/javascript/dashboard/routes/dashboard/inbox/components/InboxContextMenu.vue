@@ -1,6 +1,7 @@
 <script>
 import MenuItem from './MenuItem.vue';
 export default {
+  emits: ['click', 'close'],
   components: {
     MenuItem,
   },

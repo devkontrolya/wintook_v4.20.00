@@ -57,7 +57,7 @@ export default {
     SectionCatalogModal,
   },
   props: {
-    value: { type: Object, default: () => ({ blocks: [] }) },
+    modelValue: { type: Object, default: () => ({ blocks: [] }) },
     definition: { type: Object, default: null },
     titles: {
       type: Object,
@@ -69,7 +69,7 @@ export default {
     issues: { type: Object, default: () => ({}) },
     canExplain: { type: Boolean, default: false },
   },
-  emits: ['input', 'updateDefinition', 'explain'],
+  emits: ['update:modelValue', 'updateDefinition', 'explain'],
   data() {
     return {
       // Qué modal está abierto y sobre qué: la posición de la rama entre las ramas,
@@ -87,6 +87,11 @@ export default {
     };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     blocks() {
       return withUids(this.value?.blocks);
     },
@@ -150,7 +155,7 @@ export default {
   },
   methods: {
     emitBlocks(blocks) {
-      this.$emit('input', { ...this.value, blocks });
+      this.$emit('update:modelValue', { ...this.value, blocks });
     },
     // ── ramas ────────────────────────────────────────────────────────────────
     openAddRoute() {

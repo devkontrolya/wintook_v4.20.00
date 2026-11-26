@@ -21,6 +21,7 @@ const emptyForm = () => ({
 });
 
 export default {
+  emits: ['changed'],
   name: 'FieldsTab',
   components: { VeTable, TableFooter },
   props: {
@@ -440,7 +441,7 @@ export default {
 
     <!-- Confirmación de borrado -->
     <woot-delete-modal
-      :show.sync="showDeleteModal"
+      v-model:show="showDeleteModal"
       :on-close="closeDelete"
       :on-confirm="confirmDelete"
       :title="$t('CASE_TICKETS.CUSTOM_FIELDS.DELETE.TITLE')"

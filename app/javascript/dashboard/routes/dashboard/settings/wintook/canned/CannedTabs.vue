@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['update:selectedTabIndex'],
   name: 'CannedTabs',
   props: {
     selectedTabIndex: {

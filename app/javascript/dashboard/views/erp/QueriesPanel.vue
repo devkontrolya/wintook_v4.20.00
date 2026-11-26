@@ -360,7 +360,7 @@ export default {
     </woot-modal>
 
     <woot-delete-modal
-      :show.sync="deletePopup"
+      v-model:show="deletePopup"
       :on-close="closeDeletePopup"
       :on-confirm="confirmRemove"
       :title="$t('ERP.QUERIES.DELETE_TITLE')"

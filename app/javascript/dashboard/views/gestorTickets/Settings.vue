@@ -189,8 +189,8 @@ export default {
           </p>
         </div>
         <woot-switch
-          :value="reopenOnCustomerReply"
-          @input="toggleReopenReply"
+          :model-value="reopenOnCustomerReply"
+          @update:model-value="toggleReopenReply"
         />
       </div>
 

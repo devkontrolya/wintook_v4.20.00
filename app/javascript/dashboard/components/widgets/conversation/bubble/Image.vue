@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['error'],
   components: {},
   props: {
     url: {
@@ -26,7 +27,7 @@ export default {
 <template>
   <div class="image message-text__wrap">
     <img :src="url" @click="onClick" @error="$emit('error')" />
-    <woot-modal full-width :show.sync="show" :on-close="onClose">
+    <woot-modal full-width v-model:show="show" :on-close="onClose">
       <img :src="url" class="modal-image skip-context-menu" />
     </woot-modal>
   </div>

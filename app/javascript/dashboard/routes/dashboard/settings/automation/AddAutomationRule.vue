@@ -18,6 +18,7 @@ import {
   AUTOMATIONS,
 } from './constants';
 export default {
+  emits: ['saveAutomation'],
   components: {
     FilterInputBox,
     AutomationActionInput,

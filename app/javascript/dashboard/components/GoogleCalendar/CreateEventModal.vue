@@ -336,6 +336,12 @@ export default {
         ...payload,
       });
     },
+    // Antes @keydown.188 (coma): Vue 3 ya no admite códigos de tecla.
+    onAttendeeComma(event) {
+      if (event.key !== ',') return;
+      event.preventDefault();
+      this.addAttendee();
+    },
     addAttendee() {
       const email = this.attendeeInputValue.trim().replace(/,$/, '');
       if (!email || !email.includes('@')) return;
@@ -520,7 +526,7 @@ export default {
           <OrganizationContactFields
             v-if="!internal"
             v-model="contact"
-            :organization.sync="organization"
+            v-model:organization="organization"
           />
         </template>
         <div v-if="canChooseCase" class="space-y-1">
@@ -759,7 +765,7 @@ export default {
                     )
               "
               @keydown.enter.prevent="addAttendee"
-              @keydown.188.prevent="addAttendee"
+              @keydown="onAttendeeComma"
               @blur="addAttendee"
             />
           </div>

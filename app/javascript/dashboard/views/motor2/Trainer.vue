@@ -103,7 +103,7 @@ export default {
           message.info.undo_version_id
         );
         this.$emit('changed', data);
-        this.$set(message.info, 'undone', true);
+        message.info.undone = true;
         useAlert(this.t('UNDONE'));
       } catch (e) {
         useAlert(e.response?.data?.error || this.t('ERROR'));
@@ -124,7 +124,7 @@ export default {
           cannedId: message.info.canned_id,
           content,
         });
-        this.$set(message.info, 'fixed', true);
+        message.info.fixed = true;
         useAlert(this.t('SOURCE_FIXED'));
       } catch (e) {
         useAlert(e.response?.data?.error || this.t('ERROR'));

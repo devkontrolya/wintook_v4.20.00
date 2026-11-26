@@ -2,17 +2,25 @@
 import FluentIcon from 'shared/components/FluentIcon/Index.vue';
 
 export default {
+  emits: ['blur', 'focus', 'update:modelValue'],
   components: {
     FluentIcon,
   },
   props: {
-    value: {
+    modelValue: {
       type: [String, Number],
       default: '',
     },
     searchPlaceholder: {
       type: String,
       default: '',
+    },
+  },
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
     },
   },
   data() {
@@ -22,7 +30,7 @@ export default {
   },
   methods: {
     onChange(e) {
-      this.$emit('input', e.target.value);
+      this.$emit('update:modelValue', e.target.value);
     },
     onFocus(e) {
       this.isFocused = true;

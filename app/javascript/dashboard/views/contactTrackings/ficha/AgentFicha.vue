@@ -752,7 +752,7 @@ export default {
                 v-model="profile"
                 :suggesting="profileSuggesting"
                 :can-suggest="items.length > 0"
-                :missing.sync="missing"
+                v-model:missing="missing"
                 :max-context="maxContext"
                 objective-required
                 show-tone
@@ -764,7 +764,7 @@ export default {
             </template>
             <template v-else-if="section === 'welcome'">
               <FichaWelcome
-                :text.sync="welcome"
+                v-model:text="welcome"
                 :files="welcomeFiles()"
                 :first-question="welcomeQuestion()"
                 :suggesting="welcomeSuggesting"

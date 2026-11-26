@@ -2,6 +2,7 @@
 import SearchResultItem from './ArticleSearchResultItem.vue';
 
 export default {
+  emits: ['insert', 'preview'],
   name: 'SearchResults',
   components: {
     SearchResultItem,

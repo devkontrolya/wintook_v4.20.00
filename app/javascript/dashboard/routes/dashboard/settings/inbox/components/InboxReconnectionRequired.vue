@@ -1,5 +1,7 @@
 <script setup>
 import Banner from 'dashboard/components/ui/Banner.vue';
+
+defineEmits(['reauthorize']);
 </script>
 
 <template>

@@ -106,8 +106,8 @@ export default {
     },
     onInput(client, period, event) {
       const k = this.cellKey(client, period);
-      this.$set(this.cells, k, event.target.value);
-      this.$set(this.dirty, k, { client, period });
+      this.cells[k] = event.target.value;
+      this.dirty[k] = { client, period };
     },
     clientsSum(period) {
       return this.clients.reduce(
@@ -208,7 +208,7 @@ export default {
         <div class="flex-1 min-w-[280px]">
           <OrganizationContactFields
             v-model="newContact"
-            :organization.sync="newOrganization"
+            v-model:organization="newOrganization"
           />
         </div>
         <woot-button

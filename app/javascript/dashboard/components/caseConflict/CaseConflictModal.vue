@@ -26,7 +26,7 @@ export default {
   mounted() {
     this.$emitter.on(CONFLICT_EVENT, this.open);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off(CONFLICT_EVENT, this.open);
   },
   methods: {

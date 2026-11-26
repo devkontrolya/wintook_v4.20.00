@@ -2,6 +2,7 @@
 import IframeLoader from 'shared/components/IframeLoader.vue';
 
 export default {
+  emits: ['back', 'insert'],
   name: 'ArticleView',
   components: {
     IframeLoader,

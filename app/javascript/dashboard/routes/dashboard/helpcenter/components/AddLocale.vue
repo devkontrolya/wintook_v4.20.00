@@ -7,6 +7,7 @@ import allLocales from 'shared/constants/locales.js';
 import { PORTALS_EVENTS } from '../../../../helper/AnalyticsHelper/events';
 
 export default {
+  emits: ['cancel'],
   components: {
     Modal,
   },

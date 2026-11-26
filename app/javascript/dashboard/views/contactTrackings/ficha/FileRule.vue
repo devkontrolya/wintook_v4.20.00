@@ -32,9 +32,8 @@ export const ruleSummary = (regla, t) => {
 };
 
 export default {
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, default: defaultRule },
+    modelValue: { type: Object, default: defaultRule },
     // Cuántos intentos tiene el seguimiento (para los botones).
     attempts: { type: Number, default: 3 },
     disabled: { type: Boolean, default: false },
@@ -45,8 +44,13 @@ export default {
     // «Al agendar»: solo si el agente tiene agenda.
     showBooking: { type: Boolean, default: false },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     rule() {
       return { ...defaultRule(), ...(this.value || {}) };
     },
@@ -68,7 +72,7 @@ export default {
   methods: {
     set(campo, valor) {
       if (this.disabled) return;
-      this.$emit('input', { ...this.rule, [campo]: valor });
+      this.$emit('update:modelValue', { ...this.rule, [campo]: valor });
     },
     toggleIn(campo, valor) {
       const lista = this.rule[campo].includes(valor)

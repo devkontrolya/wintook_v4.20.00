@@ -15,6 +15,7 @@ import {
 import Policy from '../../policy.vue';
 
 export default {
+  emits: ['action', 'addLabel', 'fold', 'open', 'toggleGroup'],
   components: { SecondaryChildNavItem, Policy },
   props: {
     menuItem: {
@@ -341,7 +342,7 @@ export default {
       class="flex items-center p-2 m-0 text-sm font-medium leading-4 rounded-lg text-slate-700 dark:text-slate-100 hover:bg-slate-25 dark:hover:bg-slate-800"
       :class="computedClass"
       :to="menuItem && menuItem.toState"
-      @click.native="onLeafSelect"
+      @click="onLeafSelect"
     >
       <fluent-icon
         :icon="menuItem.icon"

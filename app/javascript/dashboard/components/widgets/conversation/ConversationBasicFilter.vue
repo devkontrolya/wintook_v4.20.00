@@ -5,6 +5,7 @@ import FilterItem from './FilterItem.vue';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 
 export default {
+  emits: ['changeFilter'],
   components: {
     FilterItem,
   },

@@ -6,6 +6,7 @@ import SlaTimeInput from './SlaTimeInput.vue';
 import { useVuelidate } from '@vuelidate/core';
 
 export default {
+  emits: ['close', 'submit'],
   components: {
     SlaTimeInput,
   },
@@ -167,7 +168,7 @@ export default {
         :label="$t('SLA.FORM.NAME.LABEL')"
         :placeholder="$t('SLA.FORM.NAME.PLACEHOLDER')"
         :error="slaNameErrorMessage"
-        @input="v$.name.$touch"
+        @update:model-value="v$.name.$touch"
       />
       <woot-input
         v-model="description"

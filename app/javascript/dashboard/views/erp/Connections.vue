@@ -385,7 +385,7 @@ export default {
       </div>
 
       <woot-delete-modal
-        :show.sync="deletePopup"
+        v-model:show="deletePopup"
         :on-close="closeDeletePopup"
         :on-confirm="confirmRemove"
         :title="$t('ERP.CONNECTIONS.DELETE_TITLE')"

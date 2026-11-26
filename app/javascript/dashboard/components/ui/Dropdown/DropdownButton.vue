@@ -1,4 +1,5 @@
 <script setup>
+defineEmits(['click']);
 defineProps({
   buttonText: {
     type: String,

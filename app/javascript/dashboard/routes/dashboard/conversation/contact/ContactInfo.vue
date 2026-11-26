@@ -48,6 +48,7 @@ import { areaLevel, getUserAccess } from 'dashboard/helper/accessHelper';
 import QuickTaskModal from 'dashboard/views/gestorTickets/tasks/QuickTaskModal.vue'; // crear tarea desde el panel
 
 export default {
+  emits: ['panelClose', 'togglePanel'],
   components: {
     QuickTaskModal,
     ContactOwnerField,
@@ -356,12 +357,6 @@ export default {
     console.log('Integraciones cargadas:', this.integrations);
     console.log('CRMZeus encontrado:', this.crmzeusIntegration);
     console.log('¿Está habilitado?:', this.isIntegrationEnabled);
-  },
-  // Escuchar eventos del mixin
-  created() {
-    this.$on('contact-found-in-crm', found => {
-      this.contactFoundInCRM = found;
-    });
   },
   methods: {
     dynamicTime,
@@ -926,7 +921,7 @@ export default {
 
     <woot-delete-modal
       v-if="showDeleteModal"
-      :show.sync="showDeleteModal"
+      v-model:show="showDeleteModal"
       :on-close="closeDelete"
       :on-confirm="confirmDeletion"
       :title="$t('DELETE_CONTACT.CONFIRM.TITLE')"

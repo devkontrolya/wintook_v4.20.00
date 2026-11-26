@@ -52,7 +52,7 @@ export default {
       this.error = '';
       try {
         const { data } = await AssistantAPI.getVersion(this.sessionId, number);
-        this.$set(this.texts, number, data.draft || '');
+        this.texts[number] = data.draft || '';
         return this.texts[number];
       } catch (error) {
         this.error = this.$t('TRACKING_ASSISTANT_VIEW.VERSIONS_ERROR');

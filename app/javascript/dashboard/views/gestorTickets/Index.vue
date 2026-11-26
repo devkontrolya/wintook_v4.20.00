@@ -179,8 +179,8 @@
         <template #before>
           <CaseTypeSelect
             :case-class="caseClass"
-            :value="activeType"
-            @input="onTypeChange"
+            :model-value="activeType"
+            @update:model-value="onTypeChange"
           />
         </template>
         <div class="relative flex-1 min-w-[220px] max-w-md">
@@ -207,14 +207,14 @@
         </div>
         <CaseFineFilters
           :case-class="caseClass"
-          :value="fine"
+          :model-value="fine"
           :scope="activeFilter"
           :case-type-id="activeType"
           :itil="filteredTypeItilEnabled"
           :status="statusFilter"
           :outcome="outcomeFilter"
           :stage="stageFilter"
-          @input="onFineChange"
+          @update:model-value="onFineChange"
         />
       </CaseScopeBar>
     </div>
@@ -1139,7 +1139,7 @@ export default {
     // se acota a Soporte (ver fetch).
     this.$store.dispatch('caseTickets/fetchTypes').finally(() => this.fetch());
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off('caseConflictResolved', this.onConflictResolved);
   },
   methods: {

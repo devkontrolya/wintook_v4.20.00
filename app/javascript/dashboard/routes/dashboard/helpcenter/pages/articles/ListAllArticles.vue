@@ -8,6 +8,7 @@ import EmptyState from 'dashboard/components/widgets/EmptyState.vue';
 import ArticleTable from '../../components/ArticleTable.vue';
 
 export default {
+  emits: ['reloadLocale'],
   components: {
     ArticleHeader,
     ArticleTable,

@@ -14,6 +14,14 @@ import LabelActions from './LabelActions.vue';
 import TeamActions from './TeamActions.vue';
 import CustomSnoozeModal from 'dashboard/components/CustomSnoozeModal.vue';
 export default {
+  emits: [
+    'assignAgent',
+    'assignLabels',
+    'assignTeam',
+    'resolveConversations',
+    'selectAllConversations',
+    'updateConversations',
+  ],
   components: {
     AgentSelector,
     UpdateActions,
@@ -71,7 +79,7 @@ export default {
       this.onCmdResolveConversation
     );
   },
-  destroyed() {
+  unmounted() {
     this.$emitter.off(
       CMD_BULK_ACTION_SNOOZE_CONVERSATION,
       this.onCmdSnoozeConversation
@@ -239,7 +247,7 @@ export default {
       {{ $t('BULK_ACTION.ALL_CONVERSATIONS_SELECTED_ALERT') }}
     </div>
     <woot-modal
-      :show.sync="showCustomTimeSnoozeModal"
+      v-model:show="showCustomTimeSnoozeModal"
       :on-close="hideCustomSnoozeModal"
     >
       <CustomSnoozeModal

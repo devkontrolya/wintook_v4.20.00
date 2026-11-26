@@ -38,7 +38,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['onSearch']);
+const emit = defineEmits(['onSearch', 'click', 'removeFilter']);
 
 const searchTerm = ref('');
 

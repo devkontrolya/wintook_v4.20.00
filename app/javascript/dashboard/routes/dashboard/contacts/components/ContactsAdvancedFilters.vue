@@ -12,6 +12,7 @@ import EventsAPI from 'dashboard/api/events';
 import { ATTENDEE_STATUSES } from 'dashboard/views/events/eventHelpers';
 
 export default {
+  emits: ['applyFilter', 'clearFilters', 'updateSegment'],
   components: {
     FilterInputBox,
   },

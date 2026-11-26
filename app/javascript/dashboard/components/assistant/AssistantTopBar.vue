@@ -109,7 +109,7 @@ export default {
     // «Reportar avance» (menú de una tarea): la misma ventana, con la tarea ya puesta.
     this.$emitter.on('topbar:reportProgress', this.openProgress);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('keydown', this.onShortcut);
     this.$emitter.off('topbar:open', this.openAction);
     this.$emitter.off('topbar:reportProgress', this.openProgress);

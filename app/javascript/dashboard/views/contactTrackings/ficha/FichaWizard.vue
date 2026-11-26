@@ -438,7 +438,7 @@ export default {
   mounted() {
     this.loadCards();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {
@@ -620,7 +620,7 @@ export default {
             show-tone
             :suggesting="suggesting"
             :can-suggest="routes.length > 0"
-            :missing.sync="missing"
+            v-model:missing="missing"
             :max-context="maxContext"
             :objective-placeholder="objectivePlaceholder"
             @suggest="suggest"
@@ -738,7 +738,7 @@ export default {
           class="flex flex-col flex-1 min-h-0 gap-3 pr-1 overflow-auto"
         >
           <FichaWelcome
-            :text.sync="welcome"
+            v-model:text="welcome"
             :files="files"
             :first-question="welcomeQuestion"
             :suggesting="suggesting === 'welcome'"
@@ -818,7 +818,7 @@ export default {
               class="pt-3 border-t border-slate-200 dark:border-slate-700"
               :items="readiness"
               is-new
-              :activate-on-create.sync="activateOnCreate"
+              v-model:activate-on-create="activateOnCreate"
               :can-activate="!!inboxId"
               @fix="onFix"
             />

@@ -37,9 +37,10 @@ const createState = (
 };
 
 export default {
+  emits: ['blur', 'focus', 'update:modelValue', 'keydown', 'keyup'],
   mixins: [keyboardEventListenerMixins],
   props: {
-    value: { type: String, default: '' },
+    modelValue: { type: String, default: '' },
     editorId: { type: String, default: '' },
     placeholder: { type: String, default: '' },
     enabledMenuOptions: { type: Array, default: () => [] },
@@ -60,6 +61,11 @@ export default {
     };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     contentFromEditor() {
       if (this.editorView) {
         return ArticleMarkdownSerializer.serialize(this.editorView.state.doc);
@@ -220,7 +226,7 @@ export default {
     emitOnChange() {
       this.editorView.updateState(this.state);
 
-      this.$emit('input', this.contentFromEditor);
+      this.$emit('update:modelValue', this.contentFromEditor);
     },
 
     onKeyup() {

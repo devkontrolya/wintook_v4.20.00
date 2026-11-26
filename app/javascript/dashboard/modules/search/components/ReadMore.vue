@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['expand'],
   props: {
     shrink: {
       type: Boolean,

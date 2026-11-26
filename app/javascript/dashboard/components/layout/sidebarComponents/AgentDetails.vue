@@ -3,6 +3,7 @@ import { mapGetters } from 'vuex';
 import Thumbnail from '../../widgets/Thumbnail.vue';
 
 export default {
+  emits: ['toggleMenu'],
   components: {
     Thumbnail,
   },

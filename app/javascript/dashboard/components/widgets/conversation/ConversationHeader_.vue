@@ -14,6 +14,7 @@ import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import Linear from './linear/index.vue';
 
 export default {
+  emits: ['contactPanelToggle'],
   components: {
     BackButton,
     InboxName,

@@ -14,6 +14,7 @@ import ContactNote from './ContactNote.vue';
 import Spinner from 'shared/components/Spinner.vue';
 
 export default {
+  emits: ['add', 'delete', 'edit'],
   components: {
     AddNote,
     ContactNote,

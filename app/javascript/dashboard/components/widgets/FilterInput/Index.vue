@@ -1,7 +1,8 @@
 <script>
 export default {
+  emits: ['update:modelValue', 'removeFilter', 'resetFilter'],
   props: {
-    value: {
+    modelValue: {
       type: Object,
       default: () => null,
     },
@@ -47,6 +48,11 @@ export default {
     },
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     attributeKey: {
       get() {
         if (!this.value) return null;
@@ -54,7 +60,7 @@ export default {
       },
       set(value) {
         const payload = this.value || {};
-        this.$emit('input', { ...payload, attribute_key: value });
+        this.$emit('update:modelValue', { ...payload, attribute_key: value });
       },
     },
     filterOperator: {
@@ -64,7 +70,7 @@ export default {
       },
       set(value) {
         const payload = this.value || {};
-        this.$emit('input', { ...payload, filter_operator: value });
+        this.$emit('update:modelValue', { ...payload, filter_operator: value });
       },
     },
     values: {
@@ -74,7 +80,7 @@ export default {
       },
       set(value) {
         const payload = this.value || {};
-        this.$emit('input', { ...payload, values: value });
+        this.$emit('update:modelValue', { ...payload, values: value });
       },
     },
     query_operator: {
@@ -84,7 +90,7 @@ export default {
       },
       set(value) {
         const payload = this.value || {};
-        this.$emit('input', { ...payload, query_operator: value });
+        this.$emit('update:modelValue', { ...payload, query_operator: value });
       },
     },
     custom_attribute_type: {
@@ -94,7 +100,7 @@ export default {
       },
       set() {
         const payload = this.value || {};
-        this.$emit('input', {
+        this.$emit('update:modelValue', {
           ...payload,
           custom_attribute_type: this.customAttributeType,
         });

@@ -1,21 +1,25 @@
+import '../shared/helpers/compatSetup';
 import 'chart.js';
-import Vue from 'vue';
+import { createApp, defineAsyncComponent, h } from 'vue';
 import VueDOMPurifyHTML from 'vue-dompurify-html';
-Vue.use(VueDOMPurifyHTML);
 
-const PlaygroundIndex = () =>
-  import('../superadmin_pages/views/playground/Index.vue');
+const PlaygroundIndex = defineAsyncComponent(() =>
+  import('../superadmin_pages/views/playground/Index.vue')
+);
 
 const ComponentMapping = {
   PlaygroundIndex: PlaygroundIndex,
 };
 
 const renderComponent = (componentName, props) => {
-  Vue.component(componentName, ComponentMapping[componentName]);
-  new Vue({
-    data: { props: props },
-    template: `<${componentName} :component-data="props"/>`,
-  }).$mount('#app');
+  // Como $mount de Vue 2: el componente reemplaza a #app.
+  const target = document.getElementById('app');
+  const app = createApp({
+    render: () => h(ComponentMapping[componentName], { componentData: props }),
+  });
+  app.use(VueDOMPurifyHTML);
+  app.mount(target);
+  target.replaceWith(...target.childNodes);
 };
 
 document.addEventListener('DOMContentLoaded', () => {

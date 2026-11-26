@@ -663,7 +663,7 @@ export default {
       this.quickFilter = 'my_day';
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off('agendaChanged', this.fetch);
     this.$emitter.off('taskReportsChanged', this.fetch);
   },

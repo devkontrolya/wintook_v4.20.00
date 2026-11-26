@@ -18,6 +18,7 @@ import ContactDetailsItem from '../ContactDetailsItem.vue';
 import Synchronizer from './Synchronizer';
 
 export default {
+  emits: ['cancel', 'success'],
   components: {
     ContactDetailsItem,
     AddOrganization,
@@ -769,8 +770,11 @@ export default {
         <div>
           <label :class="{ error: isPhoneNumberNotValid }">
             {{ $t('CONTACT_FORM.FORM.PHONE_NUMBER.LABEL') }}
-            <woot-phone-input v-model="phoneNumber" :value="phoneNumber" :error="isPhoneNumberNotValid"
-              :placeholder="$t('CONTACT_FORM.FORM.PHONE_NUMBER.PLACEHOLDER')" @input="onPhoneNumberInputChange"
+            <woot-phone-input
+              v-model="phoneNumber"
+              :error="isPhoneNumberNotValid"
+              :placeholder="$t('CONTACT_FORM.FORM.PHONE_NUMBER.PLACEHOLDER')"
+              @update:model-value="onPhoneNumberInputChange"
               @setCode="setPhoneCode" @keydown.enter.native.prevent.stop="handlePhoneEnterSearch" />
             <span v-if="isPhoneNumberNotValid" class="message">
               {{ phoneNumberError }}
@@ -882,11 +886,11 @@ export default {
       :integration="integration" />
 
     <!-- No se utiliza para borrar solo cono notificacion  -->
-    <!-- <woot-delete-modal class="contact-existence-modal" v-if="showExistContactoModal" :show.sync="showExistContactoModal" :on-close="closeExistContacto"
+    <!-- <woot-delete-modal class="contact-existence-modal" v-if="showExistContactoModal" v-model:show="showExistContactoModal" :on-close="closeExistContacto"
       title="Existencia de contacto (Kontrolya)..." :message="confirmExistContactoMessage" confirm-text="Aceptar"
       :on-confirm="closeExistContacto" /> -->
 
-    <!-- <woot-modal :show.sync="showExistContactoModal" :on-close="closeExistContacto" :size="medium">
+    <!-- <woot-modal v-model:show="showExistContactoModal" :on-close="closeExistContacto" :size="medium">
       {{ confirmExistContactoMessage }}
     </woot-modal> -->
   </div>

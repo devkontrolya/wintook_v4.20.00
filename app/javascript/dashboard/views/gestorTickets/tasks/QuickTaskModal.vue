@@ -353,7 +353,7 @@ export default {
       </div>
       <OrganizationContactFields
         v-model="contact"
-        :organization.sync="organization"
+        v-model:organization="organization"
         horizontal
       />
       <label v-if="hasClient" class="block">

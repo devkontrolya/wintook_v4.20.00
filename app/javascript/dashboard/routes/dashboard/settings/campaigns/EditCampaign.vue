@@ -8,6 +8,7 @@ import { useCampaign } from 'shared/composables/useCampaign';
 import { URLPattern } from 'urlpattern-polyfill';
 
 export default {
+  emits: ['onClose'],
   components: {
     WootMessageEditor,
   },
@@ -197,7 +198,7 @@ export default {
             is-format-mode
             :class="{ editor_warning: v$.message.$error }"
             :placeholder="$t('CAMPAIGN.ADD.FORM.MESSAGE.PLACEHOLDER')"
-            @input="v$.message.$touch"
+            @update:model-value="v$.message.$touch"
           />
           <span v-if="v$.message.$error" class="editor-warning__message">
             {{ $t('CAMPAIGN.ADD.FORM.MESSAGE.ERROR') }}

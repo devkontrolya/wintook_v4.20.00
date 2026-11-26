@@ -130,7 +130,7 @@ function addLocale() {
       @delete="deletePortalLocale"
     />
     <woot-modal
-      :show.sync="isAddLocaleModalOpen"
+      v-model:show="isAddLocaleModalOpen"
       :on-close="closeAddLocaleModal"
     >
       <AddLocale

@@ -8,6 +8,19 @@ import {
 } from 'dashboard/helper/accessHelper';
 
 export default {
+  emits: [
+    'onExportSubmit',
+    'onInputSearch',
+    'onSearchSubmit',
+    'onToggleBulkAssign',
+    'onToggleCreate',
+    'onToggleDeleteFilter',
+    'onToggleEditFilter',
+    'onToggleFilter',
+    'onToggleImport',
+    'onToggleListProspects',
+    'onToggleSaveFilter',
+  ],
   props: {
     headerTitle: {
       type: String,

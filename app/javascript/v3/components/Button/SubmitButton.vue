@@ -2,6 +2,7 @@
 import Spinner from 'shared/components/Spinner.vue';
 
 export default {
+  emits: ['click'],
   components: {
     Spinner,
   },

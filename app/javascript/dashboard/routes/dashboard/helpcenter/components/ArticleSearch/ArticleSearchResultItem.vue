@@ -3,6 +3,7 @@ import { useAlert } from 'dashboard/composables';
 import { copyTextToClipboard } from 'shared/helpers/clipboard';
 
 export default {
+  emits: ['insert', 'preview'],
   name: 'ArticleSearchResultItem',
   props: {
     id: {

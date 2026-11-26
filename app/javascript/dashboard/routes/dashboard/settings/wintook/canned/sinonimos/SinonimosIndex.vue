@@ -59,7 +59,7 @@
             </div>
         </div>
 
-        <woot-modal :show.sync="showSinonimo" :on-close="hideSinonimo">
+    <woot-modal v-model:show="showSinonimo" :on-close="hideSinonimo">
             <div class="column content-box">
                 <woot-modal-header :header-title="'Sínonimos'"/>
                 <form @submit.prevent="setSinonimo">
@@ -88,7 +88,7 @@
                 </form>
             </div>
         </woot-modal>
-        <woot-modal :show.sync="showSinonimoRaiz" :on-close="hideSinonimoRaiz">
+    <woot-modal v-model:show="showSinonimoRaiz" :on-close="hideSinonimoRaiz">
             <div class="column content-box">
                 <woot-modal-header :header-title="'Palabra Raíz de Sínonimos'"/>
                 <form @submit.prevent="setSinonimoRaiz">
@@ -117,13 +117,16 @@
                 </form>
             </div>
         </woot-modal>
-        <woot-delete-modal :show.sync="showDeleteConfirmationPalabraRaiz"
+    <woot-delete-modal
+      v-model:show="showDeleteConfirmationPalabraRaiz"
             :on-close="closeDeletePopupPalabraRaiz" :on-confirm="confirmDeletionPalabraRaiz"
             :title="'Confirmar eliminación'"
             :message="deleteMessagePalabraRaiz"
             :confirm-text="deleteConfirmTextPalabraRaiz"
             :reject-text="deleteRejectTextPalabraRaiz"/>
-        <woot-delete-modal :show.sync="showDeleteConfirmationSinonimo"
+    />
+    <woot-delete-modal
+      v-model:show="showDeleteConfirmationSinonimo"
             :on-close="closeDeletePopupSinonimo" :on-confirm="confirmDeletionSinonimo"
             :title="'Confirmar eliminación'"
             :message="deleteMessageSinonimo"

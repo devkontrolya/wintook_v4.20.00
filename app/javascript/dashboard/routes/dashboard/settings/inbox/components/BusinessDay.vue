@@ -6,6 +6,7 @@ import { generateTimeSlots } from '../helpers/businessHour';
 const timeSlots = generateTimeSlots(30);
 
 export default {
+  emits: ['update'],
   components: {},
   props: {
     dayName: {

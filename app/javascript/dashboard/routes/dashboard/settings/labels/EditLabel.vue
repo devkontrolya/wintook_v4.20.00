@@ -5,6 +5,7 @@ import validations, { getLabelTitleErrorMessage } from './validations';
 import { useVuelidate } from '@vuelidate/core';
 
 export default {
+  emits: ['close'],
   props: {
     selectedResponse: {
       type: Object,
@@ -82,7 +83,7 @@ export default {
         :label="$t('LABEL_MGMT.FORM.NAME.LABEL')"
         :placeholder="$t('LABEL_MGMT.FORM.NAME.PLACEHOLDER')"
         :error="labelTitleErrorMessage"
-        @input="v$.title.$touch"
+        @update:model-value="v$.title.$touch"
       />
       <woot-input
         v-model.trim="description"
@@ -90,7 +91,7 @@ export default {
         class="w-full"
         :label="$t('LABEL_MGMT.FORM.DESCRIPTION.LABEL')"
         :placeholder="$t('LABEL_MGMT.FORM.DESCRIPTION.PLACEHOLDER')"
-        @input="v$.description.$touch"
+        @update:model-value="v$.description.$touch"
       />
 
       <div class="w-full">

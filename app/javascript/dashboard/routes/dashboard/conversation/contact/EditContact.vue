@@ -7,6 +7,7 @@ import { useAlert } from 'dashboard/composables';
 import MessageContactModal from './MessageContactModal.vue'; // ← Importar el modal mejorado
 
 export default {
+  emits: ['cancel', 'suppress-alerts', 'update:show'],
   components: {
     ContactForm,
     MessageContactModal, // ← Registrar componente

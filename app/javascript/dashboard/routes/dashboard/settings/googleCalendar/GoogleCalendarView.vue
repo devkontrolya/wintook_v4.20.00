@@ -124,7 +124,7 @@ export default {
     this.$store.dispatch('googleCalendar/fetchCalendars');
     this.pollInterval = setInterval(() => this.fetchData(this.currentRange), 30000);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.pollInterval);
   },
   methods: {

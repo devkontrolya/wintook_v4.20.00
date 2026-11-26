@@ -49,7 +49,7 @@ export default {
         );
         data.forEach(updated => {
           const i = this.tests.findIndex(item => item.id === updated.id);
-          if (i >= 0) this.$set(this.tests, i, updated);
+          if (i >= 0) this.tests[i] = updated;
         });
       } catch (e) {
         useAlert(e.response?.data?.error || this.t('ERROR'));

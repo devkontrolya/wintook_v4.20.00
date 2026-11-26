@@ -79,7 +79,7 @@ export default {
       this.fetchList();
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.searchTimer);
   },
   methods: {

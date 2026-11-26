@@ -6,6 +6,7 @@ import { PORTALS_EVENTS } from '../../../../../helper/AnalyticsHelper/events';
 const { ARTICLE_STATUS_TYPES } = wootConstants;
 
 export default {
+  emits: ['add', 'back', 'close', 'open', 'show', 'updateMeta'],
   props: {
     isSidebarOpen: {
       type: Boolean,

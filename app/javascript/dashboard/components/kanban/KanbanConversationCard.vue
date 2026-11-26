@@ -173,6 +173,7 @@
 import { frontendURL, conversationUrl } from 'dashboard/helper/URLHelper';
 
 export default {
+  emits: ['drag-end', 'drag-start'],
   name: 'KanbanConversationCard',
   props: {
     conversation: {

@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['click', 'error'],
   props: {
     url: { type: String, default: '' },
     thumb: { type: String, default: '' },

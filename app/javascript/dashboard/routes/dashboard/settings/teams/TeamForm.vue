@@ -70,7 +70,7 @@ export default {
           class="w-full"
           :label="$t('TEAMS_SETTINGS.FORM.NAME.LABEL')"
           :placeholder="$t('TEAMS_SETTINGS.FORM.NAME.PLACEHOLDER')"
-          @input="v$.title.$touch"
+          @update:model-value="v$.title.$touch"
         />
 
         <woot-input
@@ -79,7 +79,7 @@ export default {
           class="w-full"
           :label="$t('TEAMS_SETTINGS.FORM.DESCRIPTION.LABEL')"
           :placeholder="$t('TEAMS_SETTINGS.FORM.DESCRIPTION.PLACEHOLDER')"
-          @input="v$.description.$touch"
+          @update:model-value="v$.description.$touch"
         />
 
         <div class="w-full flex items-center gap-2">

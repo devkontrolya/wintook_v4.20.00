@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['observed'],
   props: {
     options: {
       type: Object,
@@ -10,7 +11,7 @@ export default {
     this.intersectionObserver = null;
     this.registerInfiniteLoader();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.unobserveInfiniteLoadObserver();
   },
   methods: {

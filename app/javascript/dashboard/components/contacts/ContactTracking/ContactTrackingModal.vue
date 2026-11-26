@@ -140,6 +140,7 @@ import KeywordActionsEditor from './KeywordActionsEditor.vue';
 import { normalizeTrackingsResponse } from '../../../helper/trackingHelpers';
 
 export default {
+  emits: ['close'],
     name: 'ContactTrackingModal',
 
     components: {
@@ -562,7 +563,7 @@ export default {
 
             const index = this.localTrackings.findIndex(t => t.id === this.editingTracking.id);
             if (index !== -1) {
-                this.$set(this.localTrackings, index, result);
+        this.localTrackings[index] = result;
             }
 
             useAlert('Seguimiento actualizado correctamente');

@@ -51,16 +51,20 @@ export const channelKind = inbox => {
 
 export default {
   components: { TemplatePreview },
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     // previewIndex: el intento cuya plantilla se ve a la derecha
     return { units: UNITS, maxAttempts: MAX_ATTEMPTS, previewIndex: 0 };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     ...mapGetters({
       appIntegrations: 'integrations/getAppIntegrations',
       inboxes: 'inboxes/getInboxes',
@@ -149,12 +153,12 @@ export default {
       return this.$t(`TRACKING_TEMPLATES.FICHA.${key}`, args);
     },
     set(campo, valor) {
-      this.$emit('input', { ...this.value, [campo]: valor });
+      this.$emit('update:modelValue', { ...this.value, [campo]: valor });
     },
     setAttempts(valor) {
       const n = Math.min(MAX_ATTEMPTS, Math.max(1, Number(valor) || 1));
       const plantillas = (this.value.whatsappTemplates || []).slice(0, n);
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         ...this.value,
         attempts: n,
         whatsappTemplates: plantillas,

@@ -7,8 +7,9 @@ import {
 } from 'shared/components/PhoneInput/helper';
 
 export default {
+  emits: ['blur', 'update:modelValue', 'setCode'],
   props: {
-    value: {
+    modelValue: {
       type: [String, Number],
       default: '',
     },
@@ -40,6 +41,11 @@ export default {
     };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     countries() {
       return [
         {
@@ -102,7 +108,7 @@ export default {
     },
     onChange(e) {
       this.phoneNumber = e.target.value;
-      this.$emit('input', e.target.value, this.activeDialCode);
+      this.$emit('update:modelValue', e.target.value, this.activeDialCode);
     },
     onBlur(e) {
       this.$emit('blur', e.target.value);

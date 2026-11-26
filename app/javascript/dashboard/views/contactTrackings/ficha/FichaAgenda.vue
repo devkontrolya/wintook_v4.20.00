@@ -47,14 +47,13 @@ const PREVIEWS = {
 };
 
 export default {
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, default: () => ({}) },
+    modelValue: { type: Object, default: () => ({}) },
     // Las agendas marcadas (ids de UserCalendarIntegration).
     integrationIds: { type: Array, default: () => [] },
     disabled: { type: Boolean, default: false },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return {
       integrations: [],
@@ -66,6 +65,11 @@ export default {
     };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     duration() {
       return Number(this.value.calendar_event_duration) || 30;
     },
@@ -97,7 +101,7 @@ export default {
     },
     set(campo, valor) {
       if (this.disabled) return;
-      this.$emit('input', { ...this.value, [campo]: valor });
+      this.$emit('update:modelValue', { ...this.value, [campo]: valor });
     },
     durationLabel(minutos) {
       return minutos < 60

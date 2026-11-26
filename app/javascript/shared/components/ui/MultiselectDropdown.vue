@@ -2,6 +2,7 @@
 import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 import MultiselectDropdownItems from 'shared/components/ui/MultiselectDropdownItems.vue';
 export default {
+  emits: ['click'],
   components: {
     Thumbnail,
     MultiselectDropdownItems,

@@ -294,7 +294,7 @@ export default {
       <template v-if="!task">
         <OrganizationContactFields
           v-model="contact"
-          :organization.sync="organization"
+          v-model:organization="organization"
           horizontal
         />
         <!-- Caso · Tarea (al elegir la tarea queda como su avance) -->

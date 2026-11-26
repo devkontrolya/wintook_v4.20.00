@@ -270,7 +270,7 @@ export default {
       if (estado === 'done') this.fetchPile();
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.dryTimer);
   },
   methods: {

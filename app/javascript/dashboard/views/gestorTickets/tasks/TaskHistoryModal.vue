@@ -92,7 +92,7 @@ export default {
     if (this.show) this.load();
     this.$emitter.on('taskReportsChanged', this.onReports);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off('taskReportsChanged', this.onReports);
   },
   methods: {

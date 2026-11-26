@@ -63,7 +63,7 @@ export default {
     document.title = this.name;
     window.addEventListener('beforeinstallprompt', this.onInstallPrompt);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('beforeinstallprompt', this.onInstallPrompt);
   },
   methods: {

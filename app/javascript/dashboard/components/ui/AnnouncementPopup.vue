@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['close', 'open'],
   props: {
     popupMessage: {
       type: String,

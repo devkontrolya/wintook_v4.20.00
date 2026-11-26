@@ -28,7 +28,7 @@ export default {
     },
   },
 
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timeOutID);
   },
   methods: {

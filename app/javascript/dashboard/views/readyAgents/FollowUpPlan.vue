@@ -9,9 +9,8 @@ const NUDGE_HOURS = [2, 20];
 
 export default {
   name: 'FollowUpPlan',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
     // Plantillas aprobadas de su bandeja de WhatsApp (para después de 24 h).
     templates: { type: Array, default: () => [] },
     // prospects | customers | campaign_seller: qué retoma cada recordatorio.
@@ -19,8 +18,13 @@ export default {
     // Lo de la pestaña Cotizaciones ({ mode, follow, follow_days, template }): su seguimiento va aparte.
     quote: { type: Object, default: null },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     quoteLine() {
       const q = this.quote;
       if (!q || !q.mode || q.mode === 'off' || q.follow === false) return '';
@@ -52,7 +56,7 @@ export default {
       return this.$t(`READY_AGENTS.FOLLOW_PLAN.${key}`, params);
     },
     set(field, value) {
-      this.$emit('input', { ...this.value, [field]: value });
+      this.$emit('update:modelValue', { ...this.value, [field]: value });
     },
     toggle(name) {
       const list = this.value.templates;

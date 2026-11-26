@@ -856,8 +856,8 @@ export default {
               </label>
               <!-- Plan-Metricas-Comercial — el cliente ya se comprometió -->
               <CommitmentFields
-                :committed.sync="form.committed"
-                :note.sync="form.commit_note"
+                v-model:committed="form.committed"
+                v-model:note="form.commit_note"
               />
             </div>
 

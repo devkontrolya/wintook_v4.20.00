@@ -1,6 +1,7 @@
 <script>
 import draggable from 'vuedraggable';
 export default {
+  emits: ['dragEnd', 'update'],
   components: { Draggable: draggable },
   props: {
     preChatFields: {
@@ -44,8 +45,10 @@ export default {
         <td class="pre-chat-field"><fluent-icon icon="drag" /></td>
         <td class="pre-chat-field">
           <woot-switch
-            :value="item['enabled']"
-            @input="handlePreChatFieldOptions($event, 'enabled', item)"
+            :model-value="item['enabled']"
+            @update:model-value="
+              handlePreChatFieldOptions($event, 'enabled', item)
+            "
           />
         </td>
         <td

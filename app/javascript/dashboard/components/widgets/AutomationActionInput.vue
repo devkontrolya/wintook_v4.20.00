@@ -3,13 +3,14 @@ import AutomationActionTeamMessageInput from './AutomationActionTeamMessageInput
 import AutomationActionFileInput from './AutomationFileInput.vue';
 import WootMessageEditor from 'dashboard/components/widgets/WootWriter/Editor.vue';
 export default {
+  emits: ['update:modelValue', 'removeAction', 'resetAction'],
   components: {
     AutomationActionTeamMessageInput,
     AutomationActionFileInput,
     WootMessageEditor,
   },
   props: {
-    value: {
+    modelValue: {
       type: Object,
       default: () => null,
     },
@@ -39,6 +40,11 @@ export default {
     },
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     action_name: {
       get() {
         if (!this.value) return null;
@@ -46,7 +52,7 @@ export default {
       },
       set(value) {
         const payload = this.value || {};
-        this.$emit('input', { ...payload, action_name: value });
+        this.$emit('update:modelValue', { ...payload, action_name: value });
       },
     },
     action_params: {
@@ -56,7 +62,7 @@ export default {
       },
       set(value) {
         const payload = this.value || {};
-        this.$emit('input', { ...payload, action_params: value });
+        this.$emit('update:modelValue', { ...payload, action_params: value });
       },
     },
     inputType() {

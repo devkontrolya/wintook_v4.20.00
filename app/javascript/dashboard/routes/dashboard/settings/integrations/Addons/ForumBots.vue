@@ -50,7 +50,7 @@
           </table>
         </div>
   
-        <woot-modal :show.sync="showCuentaBlog" :on-close="hideCuentaBlog">
+      <woot-modal v-model:show="showCuentaBlog" :on-close="hideCuentaBlog">
           <div class="column content-box">
             <woot-modal-header
               :header-title="'Eva - Integracion de Blogs'"
@@ -83,7 +83,7 @@
         </woot-modal>
   
         <woot-delete-modal
-          :show.sync="showDeleteConfirmationPopup"
+        v-model:show="showDeleteConfirmationPopup"
           :on-close="closeDeletePopup"
           :on-confirm="confirmDeletion"
           :title="'Confirmar eliminación'"

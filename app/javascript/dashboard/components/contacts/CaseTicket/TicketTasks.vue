@@ -53,6 +53,15 @@ const PRIORITY_DOT = {
 const PRIORITY_RANK = { low: 0, medium: 1, high: 2, urgent: 3 };
 
 export default {
+  emits: [
+    'addMeeting',
+    'addNote',
+    'changed',
+    'count',
+    'meetingsChanged',
+    'pending',
+    'saved',
+  ],
   name: 'TicketTasks',
   components: {
     RecurrenceFields,

@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['next', 'prev'],
   props: {
     totalLength: {
       type: Number,

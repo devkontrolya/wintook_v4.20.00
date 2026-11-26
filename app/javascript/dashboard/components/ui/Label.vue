@@ -2,6 +2,7 @@
 import { getContrastingTextColor } from '@chatwoot/utils';
 
 export default {
+  emits: ['click'],
   props: {
     title: {
       type: String,

@@ -8,12 +8,13 @@ import { createTypingIndicator } from '@chatwoot/utils';
 
 const TYPING_INDICATOR_IDLE_TIME = 4000;
 export default {
+  emits: ['blur', 'focus', 'update:modelValue', 'typingOff', 'typingOn'],
   props: {
     placeholder: {
       type: String,
       default: '',
     },
-    value: {
+    modelValue: {
       type: String,
       default: '',
     },
@@ -58,6 +59,13 @@ export default {
       // clean the signature, this will ensure that we don't have
       // any markdown formatted text in the signature
       return extractTextFromMarkdown(this.signature);
+    },
+    computed: {
+      // v-model de Vue 3: la prop es modelValue; `value` la expone
+      // con el nombre que usa el resto del componente.
+      value() {
+        return this.modelValue;
+      },
     },
   },
   watch: {
@@ -107,7 +115,7 @@ export default {
         ? appendSignature(this.value, this.cleanedSignature)
         : removeSignature(this.value, this.cleanedSignature);
 
-      this.$emit('input', valueWithSignature);
+      this.$emit('update:modelValue', valueWithSignature);
 
       this.$nextTick(() => {
         this.resizeTextarea();
@@ -130,7 +138,7 @@ export default {
       }
     },
     onInput(event) {
-      this.$emit('input', event.target.value);
+      this.$emit('update:modelValue', event.target.value);
       this.resizeTextarea();
     },
     onKeyup() {

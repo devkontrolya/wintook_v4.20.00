@@ -31,7 +31,7 @@ export default {
     AfterHandoff,
   },
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
     sources: { type: Array, default: () => [] },
     calendarUsers: { type: Array, default: () => [] },
     // Plantillas aprobadas de la bandeja de la campaña (seguimiento pasadas las 24 h, aviso de la cita).
@@ -39,11 +39,16 @@ export default {
     isEmail: { type: Boolean, default: false },
     appointments: { type: Boolean, default: false },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return { tab: 'who' };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     tabs() {
       return TABS.map(key => ({ key, label: this.t(`TABS.${key}`) }));
     },
@@ -74,10 +79,10 @@ export default {
       return this.$t(`CAMPAIGNS2.ATTEND.${key}`, params);
     },
     set(field, val) {
-      this.$emit('input', { ...this.value, [field]: val });
+      this.$emit('update:modelValue', { ...this.value, [field]: val });
     },
     setSettings(settings) {
-      this.$emit('input', { ...this.value, settings });
+      this.$emit('update:modelValue', { ...this.value, settings });
     },
     setSetting(key, val) {
       this.setSettings({ ...this.settings, [key]: val });
@@ -123,8 +128,11 @@ export default {
           @input="set('display_name', $event.target.value)"
         />
       </label>
-      <AgentVoice :value="settings" @input="setSettings" />
-      <AgentBusiness :value="settings" @input="setSettings" />
+      <AgentVoice :model-value="settings" @update:model-value="setSettings" />
+      <AgentBusiness
+        :model-value="settings"
+        @update:model-value="setSettings"
+      />
       <label v-if="isEmail" class="block">
         <span class="field-label">{{ t('SIGNATURE') }}</span>
         <textarea
@@ -184,10 +192,10 @@ export default {
 
     <template v-if="tab === 'quote'">
       <QuoteMode
-        :value="settings.quote || { mode: 'off' }"
+        :model-value="settings.quote || { mode: 'off' }"
         :has-catalog="hasCatalog"
         :templates="templates"
-        @input="setSetting('quote', $event)"
+        @update:model-value="setSetting('quote', $event)"
       />
       <span class="field-label">{{ t('CALENDARS') }}</span>
       <p class="m-0 text-xs text-slate-500">{{ t('CALENDARS_HINT') }}</p>
@@ -211,17 +219,17 @@ export default {
 
     <template v-if="tab === 'follow'">
       <FollowUpPlan
-        :value="settings.follow_up || { nudges: 2, templates: [] }"
+        :model-value="settings.follow_up || { nudges: 2, templates: [] }"
         :templates="templates"
         :quote="settings.quote"
         kind="campaign_seller"
-        @input="setSetting('follow_up', $event)"
+        @update:model-value="setSetting('follow_up', $event)"
       />
       <AfterHandoff
-        :value="settings"
+        :model-value="settings"
         :templates="templates"
         :appointments="appointments"
-        @input="setSettings"
+        @update:model-value="setSettings"
       />
     </template>
 

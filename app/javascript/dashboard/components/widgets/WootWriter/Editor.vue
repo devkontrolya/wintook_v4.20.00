@@ -71,6 +71,17 @@ const createState = (
 };
 
 export default {
+  emits: [
+    'blur',
+    'clearSelection',
+    'focus',
+    'toggleCannedMenu',
+    'toggleUserMention',
+    'toggleVariablesMenu',
+    'typingOff',
+    'typingOn',
+    'update:modelValue',
+  ],
   name: 'WootMessageEditor',
   components: {
     TagAgents,
@@ -80,7 +91,7 @@ export default {
   },
   mixins: [keyboardEventListenerMixins],
   props: {
-    value: { type: String, default: '' },
+    modelValue: { type: String, default: '' },
     editorId: { type: String, default: '' },
     placeholder: { type: String, default: '' },
     isPrivate: { type: Boolean, default: false },
@@ -146,6 +157,11 @@ export default {
     };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     editorRoot() {
       return this.$refs.editorRoot;
     },
@@ -366,7 +382,7 @@ export default {
       this.insertContentIntoEditor
     );
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off(
       BUS_EVENTS.INSERT_INTO_RICH_EDITOR,
       this.insertContentIntoEditor
@@ -644,7 +660,7 @@ export default {
     },
 
     emitOnChange() {
-      this.$emit('input', this.contentFromEditor);
+      this.$emit('update:modelValue', this.contentFromEditor);
     },
 
     hideMentions() {

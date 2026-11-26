@@ -940,7 +940,7 @@ export default {
   updated() {
     this.measureDescription();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.stopPresence();
     this.$emitter.off('caseConflictResolved', this.onConflictResolved);
     window.removeEventListener('resize', this.measureDescription);

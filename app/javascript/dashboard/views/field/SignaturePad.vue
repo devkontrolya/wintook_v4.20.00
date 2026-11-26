@@ -6,9 +6,16 @@
 export default {
   name: 'SignaturePad',
   props: {
-    value: { type: String, default: '' },
+    modelValue: { type: String, default: '' },
   },
-  emits: ['input'],
+  computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
+  },
+  emits: ['update:modelValue'],
   data() {
     return { drawing: false, ctx: null };
   },
@@ -51,12 +58,12 @@ export default {
     end() {
       if (!this.drawing) return;
       this.drawing = false;
-      this.$emit('input', this.$refs.canvas.toDataURL('image/png'));
+      this.$emit('update:modelValue', this.$refs.canvas.toDataURL('image/png'));
     },
     clear() {
       const canvas = this.$refs.canvas;
       this.ctx.clearRect(0, 0, canvas.width, canvas.height);
-      this.$emit('input', '');
+      this.$emit('update:modelValue', '');
     },
   },
 };

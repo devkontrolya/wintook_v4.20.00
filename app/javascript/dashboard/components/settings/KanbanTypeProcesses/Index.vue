@@ -447,7 +447,10 @@ onBeforeMount(async () => {
     </woot-modal>
 
     <!-- Modal Confirmar Eliminación -->
-    <woot-delete-modal :show.sync="showDeleteModal" :on-close="closeDeleteModal" :on-confirm="confirmDelete"
+    <woot-delete-modal
+      v-model:show="showDeleteModal"
+      :on-close="closeDeleteModal"
+      :on-confirm="confirmDelete"
       :title="$t('KANBAN.COMMON.CONFIRM_DELETION')" :message="$t('KANBAN.TYPE_PROCESSES.CONFIRM_DELETE')"
       :message-value="deleteMessage" :confirm-text="$t('KANBAN.COMMON.YES_DELETE')"
       :reject-text="$t('KANBAN.COMMON.NO_CANCEL')" />

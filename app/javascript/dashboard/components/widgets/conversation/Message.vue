@@ -483,7 +483,7 @@ export default {
     this.setupHighlightTimer();
     this.inReplyToMessage = await this.inReplyTo;
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.$emitter.off(BUS_EVENTS.ON_MESSAGE_LIST_SCROLL, this.closeContextMenu);
     clearTimeout(this.higlightTimeout);
   },

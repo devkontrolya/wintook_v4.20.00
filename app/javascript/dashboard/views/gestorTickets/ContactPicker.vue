@@ -12,10 +12,10 @@ import OrganizationsAPI from 'dashboard/api/organizations';
 export default {
   name: 'ContactPicker',
   props: {
-    value: { type: Object, default: null },
+    modelValue: { type: Object, default: null },
     organizationId: { type: Number, default: null },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return {
       query: '',
@@ -27,6 +27,11 @@ export default {
     };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     // Con organización: sus contactos, filtrados por lo escrito.
     organizationResults() {
       const q = this.query.trim().toLowerCase();
@@ -43,7 +48,7 @@ export default {
   watch: {
     organizationId: { immediate: true, handler: 'fetchOrganizationContacts' },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {
@@ -94,7 +99,7 @@ export default {
         phone_number: phoneNumber,
         organization_id: organizationId,
       } = contact;
-      this.$emit('input', {
+      this.$emit('update:modelValue', {
         id,
         name,
         email,
@@ -137,7 +142,7 @@ export default {
         icon="dismiss"
         type="button"
         :title="$t('CASE_TICKETS.CREATE.CHANGE_CONTACT')"
-        @click="$emit('input', null)"
+        @click="$emit('update:modelValue', null)"
       />
     </div>
     <template v-else>

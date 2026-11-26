@@ -60,7 +60,7 @@ export default {
         </p>
         <OrganizationContactFields
           v-model="contact"
-          :organization.sync="organization"
+          v-model:organization="organization"
         />
         <div class="flex justify-end gap-2 mt-2">
           <woot-button

@@ -6,6 +6,7 @@ import MergeContactSummary from 'dashboard/modules/contact/components/MergeConta
 import ContactDropdownItem from './ContactDropdownItem.vue';
 
 export default {
+  emits: ['cancel', 'search', 'submit'],
   components: { MergeContactSummary, ContactDropdownItem },
   props: {
     primaryContact: {

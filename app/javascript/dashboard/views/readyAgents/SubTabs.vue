@@ -5,14 +5,18 @@
 <script>
 export default {
   name: 'SubTabs',
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: String, required: true },
+    modelValue: { type: String, required: true },
     // [{ key, label }]
     tabs: { type: Array, required: true },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     index() {
       return Math.max(
         this.tabs.findIndex(t => t.key === this.value),
@@ -27,7 +31,7 @@ export default {
   <woot-tabs
     :index="index"
     :border="false"
-    @change="i => $emit('input', tabs[i].key)"
+    @change="i => $emit('update:modelValue', tabs[i].key)"
   >
     <woot-tabs-item
       v-for="(tab, i) in tabs"

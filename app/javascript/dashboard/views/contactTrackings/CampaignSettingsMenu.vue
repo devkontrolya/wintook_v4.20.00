@@ -42,7 +42,7 @@ export default {
       else window.removeEventListener('keydown', this.onKeydown);
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('keydown', this.onKeydown);
   },
   methods: {

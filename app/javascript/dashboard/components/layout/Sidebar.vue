@@ -20,6 +20,13 @@ import {
 } from '../../helper/accessHelper';
 
 export default {
+  emits: [
+    'closeKeyShortcutModal',
+    'openKeyShortcutModal',
+    'openNotificationPanel',
+    'showAddLabelPopup',
+    'toggleAccountModal',
+  ],
   components: {
     PrimarySidebar,
     SecondarySidebar,

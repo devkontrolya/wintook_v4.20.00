@@ -10,6 +10,7 @@
 import ParticipantsPicker from 'dashboard/components/agenda/ParticipantsPicker.vue';
 
 export default {
+  emits: ['close', 'submit', 'submitSeries'],
   name: 'MeetingFormModal',
   components: { ParticipantsPicker },
   props: {

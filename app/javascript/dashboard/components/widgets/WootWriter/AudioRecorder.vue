@@ -43,6 +43,11 @@ const RECORDER_CONFIG = {
 };
 
 export default {
+  emits: [
+    'finishRecord',
+    'stateRecorderChanged',
+    'stateRecorderProgressChanged',
+  ],
   name: 'WootAudioRecorder',
   props: {
     audioRecordFormat: {
@@ -125,7 +130,7 @@ export default {
     this.player.on('finishRecord', this.finishRecord);
     this.player.on('playbackFinish', this.playbackFinish);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (this.player) {
       this.player.dispose();
     }

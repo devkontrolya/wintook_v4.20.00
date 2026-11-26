@@ -42,7 +42,7 @@ export default {
   watch: {
     'contact.organization_id': { immediate: true, handler: 'fetch' },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.timer);
   },
   methods: {

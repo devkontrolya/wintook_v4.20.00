@@ -757,7 +757,7 @@ export default {
       </div>
     </template>
 
-    <woot-modal :show.sync="deletePopup" :on-close="closeDelete">
+    <woot-modal v-model:show="deletePopup" :on-close="closeDelete">
       <DeleteTemplateModal
         v-if="deleteTarget"
         :template="deleteTarget"

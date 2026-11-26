@@ -58,7 +58,7 @@ export default {
       if (this.open && this.diagnosing) this.loadDetail(this.open);
     }, POLL_MS);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.timer);
   },
   methods: {

@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['onChangeFilter'],
   props: {
     selectedValue: {
       type: String,

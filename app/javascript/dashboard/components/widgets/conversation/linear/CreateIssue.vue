@@ -215,7 +215,7 @@ onMounted(getTeams);
         $t('INTEGRATION_SETTINGS.LINEAR.ADD_OR_LINK.FORM.TITLE.PLACEHOLDER')
       "
       :error="nameError"
-      @input="v$.title.$touch"
+      @update:model-value="v$.title.$touch"
     />
     <label>
       {{ $t('INTEGRATION_SETTINGS.LINEAR.ADD_OR_LINK.FORM.DESCRIPTION.LABEL') }}

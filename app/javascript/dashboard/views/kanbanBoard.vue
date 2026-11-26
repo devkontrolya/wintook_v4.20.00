@@ -56,6 +56,7 @@ const readClosedDays = () => {
 };
 //import { frontendURL } from '../helper/URLHelper';
 export default {
+  emits: ['conversation-select'],
   name: 'KanbanBoard',
   components: {
     KanbanColumn,

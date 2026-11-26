@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['toggle'],
   props: {
     isOnExpandedLayout: {
       type: Boolean,

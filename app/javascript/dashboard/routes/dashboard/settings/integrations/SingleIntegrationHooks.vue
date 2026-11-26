@@ -1,6 +1,7 @@
 <script>
 import { useIntegrationHook } from 'dashboard/composables/useIntegrationHook';
 export default {
+  emits: ['add', 'delete'],
   props: {
     integrationId: {
       type: String,

@@ -43,6 +43,7 @@ const GROUPS = ['business', 'sources', 'case_types', 'outside'];
 const suggestionCache = { text: null, variables: [] };
 
 export default {
+  emits: ['applied'],
   components: { AddSourceModal },
   props: {
     items: { type: Array, default: () => [] },

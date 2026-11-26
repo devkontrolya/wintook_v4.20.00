@@ -5,7 +5,6 @@
 // Descripción: Gestión de estado para seguimientos de contactos
 // ⭐ MODIFICADO: Usa accountId desde rootGetters.getCurrentAccountId (más robusto)
 // ================================================================================
-import Vue from 'vue';
 import * as MutationHelpers from 'shared/helpers/vuex/mutationHelpers';
 import * as types from '../mutation-types';
 import ContactTrackingsAPI from '../../api/contactTrackings';
@@ -136,7 +135,7 @@ export const actions = {
       const tracking = response.data.tracking || response.data;
 
       if (tracking && tracking.id) {
-        Vue.set(state.records, tracking.id, tracking);
+        state.records[tracking.id] = tracking;
       } else {
         throw new Error('Invalid tracking object');
       }
@@ -246,7 +245,7 @@ export const mutations = {
 
   [types.EDIT_CONTACT_TRACKING]: ($state, data) => {
     if (data && data.id) {
-      Vue.set($state.records, data.id, data);
+      $state.records[data.id] = data;
     }
   },
 
@@ -258,14 +257,14 @@ export const mutations = {
 
   // proyecto@contact_tracking — Dashboard
   SET_TRACKING_METRICS($state, data) {
-    Vue.set($state, 'metrics', data);
+    $state.metrics = data;
   },
   SET_TRACKING_METRICS_FLAG($state, flags) {
     $state.metricsFlags = { ...$state.metricsFlags, ...flags };
   },
   SET_TRACKING_LIST($state, { list, meta }) {
-    Vue.set($state, 'list', list);
-    Vue.set($state, 'listMeta', { ...$state.listMeta, ...meta });
+    $state.list = list;
+    $state.listMeta = { ...$state.listMeta, ...meta };
   },
   SET_TRACKING_LIST_FLAG($state, flags) {
     $state.listFlags = { ...$state.listFlags, ...flags };

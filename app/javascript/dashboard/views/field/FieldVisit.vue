@@ -69,7 +69,7 @@ export default {
     window.addEventListener('offline', this.onOffline);
     if (this.online && this.queued.length) this.sync();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('online', this.onOnline);
     window.removeEventListener('offline', this.onOffline);
   },

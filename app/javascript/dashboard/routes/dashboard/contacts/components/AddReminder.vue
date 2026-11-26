@@ -1,5 +1,6 @@
 <script>
 export default {
+  emits: ['add'],
   props: {
     options: {
       type: Array,

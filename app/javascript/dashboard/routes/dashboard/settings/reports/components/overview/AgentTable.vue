@@ -6,6 +6,7 @@ import EmptyState from 'dashboard/components/widgets/EmptyState.vue';
 import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 
 export default {
+  emits: ['pageChange'],
   name: 'AgentTable',
   components: {
     EmptyState,

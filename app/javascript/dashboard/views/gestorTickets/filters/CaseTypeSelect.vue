@@ -17,14 +17,19 @@ export default {
   name: 'CaseTypeSelect',
   props: {
     caseClass: { type: String, required: true },
-    value: { type: [String, Number], default: '' },
+    modelValue: { type: [String, Number], default: '' },
     allowAll: { type: Boolean, default: true },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   data() {
     return { restoredFor: null };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     ...mapGetters({
       types: 'caseTickets/getTypes',
       accountId: 'getCurrentAccountId',
@@ -50,7 +55,8 @@ export default {
         this.restoredFor = this.caseClass;
       }
       if (!this.isValid(next)) next = this.allowAll ? '' : this.options[0].id;
-      if (String(next) !== String(this.value)) this.$emit('input', next);
+      if (String(next) !== String(this.value))
+        this.$emit('update:modelValue', next);
     },
     isSelected(id) {
       const current =
@@ -65,7 +71,7 @@ export default {
       const raw = event.target.value;
       const id = raw === '' ? '' : Number(raw);
       rememberCaseType(this.accountId, this.caseClass, id);
-      this.$emit('input', id);
+      this.$emit('update:modelValue', id);
     },
   },
 };

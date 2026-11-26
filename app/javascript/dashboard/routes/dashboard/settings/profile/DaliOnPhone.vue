@@ -24,7 +24,7 @@ export default {
       return `${m}:${s}`;
     },
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.stopTimer();
   },
   methods: {

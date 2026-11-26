@@ -18,6 +18,7 @@ const SUPPORTED_WEBHOOK_EVENTS = [
 ];
 
 export default {
+  emits: ['cancel', 'submit'],
   props: {
     value: {
       type: Object,

@@ -38,9 +38,8 @@ export const uniqueName = (base, taken) => {
 
 export default {
   components: { FileRule, FichaModal },
-  model: { prop: 'value', event: 'input' },
   props: {
-    value: { type: Array, default: () => [] },
+    modelValue: { type: Array, default: () => [] },
     templateId: { type: Number, default: null },
     // Los nombres que ya usa el agente.
     existingNames: { type: Array, default: () => [] },
@@ -50,11 +49,16 @@ export default {
     ticketOptions: { type: Array, default: () => [] },
     showBooking: { type: Boolean, default: false },
   },
-  emits: ['input', 'uploaded'],
+  emits: ['update:modelValue', 'uploaded'],
   data() {
     return { dragging: false, uploading: false, errors: [], ruleKey: null };
   },
   computed: {
+    // v-model de Vue 3: la prop es modelValue; `value` la expone
+    // con el nombre que usa el resto del componente.
+    value() {
+      return this.modelValue;
+    },
     nameTag() {
       return '{{nombre}}';
     },
@@ -77,7 +81,7 @@ export default {
         this.upload(nuevos);
         return;
       }
-      this.$emit('input', [...this.value, ...nuevos]);
+      this.$emit('update:modelValue', [...this.value, ...nuevos]);
     },
     onPick(event) {
       this.add(event.target.files);
@@ -89,7 +93,7 @@ export default {
     },
     rename(item, name) {
       this.$emit(
-        'input',
+        'update:modelValue',
         this.value.map(entry =>
           entry.key === item.key ? { ...entry, name: name.trim() } : entry
         )
@@ -112,7 +116,7 @@ export default {
     },
     setRule(item, regla) {
       this.$emit(
-        'input',
+        'update:modelValue',
         this.value.map(entry =>
           entry.key === item.key ? { ...entry, ...regla } : entry
         )
@@ -120,7 +124,7 @@ export default {
     },
     remove(item) {
       this.$emit(
-        'input',
+        'update:modelValue',
         this.value.filter(entry => entry.key !== item.key)
       );
     },

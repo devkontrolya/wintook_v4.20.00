@@ -8,6 +8,13 @@ import { dynamicTime, shortTimestamp } from 'shared/helpers/timeHelper';
 import { snoozedReopenTime } from 'dashboard/helper/snoozeHelpers';
 import { INBOX_EVENTS } from 'dashboard/helper/AnalyticsHelper/events';
 export default {
+  emits: [
+    'contextMenuClose',
+    'contextMenuOpen',
+    'deleteNotification',
+    'markNotificationAsRead',
+    'markNotificationAsUnRead',
+  ],
   components: {
     PriorityIcon,
     InboxContextMenu,

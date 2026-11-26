@@ -1,4 +1,5 @@
 <script setup>
+defineEmits(['click', 'focus', 'mouseenter', 'mouseleave']);
 defineProps({
   buttonText: {
     type: String,
