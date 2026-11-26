@@ -73,6 +73,7 @@ import Synchronizer from './Synchronizer';
 import MessageContactModal from './MessageContactModal.vue'; // ← Importar el modal mejorado
 
 export default {
+  emits: ['cancel'],
   components: {
     ContactForm,
     MessageContactModal, // ← Registrar componente
