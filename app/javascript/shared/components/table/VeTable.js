@@ -68,7 +68,6 @@ const withScope = (content, scopeId) => {
 
 export default {
   name: 'VeTable',
-  compatConfig: { MODE: 3 },
   props: {
     columns: { type: Array, required: true },
     tableData: { type: Array, required: true },

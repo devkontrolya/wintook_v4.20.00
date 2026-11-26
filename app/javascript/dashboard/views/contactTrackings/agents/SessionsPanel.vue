@@ -108,7 +108,7 @@ export default {
   },
   watch: {
     sessions: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler(list) {
         const pages = Math.max(1, Math.ceil(list.length / SESSIONS_PER_PAGE));

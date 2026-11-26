@@ -1,4 +1,3 @@
-import '../shared/helpers/compatSetup';
 import { createApp, defineAsyncComponent } from 'vue';
 import { createLegacyI18n } from '../shared/helpers/i18n';
 import VueDOMPurifyHTML from 'vue-dompurify-html';

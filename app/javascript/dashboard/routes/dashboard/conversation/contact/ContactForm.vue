@@ -775,7 +775,9 @@ export default {
               :error="isPhoneNumberNotValid"
               :placeholder="$t('CONTACT_FORM.FORM.PHONE_NUMBER.PLACEHOLDER')"
               @update:model-value="onPhoneNumberInputChange"
-              @setCode="setPhoneCode" @keydown.enter.native.prevent.stop="handlePhoneEnterSearch" />
+              @setCode="setPhoneCode"
+              @keydown.enter.prevent.stop="handlePhoneEnterSearch"
+            />
             <span v-if="isPhoneNumberNotValid" class="message">
               {{ phoneNumberError }}
             </span>

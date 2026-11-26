@@ -500,9 +500,7 @@ export default {
                     class="!mb-1 text-xs"
                     rows="3"
                     :value="fixValue(m.info)"
-                    @input="
-                      $set(fixText, m.info.canned_id, $event.target.value)
-                    "
+                    @input="fixText[m.info.canned_id] = $event.target.value"
                   />
                   <span class="block text-[11px] text-slate-500">{{
                     t('SHARED')

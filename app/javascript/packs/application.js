@@ -1,11 +1,9 @@
-import '../shared/helpers/compatSetup';
 import { createApp } from 'vue';
 import { createLegacyI18n } from '../shared/helpers/i18n';
 import axios from 'axios';
 // Global Components
 import Highlightjs from 'shared/components/Highlightjs.vue';
 import Multiselect from 'vue-multiselect';
-import { markVue3 } from '../shared/helpers/vue3LibRuntime';
 import Formulate from 'shared/components/formulate';
 import WootSwitch from 'components/ui/Switch';
 import WootWizard from 'components/ui/Wizard';
@@ -88,7 +86,7 @@ window.onload = () => {
   app.use(WootUiKit);
   app.use(AnalyticsPlugin);
   app.component('highlightjs', Highlightjs);
-  app.component('multiselect', markVue3(Multiselect));
+  app.component('multiselect', Multiselect);
   app.component('woot-switch', WootSwitch);
   app.component('woot-wizard', WootWizard);
   app.component('fluent-icon', FluentIcon);

@@ -130,7 +130,7 @@ export default {
     // Lo que ya no falta (se aplicó o se creó) deja de ocupar su respuesta. F6: lo que se
     // configuró antes en este agente (versión nueva del autor) sale prellenado.
     items: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       immediate: true,
       handler(lista) {

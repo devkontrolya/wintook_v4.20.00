@@ -1,4 +1,3 @@
-import '../shared/helpers/compatSetup';
 import 'chart.js';
 import { createApp, defineAsyncComponent, h } from 'vue';
 import VueDOMPurifyHTML from 'vue-dompurify-html';

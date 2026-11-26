@@ -2,7 +2,6 @@
 // Con Vite, el vdom de FullCalendar debe cargarse antes que los plugins.
 import '@fullcalendar/core/vdom';
 import FullCalendar from '@fullcalendar/vue3';
-import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
@@ -38,7 +37,7 @@ function agentColor(agentId) {
 
 export default {
   name: 'CalendarView',
-  components: { FullCalendar: markVue3(FullCalendar) },
+  components: { FullCalendar },
   props: {
     events: { type: Array, default: () => [] },
     agendaItems: { type: Array, default: () => [] },
@@ -123,28 +122,28 @@ export default {
   },
   watch: {
     events: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler() {
         this.syncEvents();
       },
     },
     agendaItems: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler() {
         this.syncEvents();
       },
     },
     availability: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler() {
         this.syncEvents();
       },
     },
     calendars: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler() {
         this.syncEvents();

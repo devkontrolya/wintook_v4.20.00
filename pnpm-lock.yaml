@@ -91,9 +91,6 @@ importers:
       '@tailwindcss/typography':
         specifier: ^0.5.9
         version: 0.5.9(tailwindcss@3.3.3)
-      '@vue/compat':
-        specifier: 3.5.12
-        version: 3.5.12(vue@3.5.12(typescript@5.6.2))
       '@vuelidate/core':
         specifier: ^2.0.3
         version: 2.0.3(vue@3.5.12(typescript@5.6.2))
@@ -2459,11 +2456,6 @@ packages:
     resolution: {integrity: sha512-Wm/60o+53JwJODm4Knz47dxJnLDJ9FnKnGZJbUUf8nQRAtt6P+undLUAVU3Ha33LxOJe6IPoifRQ6F/0RrU31w==}
     peerDependencies:
       '@babel/core': ^7.0.0-0
-
-  '@vue/compat@3.5.12':
-    resolution: {integrity: sha512-44keSoMGAf9l6DVEKpyCUVZXU4KzGPzqtSoauZX5Jde7odhYHep3dBumurJXX64MIa4ZfPnN1whJOoqUAph4PA==}
-    peerDependencies:
-      vue: 3.5.12
 
   '@vue/compiler-core@3.5.12':
     resolution: {integrity: sha512-ISyBTRMmMYagUxhcpyEH0hpXRd/KqDU4ymofPgl2XAkY9ZhQ+h0ovEZJIiPop13UmR/54oA2cgMDjgroRelaEw==}
@@ -8548,13 +8540,6 @@ snapshots:
       '@vue/compiler-sfc': 3.5.46
     transitivePeerDependencies:
       - supports-color
-
-  '@vue/compat@3.5.12(vue@3.5.12(typescript@5.6.2))':
-    dependencies:
-      '@babel/parser': 7.29.15
-      estree-walker: 2.0.2
-      source-map-js: 1.2.4
-      vue: 3.5.12(typescript@5.6.2)
 
   '@vue/compiler-core@3.5.12':
     dependencies:

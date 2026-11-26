@@ -338,7 +338,6 @@ import { useAlert } from 'dashboard/composables';
 import WootMessageEditor from 'dashboard/components/widgets/WootWriter/Editor.vue';
 import WootDateTimePicker from 'dashboard/components/ui/DateTimePicker.vue';
 import Multiselect from 'vue-multiselect';
-import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 import { VeTable } from 'shared/components/table';
 import EmptyState from 'dashboard/components/widgets/EmptyState.vue';
 import { mapActions, mapGetters } from 'vuex';
@@ -360,7 +359,7 @@ export default {
   components: {
     WootDateTimePicker,
     WootMessageEditor,
-    Multiselect: markVue3(Multiselect),
+    Multiselect,
     VeTable,
     EmptyState,
     TemplateExtraFields,

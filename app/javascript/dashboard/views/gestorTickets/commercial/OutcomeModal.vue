@@ -61,7 +61,7 @@ export default {
     },
     // Desde el tablero las cotizaciones llegan después (las manda el servidor).
     quotes: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler(list) {
         if (list.length === 1) this.acceptedQuoteId = list[0].id;

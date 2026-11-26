@@ -130,7 +130,7 @@ export default {
   },
   watch: {
     // Cambió la lista (p. ej. se concluyó una tarea): lo hecho hoy también.
-    // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+    // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
     rows: [
       { immediate: true, deep: true, handler: 'rebuild' },
       { deep: true, handler: 'refreshDoneToday' },

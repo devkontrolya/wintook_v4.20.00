@@ -43,7 +43,6 @@ const placeLayer = (layer, target, distance) => {
 
 const PageSizeSelect = {
   name: 'VePaginationSizer',
-  compatConfig: { MODE: 3 },
   props: {
     options: { type: Array, required: true },
   },
@@ -195,7 +194,6 @@ const PageSizeSelect = {
 
 export default {
   name: 'VePagination',
-  compatConfig: { MODE: 3 },
   props: {
     layout: {
       type: Array,

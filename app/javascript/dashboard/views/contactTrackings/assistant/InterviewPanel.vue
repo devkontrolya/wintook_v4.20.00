@@ -87,7 +87,7 @@ export default {
   watch: {
     // Otra conversación (o una nueva): lo desplegado era de la anterior.
     messages: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler(nuevos, viejos) {
         if (!viejos || nuevos.length < viejos.length || nuevos[0] !== viejos[0])
@@ -99,7 +99,7 @@ export default {
     // envió y dejarlo marcado haría que la respuesta siguiente arrastre cosas
     // que la persona no volvió a elegir.
     options: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler() {
         this.picked = {};

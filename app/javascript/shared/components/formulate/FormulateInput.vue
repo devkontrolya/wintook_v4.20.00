@@ -34,7 +34,6 @@ const CLASS_PROPS = [
 
 export default {
   name: 'FormulateInput',
-  compatConfig: { MODE: 3 },
   inheritAttrs: false,
   props: {
     type: { type: String, default: 'text' },

@@ -1,4 +1,3 @@
-import '../shared/helpers/compatSetup';
 import { createApp } from 'vue';
 import { createLegacyI18n } from '../shared/helpers/i18n';
 import App from '../survey/App.vue';

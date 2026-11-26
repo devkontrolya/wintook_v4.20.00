@@ -38,7 +38,7 @@ export default {
   },
   watch: {
     saved: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       immediate: true,
       handler(ids) {

@@ -43,7 +43,7 @@ export default {
     // esa clase (o ninguno / el primero si el tablero exige uno).
     caseClass: { immediate: true, handler: 'restore' },
     options: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler: 'restore',
     },

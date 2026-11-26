@@ -405,7 +405,7 @@ export default {
                 class="flex-1 !mb-0 h-7 text-xs min-w-[12rem]"
                 :value="notes[log.id] || ''"
                 :placeholder="t('NOTE_PH')"
-                @input="$set(notes, log.id, $event.target.value)"
+                @input="notes[log.id] = $event.target.value"
               />
               <woot-button size="tiny" variant="clear" @click="rediagnose(log)">
                 {{ t('REDIAGNOSE') }}

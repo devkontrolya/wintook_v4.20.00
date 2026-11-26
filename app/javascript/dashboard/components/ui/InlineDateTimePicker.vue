@@ -6,7 +6,6 @@
 // anterior, para que se vea igual.
 import { computed, provide } from 'vue';
 import DatePicker from 'vue-datepicker-next';
-import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 
 // Clave con la que vue-datepicker-next comparte el idioma con sus paneles.
 const LOCALE_KEY = 'datepicker_locale';
@@ -24,8 +23,7 @@ const mergeLocale = (base, lang) => {
 };
 
 export default {
-  compatConfig: { MODE: 3 },
-  components: { DateTimePanel: markVue3(DatePicker.DateTime) },
+  components: { DateTimePanel: DatePicker.DateTime },
   props: {
     value: { type: Date, default: null },
     lang: { type: Object, default: null },

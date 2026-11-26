@@ -7,7 +7,6 @@ import { h, markRaw } from 'vue';
 
 export function generateChart(chartId, chartType) {
   return {
-    compatConfig: { MODE: 3 },
     props: {
       chartId: { default: chartId, type: String },
       width: { default: 400, type: Number },

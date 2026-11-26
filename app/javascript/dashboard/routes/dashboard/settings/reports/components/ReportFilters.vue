@@ -101,7 +101,7 @@ export default {
   },
   watch: {
     filterItemsList: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler(val) {
         this.currentSelectedFilter = val[0];
@@ -109,7 +109,7 @@ export default {
       },
     },
     groupByFilterItemsList: {
-      // Vue 3: deep como hacía compat con arrays (WATCH_ARRAY)
+      // Vue 3: deep para ver cambios dentro del array (como en Vue 2)
       deep: true,
       handler() {
         this.currentSelectedGroupByFilter = this.selectedGroupByFilter;

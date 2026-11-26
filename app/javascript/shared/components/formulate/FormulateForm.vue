@@ -9,7 +9,6 @@ export const FORMULATE_FORM = Symbol('formulateForm');
 
 export default {
   name: 'FormulateForm',
-  compatConfig: { MODE: 3 },
   props: {
     modelValue: { type: Object, default: () => ({}) },
   },

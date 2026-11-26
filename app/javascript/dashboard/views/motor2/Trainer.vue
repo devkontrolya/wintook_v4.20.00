@@ -174,7 +174,7 @@ export default {
             class="!mb-1 text-xs"
             rows="3"
             :value="fixValue(message.info)"
-            @input="$set(fixText, message.info.canned_id, $event.target.value)"
+            @input="fixText[message.info.canned_id] = $event.target.value"
           />
           <span class="block text-[11px] text-slate-500">{{
             t('SHARED')

@@ -1,11 +1,10 @@
 <script>
 import { Chrome } from '@ckpack/vue-color';
-import { markVue3 } from 'shared/helpers/vue3LibRuntime';
 
 export default {
   emits: ['update:modelValue'],
   components: {
-    Chrome: markVue3(Chrome),
+    Chrome,
   },
   props: {
     modelValue: {
