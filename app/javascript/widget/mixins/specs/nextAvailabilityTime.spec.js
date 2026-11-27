@@ -1,12 +1,10 @@
-import { createWrapper } from '@vue/test-utils';
+import { mount } from '@vue/test-utils';
 import nextAvailabilityTimeMixin from '../nextAvailabilityTime';
-import Vue from 'vue';
-import VueI18n from 'vue-i18n';
+import { createLegacyI18n } from 'shared/helpers/i18n';
 
-Vue.use(VueI18n);
-const i18n = new VueI18n({
-  locale: 'en',
-  messages: {
+// vue-i18n 9 (modo legacy, como la app) en lugar de new VueI18n.
+const i18n = createLegacyI18n(
+  {
     en: {
       DAY_NAMES: [
         'Sunday',
@@ -19,7 +17,8 @@ const i18n = new VueI18n({
       ],
     },
   },
-});
+  'en'
+);
 describe('nextAvailabilityTimeMixin', () => {
   const chatwootWebChannel = {
     workingHoursEnabled: true,
@@ -92,11 +91,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -121,11 +117,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     expect(wrapper.vm.channelConfig).toEqual(chatwootWebChannel);
   });
 
@@ -133,11 +126,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     expect(wrapper.vm.workingHours).toEqual(chatwootWebChannel.workingHours);
   });
 
@@ -145,15 +135,12 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
     const currentDay = new Date().getDay();
     const expectedWorkingHours = chatwootWebChannel.workingHours.find(
       slot => slot.day_of_week === currentDay
     );
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -170,16 +157,13 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
     const currentDay = new Date().getDay();
     const nextDay = currentDay === 6 ? 0 : currentDay + 1;
     const expectedWorkingHours = chatwootWebChannel.workingHours.find(
       slot => slot.day_of_week === nextDay
     );
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -196,11 +180,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     expect(wrapper.vm.presentHour).toBe(new Date().getHours());
   });
 
@@ -208,11 +189,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -229,11 +207,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -255,11 +230,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -285,11 +257,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -312,11 +281,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -341,11 +307,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -364,11 +327,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.dayNames = [
       'Sunday',
       'Monday',
@@ -403,11 +363,8 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     expect(wrapper.vm.getNextDay(6)).toBe(0);
   });
 
@@ -415,14 +372,17 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
     vi.useFakeTimers('modern').setSystemTime(
       new Date('Thu Apr 14 2022 23:04:46 GMT+0530')
     );
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    // Vue 3.5 no recalcula los computed si sus dependencias reactivas no
+    // cambian de valor: chatwootWebChannel (window, no reactivo) se ajusta
+    // antes de montar, ya que el mounted ya lee esos computed.
+    chatwootWebChannel.workingHours[4].open_hour = 18;
+    chatwootWebChannel.workingHours[4].open_minutes = 0;
+    chatwootWebChannel.workingHours[4].close_hour = 23;
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.timeSlot = {
       day: 4,
       from: '12:00 AM',
@@ -440,9 +400,6 @@ describe('nextAvailabilityTimeMixin', () => {
       'Saturday',
     ];
 
-    chatwootWebChannel.workingHours[4].open_hour = 18;
-    chatwootWebChannel.workingHours[4].open_minutes = 0;
-    chatwootWebChannel.workingHours[4].close_hour = 23;
     expect(wrapper.vm.timeLeftToBackInOnline).toBe('in 30 minutes');
   });
 
@@ -450,14 +407,15 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
     vi.useFakeTimers('modern').setSystemTime(
       new Date('Thu Apr 14 2022 23:04:46 GMT+0530')
     );
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    // Vue 3.5 no recalcula los computed si sus dependencias reactivas no
+    // cambian de valor: chatwootWebChannel (window, no reactivo) se ajusta
+    // antes de montar, ya que el mounted ya lee esos computed.
+    chatwootWebChannel.workingHours[4].open_hour = 19;
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.timeSlot = {
       day: 4,
       from: '12:00 PM',
@@ -474,7 +432,6 @@ describe('nextAvailabilityTimeMixin', () => {
       'Friday',
       'Saturday',
     ];
-    chatwootWebChannel.workingHours[4].open_hour = 19;
     expect(wrapper.vm.timeLeftToBackInOnline).toBe('in 2 hours');
   });
 
@@ -482,14 +439,15 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
     vi.useFakeTimers('modern').setSystemTime(
       new Date('Thu Apr 14 2022 23:04:46 GMT+0530')
     );
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    // Vue 3.5 no recalcula los computed si sus dependencias reactivas no
+    // cambian de valor: chatwootWebChannel (window, no reactivo) se ajusta
+    // antes de montar, ya que el mounted ya lee esos computed.
+    chatwootWebChannel.workingHours[4].open_hour = 10;
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.timeSlot = {
       day: 4,
       from: '10:00 AM',
@@ -506,7 +464,6 @@ describe('nextAvailabilityTimeMixin', () => {
       'Friday',
       'Saturday',
     ];
-    chatwootWebChannel.workingHours[4].open_hour = 10;
     expect(wrapper.vm.timeLeftToBackInOnline).toBe('at 10:00 AM');
   });
 
@@ -514,14 +471,16 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
     vi.useFakeTimers('modern').setSystemTime(
       new Date('Thu Apr 14 2022 23:04:46 GMT+0530')
     );
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    // Vue 3.5 no recalcula los computed si sus dependencias reactivas no
+    // cambian de valor: chatwootWebChannel (window, no reactivo) se ajusta
+    // antes de montar, ya que el mounted ya lee esos computed.
+    chatwootWebChannel.workingHours[4].open_hour = 9;
+    chatwootWebChannel.workingHours[4].close_hour = 16;
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.timeSlot = {
       day: 0,
       from: '12:00 AM',
@@ -538,8 +497,6 @@ describe('nextAvailabilityTimeMixin', () => {
       'Friday',
       'Saturday',
     ];
-    chatwootWebChannel.workingHours[4].open_hour = 9;
-    chatwootWebChannel.workingHours[4].close_hour = 16;
     expect(wrapper.vm.timeLeftToBackInOnline).toBe('tomorrow');
   });
 
@@ -547,14 +504,17 @@ describe('nextAvailabilityTimeMixin', () => {
     const Component = {
       render() {},
       mixins: [nextAvailabilityTimeMixin],
-      i18n,
     };
     vi.useFakeTimers('modern').setSystemTime(
       new Date('Thu Apr 14 2022 23:04:46 GMT+0530')
     );
-    const Constructor = Vue.extend(Component);
-    const vm = new Constructor().$mount();
-    const wrapper = createWrapper(vm);
+    // Vue 3.5 no recalcula los computed si sus dependencias reactivas no
+    // cambian de valor: chatwootWebChannel (window, no reactivo) se ajusta
+    // antes de montar, ya que el mounted ya lee esos computed.
+    chatwootWebChannel.workingHours[4].open_hour = 9;
+    chatwootWebChannel.workingHours[4].close_hour = 16;
+    chatwootWebChannel.workingHours[5].closed_all_day = true;
+    const wrapper = mount(Component, { global: { plugins: [i18n] } });
     wrapper.vm.timeSlot = {
       day: 0,
       from: '12:00 AM',
@@ -572,9 +532,6 @@ describe('nextAvailabilityTimeMixin', () => {
       'Saturday',
     ];
 
-    chatwootWebChannel.workingHours[4].open_hour = 9;
-    chatwootWebChannel.workingHours[4].close_hour = 16;
-    chatwootWebChannel.workingHours[5].closed_all_day = true;
     expect(wrapper.vm.timeLeftToBackInOnline).toBe('on Saturday');
   });
 });

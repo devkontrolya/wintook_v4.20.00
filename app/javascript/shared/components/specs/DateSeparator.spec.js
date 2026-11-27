@@ -1,16 +1,6 @@
 import DateSeparator from '../DateSeparator.vue';
-import { createLocalVue, shallowMount } from '@vue/test-utils';
-import Vuex from 'vuex';
-import VueI18n from 'vue-i18n';
-const localVue = createLocalVue();
-import i18n from 'dashboard/i18n';
-localVue.use(Vuex);
-localVue.use(VueI18n);
-
-const i18nConfig = new VueI18n({
-  locale: 'en',
-  messages: i18n,
-});
+import { shallowMount } from '@vue/test-utils';
+import { createStore } from 'vuex';
 
 describe('dateSeparator', () => {
   let store = null;
@@ -28,17 +18,17 @@ describe('dateSeparator', () => {
         },
       },
     };
-    store = new Vuex.Store({
+    store = createStore({
       actions,
       modules,
     });
 
     dateSeparator = shallowMount(DateSeparator, {
-      store,
-      localVue,
-      propsData: { date: 'Nov 18, 2019' },
-      mocks: { $t: msg => msg },
-      i18n: i18nConfig,
+      props: { date: 'Nov 18, 2019' },
+      global: {
+        plugins: [store],
+        mocks: { $t: msg => msg },
+      },
     });
   });
 

@@ -1,20 +1,18 @@
-import { createLocalVue, shallowMount } from '@vue/test-utils';
-import VueI18n from 'vue-i18n';
+import { shallowMount } from '@vue/test-utils';
+import createLegacyI18n from 'shared/helpers/i18n';
 import i18n from 'dashboard/i18n';
 import InboxGroupsOrderModal from '../InboxGroupsOrderModal.vue';
 import { DEFAULT_INBOX_GROUP_ORDER } from 'dashboard/helper/inboxGroups';
 
-const localVue = createLocalVue();
-localVue.use(VueI18n);
-
-const i18nConfig = new VueI18n({ locale: 'es', messages: i18n });
+const i18nConfig = createLegacyI18n(i18n, 'es');
 
 const mountModal = (order = ['email', 'whatsapp', 'meta']) =>
   shallowMount(InboxGroupsOrderModal, {
-    localVue,
-    i18n: i18nConfig,
-    propsData: { order, counts: { whatsapp: 3 } },
-    stubs: ['woot-modal', 'woot-modal-header', 'woot-button', 'fluent-icon'],
+    props: { order, counts: { whatsapp: 3 } },
+    global: {
+      plugins: [i18nConfig],
+      stubs: ['woot-modal', 'woot-modal-header', 'woot-button', 'fluent-icon'],
+    },
   });
 
 describe('InboxGroupsOrderModal', () => {

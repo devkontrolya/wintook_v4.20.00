@@ -19,11 +19,16 @@ const TYPES = [
 
 const mountTab = () =>
   shallowMount(CaseRelations, {
-    propsData: { ticket: { id: 9, title: 'Licencias' }, relations: [] },
-    mocks: {
-      $t: key => key,
-      $store: { getters: { 'caseTickets/getTypes': TYPES }, dispatch: vi.fn() },
-      $emitter: { emit: vi.fn() },
+    props: { ticket: { id: 9, title: 'Licencias' }, relations: [] },
+    global: {
+      mocks: {
+        $t: key => key,
+        $store: {
+          getters: { 'caseTickets/getTypes': TYPES },
+          dispatch: vi.fn(),
+        },
+        $emitter: { emit: vi.fn() },
+      },
     },
   });
 

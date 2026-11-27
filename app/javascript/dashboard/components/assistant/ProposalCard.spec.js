@@ -4,7 +4,7 @@ import ProposalCard from './ProposalCard.vue';
 // Responder: la tarjeta dice en grande a quién va.
 const mount = labels =>
   shallowMount(ProposalCard, {
-    propsData: {
+    props: {
       proposal: {
         id: 'p1',
         type: 'reply',
@@ -13,8 +13,10 @@ const mount = labels =>
         labels,
       },
     },
-    mocks: { $t: key => key, $te: () => true },
-    stubs: { FluentIcon: true, WootButton: true },
+    global: {
+      mocks: { $t: key => key, $te: () => true },
+      stubs: { FluentIcon: true, WootButton: true },
+    },
   });
 
 describe('ProposalCard — responder', () => {
@@ -35,7 +37,7 @@ describe('ProposalCard — llamar por WhatsApp', () => {
     const call = { id: 7, inbox_id: 2, meta: { sender: { name: 'Mario' } } };
     const dispatch = vi.fn();
     const wrapper = shallowMount(ProposalCard, {
-      propsData: {
+      props: {
         proposal: {
           id: 'p2',
           type: 'whatsapp_call',
@@ -44,8 +46,10 @@ describe('ProposalCard — llamar por WhatsApp', () => {
           labels: { target: 'Mario', rows: [['PHONE', '+5215512345678']] },
         },
       },
-      mocks: { $t: key => key, $te: () => true, $store: { dispatch } },
-      stubs: { FluentIcon: true, WootButton: true },
+      global: {
+        mocks: { $t: key => key, $te: () => true, $store: { dispatch } },
+        stubs: { FluentIcon: true, WootButton: true },
+      },
     });
     expect(wrapper.find('[data-test="call-hint"]').exists()).toBe(true);
 

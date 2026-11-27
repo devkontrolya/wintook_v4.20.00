@@ -9,11 +9,14 @@ vi.mock('dashboard/api/assistant', () => ({
 
 const montar = (props = {}) =>
   shallowMount(ProofreadBar, {
-    propsData: { text: 'no me deja entrar', kind: 'route_phrases', ...props },
-    mocks: {
-      $t: (clave, args) => (args ? `${clave} ${JSON.stringify(args)}` : clave),
+    props: { text: 'no me deja entrar', kind: 'route_phrases', ...props },
+    global: {
+      mocks: {
+        $t: (clave, args) =>
+          args ? `${clave} ${JSON.stringify(args)}` : clave,
+      },
+      stubs: ['woot-button'],
     },
-    stubs: ['woot-button'],
   });
 
 describe('ProofreadBar', () => {

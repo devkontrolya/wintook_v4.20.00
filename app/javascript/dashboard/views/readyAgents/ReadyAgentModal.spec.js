@@ -4,16 +4,18 @@ import ReadyAgentModal from './ReadyAgentModal.vue';
 
 const mountModal = props =>
   shallowMount(ReadyAgentModal, {
-    propsData: { show: true, ...props },
-    mocks: {
-      $t: x => x,
-      $te: () => false,
-      $store: {
-        getters: { 'agents/getAgents': [], 'teams/getTeams': [] },
-        dispatch: vi.fn(),
+    props: { show: true, ...props },
+    global: {
+      mocks: {
+        $t: x => x,
+        $te: () => false,
+        $store: {
+          getters: { 'agents/getAgents': [], 'teams/getTeams': [] },
+          dispatch: vi.fn(),
+        },
       },
+      stubs: { WootModal: true, WootModalHeader: true, WootButton: true },
     },
-    stubs: { WootModal: true, WootModalHeader: true, WootButton: true },
   });
 
 describe('ReadyAgentModal', () => {

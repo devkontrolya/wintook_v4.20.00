@@ -1,13 +1,18 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import plugin from '../plugin';
 import analyticsHelper from '../index';
 
 vi.spyOn(analyticsHelper, 'init');
 vi.spyOn(analyticsHelper, 'track');
 
+// Vue 3: no hay Vue.use/Vue.prototype globales; el plugin se instala en una
+// app (app.use, como Vue.use, no lo reinstala) y expone globalProperties.
+const app = createApp({});
+const globals = app.config.globalProperties;
+
 describe('Vue Analytics Plugin', () => {
   beforeEach(() => {
-    Vue.use(plugin);
+    app.use(plugin);
   });
 
   it('should call the init method on analyticsHelper once during plugin installation', () => {
@@ -15,12 +20,12 @@ describe('Vue Analytics Plugin', () => {
   });
 
   it('should add the analyticsHelper to the Vue prototype as $analytics', () => {
-    expect(Vue.prototype.$analytics).toBe(analyticsHelper);
+    expect(globals.$analytics).toBe(analyticsHelper);
   });
 
   it('should add a track method to the Vue prototype as $track', () => {
-    expect(typeof Vue.prototype.$track).toBe('function');
-    Vue.prototype.$track('eventName');
+    expect(typeof globals.$track).toBe('function');
+    globals.$track('eventName');
     expect(analyticsHelper.track)
       .toHaveBeenCalledTimes(1)
       .toHaveBeenCalledWith('eventName');
@@ -28,7 +33,7 @@ describe('Vue Analytics Plugin', () => {
 
   it('should call the track method on analyticsHelper with the correct event name when $track is called', () => {
     const eventName = 'testEvent';
-    Vue.prototype.$track(eventName);
+    globals.$track(eventName);
     expect(analyticsHelper.track)
       .toHaveBeenCalledTimes(1)
       .toHaveBeenCalledWith(eventName);

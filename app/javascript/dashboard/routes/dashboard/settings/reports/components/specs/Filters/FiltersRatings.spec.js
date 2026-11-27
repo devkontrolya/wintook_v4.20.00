@@ -1,4 +1,4 @@
-import { shallowMount, createLocalVue } from '@vue/test-utils';
+import { shallowMount } from '@vue/test-utils';
 import ReportFiltersRatings from '../../Filters/Ratings.vue';
 import { CSAT_RATINGS } from 'shared/constants/messages';
 
@@ -9,17 +9,16 @@ const mountParams = {
   stubs: ['multiselect'],
 };
 
-const localVue = createLocalVue();
+const mountOptions = (plugins = []) => ({
+  global: { plugins, ...mountParams },
+});
 
 describe('ReportFiltersRatings.vue', () => {
-  it('emits "rating-filter-selection" event when handleInput is called', () => {
-    const wrapper = shallowMount(ReportFiltersRatings, {
-      localVue,
-      ...mountParams,
-    });
+  it('emits "rating-filter-selection" event when handleInput is called', async () => {
+    const wrapper = shallowMount(ReportFiltersRatings, mountOptions());
 
     const selectedRating = { value: 1, label: 'Rating 1' };
-    wrapper.setData({ selectedOption: selectedRating });
+    await wrapper.setData({ selectedOption: selectedRating });
 
     wrapper.vm.handleInput(selectedRating);
 
@@ -30,10 +29,7 @@ describe('ReportFiltersRatings.vue', () => {
   });
 
   it('initializes options correctly', () => {
-    const wrapper = shallowMount(ReportFiltersRatings, {
-      localVue,
-      ...mountParams,
-    });
+    const wrapper = shallowMount(ReportFiltersRatings, mountOptions());
 
     const expectedOptions = CSAT_RATINGS.map(option => ({
       ...option,

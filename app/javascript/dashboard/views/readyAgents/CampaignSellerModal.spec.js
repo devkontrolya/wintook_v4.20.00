@@ -4,21 +4,23 @@ import CampaignSellerModal from './CampaignSellerModal.vue';
 
 const mountModal = props =>
   shallowMount(CampaignSellerModal, {
-    propsData: { show: true, ...props },
-    mocks: {
-      $t: (x, p) => (p ? `${x} ${JSON.stringify(p)}` : x),
-      $te: () => false,
-      $store: {
-        getters: { 'agents/getAgents': [], 'teams/getTeams': [] },
-        dispatch: vi.fn(),
+    props: { show: true, ...props },
+    global: {
+      mocks: {
+        $t: (x, p) => (p ? `${x} ${JSON.stringify(p)}` : x),
+        $te: () => false,
+        $store: {
+          getters: { 'agents/getAgents': [], 'teams/getTeams': [] },
+          dispatch: vi.fn(),
+        },
       },
-    },
-    stubs: {
-      WootModal: true,
-      WootModalHeader: true,
-      WootButton: true,
-      FichaChannel: true,
-      FluentIcon: true,
+      stubs: {
+        WootModal: true,
+        WootModalHeader: true,
+        WootButton: true,
+        FichaChannel: true,
+        FluentIcon: true,
+      },
     },
   });
 

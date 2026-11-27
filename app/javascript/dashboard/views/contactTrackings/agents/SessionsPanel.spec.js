@@ -8,10 +8,13 @@ vi.mock('dashboard/composables', () => ({ useAlert: vi.fn() }));
 
 const montar = () =>
   shallowMount(SessionsPanel, {
-    mocks: {
-      $t: (clave, args) => (args ? `${clave} ${JSON.stringify(args)}` : clave),
+    global: {
+      mocks: {
+        $t: (clave, args) =>
+          args ? `${clave} ${JSON.stringify(args)}` : clave,
+      },
+      stubs: ['woot-button', 'woot-confirm-modal', 'woot-loading-state'],
     },
-    stubs: ['woot-button', 'woot-confirm-modal', 'woot-loading-state'],
   });
 
 const fila = ultima => ({

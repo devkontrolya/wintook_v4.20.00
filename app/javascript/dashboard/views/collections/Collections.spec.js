@@ -55,7 +55,7 @@ describe('Cobranza', () => {
 
   it('subir la cartera: lee el archivo, muestra las columnas y pide las obligatorias que falten', async () => {
     preview.mockImplementation(() => Promise.resolve({ data: previewData }));
-    const w = mount(UploadPanel, { mocks, stubs });
+    const w = mount(UploadPanel, { global: { mocks, stubs } });
     w.vm.onFile({ target: { files: [new File(['x'], 'mio.xlsx')] } });
     await flush();
     expect(w.vm.headers).toContain('Debe');
@@ -70,12 +70,11 @@ describe('Cobranza', () => {
 
   it('el asistente del agente manda canal, plantillas por etapa y reglas de cobro', () => {
     const w = mount(CollectionsAgentModal, {
-      propsData: {
+      props: {
         show: true,
         inboxes: [{ id: 3, name: 'WA', channel_type: 'Channel::Whatsapp' }],
       },
-      mocks,
-      stubs,
+      global: { mocks, stubs },
     });
     w.vm.form.name = 'Cobranza';
     w.vm.form.inbox_id = 3;

@@ -3,8 +3,10 @@ import ExactProbeResult from './ExactProbeResult.vue';
 
 const montar = result =>
   shallowMount(ExactProbeResult, {
-    propsData: { result },
-    mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
+    props: { result },
+    global: {
+      mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
+    },
   });
 
 describe('ExactProbeResult', () => {
@@ -50,7 +52,7 @@ describe('ExactProbeResult', () => {
 
     expect(texto).toContain('texto = hp');
     expect(texto).toContain('linea = COMPUTO');
-    expect(wrapper.findAll('td').wrappers.map(td => td.text())).toEqual([
+    expect(wrapper.findAll('td').map(td => td.text())).toEqual([
       'HP 240',
       '13499',
     ]);

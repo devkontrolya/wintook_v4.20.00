@@ -32,21 +32,25 @@ const flushPromises = () =>
 
 const montar = (props = {}) =>
   shallowMount(TestsPanel, {
-    propsData: { draft: '@ruta(cotizar #cotizar: precios): -', ...props },
-    mocks: {
-      $t: (clave, args) => (args ? `${clave} ${JSON.stringify(args)}` : clave),
-    },
-    stubs: {
-      'woot-button': {
-        props: ['title'],
-        template:
-          '<button :data-title="title" @click="$emit(\'click\')"><slot /></button>',
+    props: { draft: '@ruta(cotizar #cotizar: precios): -', ...props },
+    global: {
+      mocks: {
+        $t: (clave, args) =>
+          args ? `${clave} ${JSON.stringify(args)}` : clave,
+      },
+      stubs: {
+        'woot-button': {
+          props: ['title'],
+          emits: ['click'],
+          template:
+            '<button :data-title="title" @click="$emit(\'click\')"><slot /></button>',
+        },
       },
     },
   });
 
 const boton = (wrapper, texto) =>
-  wrapper.findAll('button').wrappers.find(b => b.text().includes(texto));
+  wrapper.findAll('button').find(b => b.text().includes(texto));
 
 const pila = (cambios = {}) => ({
   data: {
@@ -207,7 +211,7 @@ describe('TestsPanel', () => {
         window.localStorage.getItem('assistant/tests/publish-seen/5')
       ).toBe('t1');
       expect(wrapper.text()).not.toContain('TESTS.PUBLISH_CHANGED');
-      wrapper.destroy();
+      wrapper.unmount();
     });
 
     it('si la pila sigue igual lo dice', async () => {
@@ -544,7 +548,7 @@ describe('TestsPanel', () => {
       await flushPromises();
 
       expect(AssistantAPI.runTestCasesLive).toHaveBeenCalledWith(5, [1]);
-      wrapper.destroy();
+      wrapper.unmount();
     });
   });
 });

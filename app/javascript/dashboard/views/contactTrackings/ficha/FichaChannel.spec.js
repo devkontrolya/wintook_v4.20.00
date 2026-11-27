@@ -25,17 +25,19 @@ const INBOXES = [
 describe('FichaChannel', () => {
   const montar = value =>
     shallowMount(FichaChannel, {
-      propsData: { value },
-      mocks: {
-        $t: clave => clave,
-        $store: {
-          dispatch: vi.fn(),
-          getters: {
-            'integrations/getAppIntegrations': INTEGRATIONS,
-            'inboxes/getInboxes': INBOXES,
-            'inboxes/getWhatsAppTemplates': () => [
-              { name: 'seguimiento_1', language: 'es_MX' },
-            ],
+      props: { modelValue: value },
+      global: {
+        mocks: {
+          $t: clave => clave,
+          $store: {
+            dispatch: vi.fn(),
+            getters: {
+              'integrations/getAppIntegrations': INTEGRATIONS,
+              'inboxes/getInboxes': INBOXES,
+              'inboxes/getWhatsAppTemplates': () => [
+                { name: 'seguimiento_1', language: 'es_MX' },
+              ],
+            },
           },
         },
       },
@@ -58,10 +60,9 @@ describe('FichaChannel', () => {
     expect(wrapper.vm.kind).toBe('whatsapp');
     expect(wrapper.vm.missingTemplates).toBe(true);
     wrapper.vm.setTemplate(1, 'seguimiento_1');
-    expect(wrapper.emitted('input')[0][0].whatsappTemplates).toEqual([
-      'seguimiento_1',
-      'seguimiento_1',
-    ]);
+    expect(
+      wrapper.emitted('update:modelValue')[0][0].whatsappTemplates
+    ).toEqual(['seguimiento_1', 'seguimiento_1']);
   });
 
   it('bajar los intentos recorta las plantillas', () => {
@@ -71,7 +72,7 @@ describe('FichaChannel', () => {
       whatsappTemplates: ['a', 'b', 'c'],
     });
     wrapper.vm.setAttempts(2);
-    expect(wrapper.emitted('input')[0][0]).toMatchObject({
+    expect(wrapper.emitted('update:modelValue')[0][0]).toMatchObject({
       attempts: 2,
       whatsappTemplates: ['a', 'b'],
     });
@@ -81,20 +82,22 @@ describe('FichaChannel', () => {
 describe('FileRule', () => {
   it('marca cuándo se manda un archivo y avisa si nunca', async () => {
     const wrapper = shallowMount(FileRule, {
-      propsData: {
-        value: { ask: true, welcome: false, attempts: [] },
+      props: {
+        modelValue: { ask: true, welcome: false, attempts: [] },
         attempts: 3,
       },
-      mocks: { $t: clave => clave },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     wrapper.vm.toggleAttempt(2);
-    expect(wrapper.emitted('input')[0][0]).toMatchObject({
+    expect(wrapper.emitted('update:modelValue')[0][0]).toMatchObject({
       ask: true,
       welcome: false,
       attempts: [2],
     });
     await wrapper.setProps({
-      value: { ask: false, welcome: false, attempts: [] },
+      modelValue: { ask: false, welcome: false, attempts: [] },
     });
     expect(wrapper.vm.nothing).toBe(true);
   });
@@ -108,10 +111,12 @@ describe('FichaSheet', () => {
       data: { columns: ['Servicio', 'Zona', 'Precio'], rows: [], total: 3 },
     });
     const wrapper = shallowMount(FichaSheet, {
-      propsData: {
+      props: {
         card: { id: 1, search_by: 'Servicio', answer_with: ['Precio', 'Zona'] },
       },
-      mocks: { $t: clave => clave },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     await new Promise(resolve => {
       setTimeout(resolve);
@@ -119,7 +124,7 @@ describe('FichaSheet', () => {
     expect(FichaAPI.sheet).toHaveBeenCalledWith(1);
     expect(wrapper.vm.answerOptions).toEqual(['Zona', 'Precio']);
     wrapper.vm.set('search_by', 'Zona');
-    expect(wrapper.emitted('input')[0][0]).toEqual({
+    expect(wrapper.emitted('update:modelValue')[0][0]).toEqual({
       purpose: '',
       search_by: 'Zona',
       answer_with: ['Precio'],
@@ -132,15 +137,17 @@ describe('FichaTicket', () => {
   it('escribe motivos (por renglón o coma, sin paréntesis), los sugeridos se marcan y solo cuentan los marcados', async () => {
     const { default: FichaTicket } = await import('./FichaTicket.vue');
     const wrapper = shallowMount(FichaTicket, {
-      propsData: {
+      props: {
         card: { name: 'Soporte' },
-        value: { reasons: ['a'], priority: '' },
+        modelValue: { reasons: ['a'], priority: '' },
       },
-      mocks: { $t: clave => clave },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     wrapper.setData({ draft: 'reporta (una) falla\nquiere un asesor, a' });
     wrapper.vm.addDraft();
-    expect(wrapper.emitted('input')[0][0]).toMatchObject({
+    expect(wrapper.emitted('update:modelValue')[0][0]).toMatchObject({
       reasons: ['a', 'reporta una falla', 'quiere un asesor'],
       priority: '',
     });
@@ -149,36 +156,38 @@ describe('FichaTicket', () => {
     expect(wrapper.vm.chips).toContain('TRACKING_TEMPLATES.FICHA.SUG_PERSON');
     expect(wrapper.vm.isOn('TRACKING_TEMPLATES.FICHA.SUG_PERSON')).toBe(false);
     wrapper.vm.toggle('TRACKING_TEMPLATES.FICHA.SUG_PERSON');
-    expect(wrapper.emitted('input')[1][0].reasons).toEqual([
+    expect(wrapper.emitted('update:modelValue')[1][0].reasons).toEqual([
       'a',
       'TRACKING_TEMPLATES.FICHA.SUG_PERSON',
     ]);
     // Desmarcar quita el motivo, pero el chip sigue a la vista.
     wrapper.vm.toggle('a');
-    expect(wrapper.emitted('input')[2][0].reasons).toEqual([]);
+    expect(wrapper.emitted('update:modelValue')[2][0].reasons).toEqual([]);
     wrapper.vm.emit({ priority: 'alta' });
-    expect(wrapper.emitted('input')[3][0].priority).toBe('alta');
+    expect(wrapper.emitted('update:modelValue')[3][0].priority).toBe('alta');
   });
 });
 
 describe('FileRule: agendar, ticket y ruta', () => {
   it('marca rutas y tickets y cuenta «nunca» solo si no hay nada', async () => {
     const wrapper = shallowMount(FileRule, {
-      propsData: {
-        value: { ask: false, welcome: false, attempts: [] },
+      props: {
+        modelValue: { ask: false, welcome: false, attempts: [] },
         routeOptions: [{ value: 'precios', label: 'Precios' }],
         ticketOptions: [{ value: '*', label: 'Cualquiera' }],
         showBooking: true,
       },
-      mocks: { $t: clave => clave },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     expect(wrapper.vm.nothing).toBe(true);
     wrapper.vm.toggleIn('routes', 'precios');
-    expect(wrapper.emitted('input')[0][0]).toMatchObject({
+    expect(wrapper.emitted('update:modelValue')[0][0]).toMatchObject({
       routes: ['precios'],
       booking: false,
     });
-    await wrapper.setProps({ value: { ask: false, tickets: ['*'] } });
+    await wrapper.setProps({ modelValue: { ask: false, tickets: ['*'] } });
     expect(wrapper.vm.nothing).toBe(false);
   });
 });
@@ -187,25 +196,30 @@ describe('FichaQuestions', () => {
   it('agrega, nombra la variable, mueve y quita preguntas', async () => {
     const { default: FichaQuestions } = await import('./FichaQuestions.vue');
     const wrapper = shallowMount(FichaQuestions, {
-      propsData: {
-        value: {
+      props: {
+        modelValue: {
           questions: [{ text: '¿En qué ciudad estás?', var: '', options: [] }],
           when: 'start',
         },
       },
-      mocks: { $t: clave => clave },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     wrapper.vm.autoVar(0);
-    expect(wrapper.emitted('input')[0][0].questions[0].var).toBe('CIUDAD');
+    expect(wrapper.emitted('update:modelValue')[0][0].questions[0].var).toBe(
+      'CIUDAD'
+    );
     wrapper.vm.setOptions(0, 'Monterrey, CDMX , ');
-    expect(wrapper.emitted('input')[1][0].questions[0].options).toEqual([
-      'Monterrey',
-      'CDMX',
-    ]);
+    expect(
+      wrapper.emitted('update:modelValue')[1][0].questions[0].options
+    ).toEqual(['Monterrey', 'CDMX']);
     wrapper.vm.add();
-    expect(wrapper.emitted('input')[2][0].questions).toHaveLength(2);
+    expect(wrapper.emitted('update:modelValue')[2][0].questions).toHaveLength(
+      2
+    );
     await wrapper.setProps({
-      value: {
+      modelValue: {
         questions: [
           { text: 'a', var: 'A', options: [] },
           { text: 'b', var: 'B', options: [] },
@@ -214,12 +228,13 @@ describe('FichaQuestions', () => {
       },
     });
     wrapper.vm.move(1, -1);
-    expect(wrapper.emitted('input')[3][0].questions.map(q => q.text)).toEqual([
-      'b',
-      'a',
-    ]);
+    expect(
+      wrapper.emitted('update:modelValue')[3][0].questions.map(q => q.text)
+    ).toEqual(['b', 'a']);
     wrapper.vm.remove(0);
-    expect(wrapper.emitted('input')[4][0].questions).toHaveLength(1);
+    expect(wrapper.emitted('update:modelValue')[4][0].questions).toHaveLength(
+      1
+    );
   });
 });
 
@@ -227,8 +242,8 @@ describe('FichaIdentity', () => {
   it('«Te conviene agregar» suma la línea al contexto y quita el chip', async () => {
     const { default: FichaIdentity } = await import('./FichaIdentity.vue');
     const wrapper = shallowMount(FichaIdentity, {
-      propsData: {
-        value: {
+      props: {
+        modelValue: {
           name: 'Ventas',
           displayName: '',
           tone: 'cercano',
@@ -238,10 +253,12 @@ describe('FichaIdentity', () => {
         missing: ['horario de atención', 'dirección'],
         canSuggest: true,
       },
-      mocks: { $t: clave => clave },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     wrapper.vm.addMissing('horario de atención');
-    expect(wrapper.emitted('input')[0][0].business).toBe(
+    expect(wrapper.emitted('update:modelValue')[0][0].business).toBe(
       'Renta de grúas\nhorario de atención: '
     );
     expect(wrapper.emitted('update:missing')[0][0]).toEqual(['dirección']);
@@ -253,14 +270,16 @@ describe('FichaQuestions › ¿Cuándo pregunta?', () => {
     const { default: FichaQuestions } = await import('./FichaQuestions.vue');
     const montar = hasWelcome =>
       shallowMount(FichaQuestions, {
-        propsData: {
-          value: {
+        props: {
+          modelValue: {
             questions: [{ text: '¿Ciudad?', var: 'CIUDAD' }],
             when: 'welcome',
           },
           hasWelcome,
         },
-        mocks: { $t: clave => clave },
+        global: {
+          mocks: { $t: clave => clave },
+        },
       });
     expect(montar(true).find('option[value="welcome"]').text()).toBe(
       'TRACKING_TEMPLATES.FICHA.QUESTIONS_WITH_WELCOME'
@@ -289,26 +308,28 @@ describe('Variables y datos del negocio', () => {
       rules: [],
     };
     const wrapper = shallowMount(FichaVariables, {
-      propsData: {
-        value: [variable],
+      props: {
+        modelValue: [variable],
         sheetVars: [{ name: 'CARRERA', column: 'Carrera', sheet: 'Precios' }],
       },
-      mocks: { $t: clave => clave },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     expect(wrapper.vm.targets(variable)).toEqual(['SÍ']);
     expect(wrapper.vm.derived.map(d => d.name)).toEqual(['CARRERA']);
     wrapper.vm.setRule(0, 'SÍ', ' le mande la liga ');
-    expect(wrapper.emitted('input')[0][0][0].rules).toEqual([
+    expect(wrapper.emitted('update:modelValue')[0][0][0].rules).toEqual([
       { to: 'SÍ', when: 'le mande la liga' },
     ]);
     wrapper.vm.setValues(0, 'PENDIENTE, ENVIADA');
-    expect(wrapper.emitted('input')[1][0][0]).toMatchObject({
+    expect(wrapper.emitted('update:modelValue')[1][0][0]).toMatchObject({
       values: ['PENDIENTE', 'ENVIADA'],
       initial: 'PENDIENTE',
       rules: [],
     });
     wrapper.vm.setFree(0, true);
-    expect(wrapper.emitted('input')[2][0][0]).toMatchObject({
+    expect(wrapper.emitted('update:modelValue')[2][0][0]).toMatchObject({
       free: true,
       values: ['VACÍO'],
     });
@@ -318,12 +339,14 @@ describe('Variables y datos del negocio', () => {
   it('datos del negocio: «Nombre del agente» se llena con el nombre que ve el cliente', async () => {
     const { default: FichaBusiness } = await import('./FichaBusiness.vue');
     const wrapper = shallowMount(FichaBusiness, {
-      propsData: { value: [], agentName: 'Ana' },
-      mocks: { $t: clave => clave },
+      props: { modelValue: [], agentName: 'Ana' },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     const preset = wrapper.vm.presets.find(p => p.key === 'AGENT_NAME');
     wrapper.vm.add(preset);
-    expect(wrapper.emitted('input')[0][0]).toEqual([
+    expect(wrapper.emitted('update:modelValue')[0][0]).toEqual([
       { label: 'TRACKING_TEMPLATES.FICHA.BUSINESS_AGENT_NAME', value: 'Ana' },
     ]);
   });
@@ -362,14 +385,16 @@ describe('Tono', () => {
   it('al cambiar de tono, los ajustes vuelven a los de ese tono', async () => {
     const { default: FichaIdentity } = await import('./FichaIdentity.vue');
     const wrapper = shallowMount(FichaIdentity, {
-      propsData: {
-        value: { name: '', tone: 'cercano', objective: '', business: '' },
+      props: {
+        modelValue: { name: '', tone: 'cercano', objective: '', business: '' },
         showTone: true,
       },
-      mocks: { $t: clave => clave },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     wrapper.vm.setTone('directo');
-    expect(wrapper.emitted('input')[0][0]).toMatchObject({
+    expect(wrapper.emitted('update:modelValue')[0][0]).toMatchObject({
       tone: 'directo',
       toneAdjust: { emojis: false, short: true, question: false },
     });
@@ -390,8 +415,8 @@ describe('Trato', () => {
   it('elegir usted emite el trato sin tocar el tono', async () => {
     const { default: FichaIdentity } = await import('./FichaIdentity.vue');
     const wrapper = shallowMount(FichaIdentity, {
-      propsData: {
-        value: {
+      props: {
+        modelValue: {
           name: '',
           trato: 'tu',
           tone: 'profesional',
@@ -401,10 +426,12 @@ describe('Trato', () => {
         showTone: true,
         styleText: 'Hablo de tú, en español de México.',
       },
-      mocks: { $t: clave => clave },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     wrapper.vm.set('trato', 'usted');
-    expect(wrapper.emitted('input')[0][0]).toMatchObject({
+    expect(wrapper.emitted('update:modelValue')[0][0]).toMatchObject({
       trato: 'usted',
       tone: 'profesional',
     });
@@ -418,13 +445,17 @@ describe('Tope de rutas', () => {
     const rutas = n =>
       Array.from({ length: n }, (_, i) => ({ kind: i < 12 ? 'erp' : 'sheet' }));
     const veinte = shallowMount(FichaRouteLimit, {
-      propsData: { routes: rutas(20) },
-      mocks: { $t: clave => clave },
+      props: { routes: rutas(20) },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     expect(veinte.vm.over).toBe(false);
     const muchas = shallowMount(FichaRouteLimit, {
-      propsData: { routes: rutas(25) },
-      mocks: { $t: clave => clave },
+      props: { routes: rutas(25) },
+      global: {
+        mocks: { $t: clave => clave },
+      },
     });
     expect(muchas.vm.over).toBe(true);
     expect(muchas.vm.byKind).toEqual([
@@ -457,16 +488,18 @@ describe('FichaChannel · vista previa de la plantilla', () => {
   ];
   const montar = value =>
     shallowMount(FichaChannel, {
-      propsData: { value },
-      mocks: {
-        $t: clave => clave,
-        $store: {
-          dispatch: vi.fn(),
-          getters: {
-            'integrations/getAppIntegrations': INTEGRATIONS,
-            'inboxes/getInboxes': [{ ...INBOXES[0], channel_id: 7 }],
-            'inboxes/getWhatsAppTemplates': () => META,
-            'whatsappTemplates/getTemplates': MODULO,
+      props: { modelValue: value },
+      global: {
+        mocks: {
+          $t: clave => clave,
+          $store: {
+            dispatch: vi.fn(),
+            getters: {
+              'integrations/getAppIntegrations': INTEGRATIONS,
+              'inboxes/getInboxes': [{ ...INBOXES[0], channel_id: 7 }],
+              'inboxes/getWhatsAppTemplates': () => META,
+              'whatsappTemplates/getTemplates': MODULO,
+            },
           },
         },
       },

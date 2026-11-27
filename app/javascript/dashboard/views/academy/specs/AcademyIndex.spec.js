@@ -108,19 +108,23 @@ const setupBoard = {
 const mount = async (data = board) => {
   AcademyAPI.get.mockResolvedValue({ data });
   const wrapper = shallowMount(AcademyIndex, {
-    mocks: {
-      $t: (key, params) => (params ? `${key} ${JSON.stringify(params)}` : key),
-      $route: { params: { accountId: 1 } },
-      $router: { push: vi.fn() },
-      $emitter: { emit: vi.fn() },
-    },
-    stubs: {
-      WootButton: {
-        template: '<button @click="$emit(\'click\')"><slot /></button>',
+    global: {
+      mocks: {
+        $t: (key, params) =>
+          params ? `${key} ${JSON.stringify(params)}` : key,
+        $route: { params: { accountId: 1 } },
+        $router: { push: vi.fn() },
+        $emitter: { emit: vi.fn() },
       },
-      FluentIcon: true,
-      WootModal: true,
-      WootConfirmModal: true,
+      stubs: {
+        WootButton: {
+          emits: ['click'],
+          template: '<button @click="$emit(\'click\')"><slot /></button>',
+        },
+        FluentIcon: true,
+        WootModal: true,
+        WootConfirmModal: true,
+      },
     },
   });
   await flushPromises();
@@ -144,7 +148,7 @@ describe('AcademyIndex', () => {
     const wrapper = await mount();
     const button = wrapper
       .findAll('button')
-      .wrappers.find(b => b.text() === 'ACADEMY.CHECK');
+      .find(b => b.text() === 'ACADEMY.CHECK');
     await button.trigger('click');
     await flushPromises();
     expect(AcademyAPI.check).toHaveBeenCalledWith(
@@ -158,7 +162,7 @@ describe('AcademyIndex', () => {
     const wrapper = await mount();
     const button = wrapper
       .findAll('button')
-      .wrappers.find(b => b.text() === 'ACADEMY.DO_IT');
+      .find(b => b.text() === 'ACADEMY.DO_IT');
     await button.trigger('click');
     await flushPromises();
     expect(AcademyAPI.start).toHaveBeenCalledWith(
@@ -174,7 +178,7 @@ describe('AcademyIndex', () => {
     const wrapper = await mount(setupBoard);
     expect(wrapper.text()).toContain('ACADEMY.LEVEL.required');
     expect(wrapper.text()).not.toContain('ACADEMY.PRACTICE.TITLE');
-    const buttons = wrapper.findAll('button').wrappers;
+    const buttons = wrapper.findAll('button');
     await buttons.find(b => b.text() === 'Así me sirven').trigger('click');
     await flushPromises();
     expect(AcademyAPI.confirm).toHaveBeenCalledWith('cuenta', 'etapas', false);

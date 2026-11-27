@@ -34,7 +34,7 @@ describe('useEmitter', () => {
   });
 
   it('should remove the event listener when the component is unmounted', () => {
-    wrapper.destroy();
+    wrapper.unmount();
     expect(emitter.off).toHaveBeenCalledWith(eventName, callback);
   });
 

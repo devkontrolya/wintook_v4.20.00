@@ -28,15 +28,18 @@ const estructura = () => ({
 
 const montar = (props = {}) =>
   shallowMount(AgentDiagram, {
-    propsData: { structure: estructura(), ...props },
-    mocks: {
-      $t: (clave, args) => (args ? `${clave} ${JSON.stringify(args)}` : clave),
+    props: { structure: estructura(), ...props },
+    global: {
+      mocks: {
+        $t: (clave, args) =>
+          args ? `${clave} ${JSON.stringify(args)}` : clave,
+      },
+      stubs: ['woot-button'],
     },
-    stubs: ['woot-button'],
   });
 
 const nodo = (wrapper, texto) =>
-  wrapper.findAll('g').wrappers.find(g => g.text().includes(texto));
+  wrapper.findAll('g').find(g => g.text().includes(texto));
 
 describe('AgentDiagram', () => {
   it('dibuja un cuadro por nodo y una curva por arista', () => {
@@ -105,14 +108,17 @@ describe('AgentDiagram', () => {
 
   it('quitar la prueba avisa a la pantalla', async () => {
     const wrapper = shallowMount(AgentDiagram, {
-      propsData: {
+      props: {
         structure: estructura(),
         test: { mode: 'dry', result: { routes: {} } },
       },
-      mocks: { $t: clave => clave },
-      stubs: {
-        'woot-button': {
-          template: '<button @click="$emit(\'click\')"><slot /></button>',
+      global: {
+        mocks: { $t: clave => clave },
+        stubs: {
+          'woot-button': {
+            emits: ['click'],
+            template: '<button @click="$emit(\'click\')"><slot /></button>',
+          },
         },
       },
     });
@@ -144,15 +150,18 @@ describe('AgentDiagram', () => {
   // F5
   it('exporta el dibujo con el nombre del agente', async () => {
     const wrapper = shallowMount(AgentDiagram, {
-      propsData: { structure: estructura(), exportName: 'diagrama-ventas' },
-      mocks: { $t: clave => clave },
-      stubs: {
-        'woot-button': {
-          template: '<button @click="$emit(\'click\')"><slot /></button>',
+      props: { structure: estructura(), exportName: 'diagrama-ventas' },
+      global: {
+        mocks: { $t: clave => clave },
+        stubs: {
+          'woot-button': {
+            emits: ['click'],
+            template: '<button @click="$emit(\'click\')"><slot /></button>',
+          },
         },
       },
     });
-    const botones = wrapper.findAll('button').wrappers;
+    const botones = wrapper.findAll('button');
     await botones.find(b => b.text().includes('EXPORT_SVG')).trigger('click');
     await botones.find(b => b.text().includes('EXPORT_PNG')).trigger('click');
 

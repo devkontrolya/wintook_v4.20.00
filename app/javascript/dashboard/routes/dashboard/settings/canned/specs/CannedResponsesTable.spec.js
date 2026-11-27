@@ -43,14 +43,18 @@ const respuesta = (records, meta = {}) => ({
 
 const montar = async () => {
   const wrapper = shallowMount(CannedResponsesTable, {
-    mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
-    stubs: [
-      'woot-button',
-      'woot-loading-state',
-      'woot-delete-modal',
-      'fluent-icon',
-    ],
-    directives: { tooltip: {} },
+    global: {
+      mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
+      stubs: [
+        'woot-button',
+        'woot-loading-state',
+        'woot-delete-modal',
+        'fluent-icon',
+      ],
+      directives: { tooltip: {} },
+      // Como VTU 1: los stubs pintan su slot (el texto de los botones).
+      renderStubDefaultSlot: true,
+    },
   });
   await flushPromises();
   return wrapper;
@@ -101,7 +105,7 @@ describe('CannedResponsesTable', () => {
     );
 
     wrapper.vm.goTo(2);
-    wrapper.setData({ state: 'not_ready' });
+    await wrapper.setData({ state: 'not_ready' });
     await flushPromises();
     expect(CannedResponseAPI.list).toHaveBeenLastCalledWith(
       expect.objectContaining({ state: 'not_ready', page: 1 })
@@ -121,7 +125,9 @@ describe('CannedResponsesTable', () => {
     expect(wrapper.vm.records[1].embedding_state).toBe('pending');
     expect(wrapper.vm.selected).toEqual([]);
 
-    wrapper.setData({ selected: Array.from({ length: 21 }, (_, i) => i) });
+    await wrapper.setData({
+      selected: Array.from({ length: 21 }, (_, i) => i),
+    });
     expect(wrapper.vm.tooManyToVectorize).toBe(true);
     await wrapper.vm.vectorizeSelected();
     expect(CannedResponseAPI.vectorizeMany).toHaveBeenCalledTimes(1);
@@ -147,14 +153,14 @@ describe('CannedResponsesTable', () => {
     const wrapper = await montar();
     expect(wrapper.vm.kinds).toEqual(['general', 'ficha', 'objecion']);
 
-    wrapper.setData({ category: 'objecion' });
+    await wrapper.setData({ category: 'objecion' });
     await flushPromises();
     expect(CannedResponseAPI.list).toHaveBeenLastCalledWith(
       expect.objectContaining({ kind: 'objecion', page: 1 })
     );
 
     wrapper.vm.toggle(1);
-    wrapper.setData({ bulkCategory: 'ficha' });
+    await wrapper.setData({ bulkCategory: 'ficha' });
     await wrapper.vm.assignSelected();
     expect(CannedResponseAPI.assignKind).toHaveBeenCalledWith([1], 'ficha');
     expect(wrapper.vm.records[0].kind).toBe('ficha');
@@ -174,15 +180,16 @@ describe('CannedResponsesTable', () => {
     const quitar = () =>
       wrapper
         .findAll('woot-button-stub')
-        .wrappers.find(b => b.text().includes('TABLE.CLEAR_FILTERS'));
+        .find(b => b.text().includes('TABLE.CLEAR_FILTERS'));
 
     expect(quitar().exists()).toBe(true);
     expect(quitar().attributes('is-disabled')).toBe('true');
 
     await wrapper.setData({ query: 'patitas' });
-    expect(quitar().attributes('is-disabled')).toBeUndefined();
+    // Los stubs de VTU 2 pintan el booleano falso como "false" (VTU 1 lo omitía).
+    expect(quitar().attributes('is-disabled')).toBe('false');
 
-    wrapper.setData({ perPage: 50 });
+    await wrapper.setData({ perPage: 50 });
     await flushPromises();
     expect(CannedResponseAPI.list).toHaveBeenLastCalledWith(
       expect.objectContaining({ per_page: 50, page: 1 })

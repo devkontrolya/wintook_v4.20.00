@@ -1,4 +1,5 @@
 import { shallowMount } from '@vue/test-utils';
+import { defineComponent } from 'vue';
 import CampaignForm from '../CampaignForm.vue';
 import TrackingCampaignsAPI from 'dashboard/api/trackingCampaigns';
 import contactTrackingBulkAssignsAPI from 'dashboard/api/contactTrackingBulkAssigns';
@@ -19,25 +20,38 @@ vi.mock('dashboard/api/events', () => ({
 
 // proyecto@automatizacion_campanas — F4 (docs/automatizacion_campanas_plan.md §7.1)
 const mountForm = (props = {}, segments = []) =>
-  shallowMount(CampaignForm, {
-    propsData: props,
-    mocks: {
-      $t: key => key,
-      $store: {
-        getters: {
-          'trackingTemplates/getTemplates': [{ id: 3, name: 'Vendedor' }],
-          'labels/getLabels': [{ id: 1, title: 'demo' }],
-          'customViews/getCustomViewsByFilterType': () => segments,
-        },
-        dispatch: vi.fn(),
+  // test-utils 2 ya no admite la opción `computed` al montar: se
+  // sobrescriben extendiendo el componente.
+  shallowMount(
+    defineComponent({
+      // Mismo registro de hijos que el original (findComponent por nombre).
+      components: CampaignForm.components,
+      extends: CampaignForm,
+      computed: {
+        templates: () => [{ id: 3, name: 'Vendedor' }],
+        labels: () => [{ id: 1, title: 'demo' }],
       },
-    },
-    computed: {
-      templates: () => [{ id: 3, name: 'Vendedor' }],
-      labels: () => [{ id: 1, title: 'demo' }],
-    },
-    stubs: ['woot-button', 'AudiencePreview'],
-  });
+    }),
+    {
+      props,
+      global: {
+        mocks: {
+          $t: key => key,
+          $store: {
+            getters: {
+              'trackingTemplates/getTemplates': [{ id: 3, name: 'Vendedor' }],
+              'labels/getLabels': [{ id: 1, title: 'demo' }],
+              'customViews/getCustomViewsByFilterType': () => segments,
+            },
+            dispatch: vi.fn(),
+          },
+        },
+        stubs: ['woot-button', 'AudiencePreview'],
+        // test-utils 1 pintaba el slot por defecto de los stubs de shallowMount.
+        renderStubDefaultSlot: true,
+      },
+    }
+  );
 
 describe('CampaignForm con ventana', () => {
   beforeEach(() => vi.clearAllMocks());
@@ -196,14 +210,15 @@ describe('CampaignForm con ventana', () => {
 
   it('los selectores de segmento y etiqueta siempre se ven; solo se habilita el elegido', async () => {
     const wrapper = mountForm();
-    const [segment, label] = wrapper.findAll('select').wrappers.slice(1, 3);
+    const [segment, label] = wrapper.findAll('select').slice(1, 3);
 
+    // Vue 3 pinta los atributos booleanos vacíos (disabled="").
     expect(segment.attributes('disabled')).toBeUndefined();
-    expect(label.attributes('disabled')).toBe('disabled');
+    expect(label.attributes('disabled')).toBe('');
 
     await wrapper.setData({ audienceType: 'automation' });
-    expect(segment.attributes('disabled')).toBe('disabled');
-    expect(label.attributes('disabled')).toBe('disabled');
+    expect(segment.attributes('disabled')).toBe('');
+    expect(label.attributes('disabled')).toBe('');
   });
 });
 
@@ -365,7 +380,7 @@ describe('CampaignForm al modificar una Guardada', () => {
 
     const buttons = wrapper.findAll('woot-button-stub');
     expect(buttons.length).toBe(1);
-    expect(buttons.at(0).text()).toBe('BULK_TRACKING_ASSIGN.MODAL.SAVE');
+    expect(buttons[0].text()).toBe('BULK_TRACKING_ASSIGN.MODAL.SAVE');
 
     await wrapper.vm.onConfirm();
 

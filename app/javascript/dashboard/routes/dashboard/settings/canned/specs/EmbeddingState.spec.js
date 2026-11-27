@@ -3,11 +3,16 @@ import EmbeddingState from '../EmbeddingState.vue';
 
 const montar = item =>
   shallowMount(EmbeddingState, {
-    propsData: { item },
-    mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
-    stubs: {
-      'woot-button': {
-        template: '<button @click="$emit(\'click\')"><slot /></button>',
+    props: { item },
+    global: {
+      mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
+      stubs: {
+        // Como WootButton, declara `emits` (en Vue 3, sin él, el @click del
+        // padre también cae al <button> nativo y se dispara dos veces).
+        'woot-button': {
+          emits: ['click'],
+          template: '<button @click="$emit(\'click\')"><slot /></button>',
+        },
       },
     },
   });

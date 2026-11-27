@@ -3,8 +3,7 @@ import TemplateHeader from '../TemplateHeader.vue';
 import BubbleFile from '../File.vue';
 
 // feat/plantillas_whatsapp_mejoras F3 — el archivo del encabezado de una plantilla en la burbuja
-const montar = header =>
-  shallowMount(TemplateHeader, { propsData: { header } });
+const montar = header => shallowMount(TemplateHeader, { props: { header } });
 
 describe('TemplateHeader', () => {
   it('pinta la imagen con liga para abrirla', () => {
@@ -37,7 +36,8 @@ describe('TemplateHeader', () => {
 
     expect(wrapper.find('video').attributes()).toMatchObject({
       src: 'https://cdn.mx/v.mp4',
-      controls: 'controls',
+      // Vue 3 pinta los atributos booleanos vacíos (controls="").
+      controls: '',
     });
   });
 
@@ -57,18 +57,20 @@ describe('TemplateHeader', () => {
 
 describe('BubbleFile', () => {
   const opciones = {
-    mocks: { $t: clave => clave },
-    stubs: ['fluent-icon'],
+    global: {
+      mocks: { $t: clave => clave },
+      stubs: ['fluent-icon'],
+    },
   };
 
   it('con nombre muestra el nombre; sin él, el de la liga', () => {
     const conNombre = mount(BubbleFile, {
       ...opciones,
-      propsData: { url: 'https://cdn.mx/x123.pdf', name: 'Factura A1.pdf' },
+      props: { url: 'https://cdn.mx/x123.pdf', name: 'Factura A1.pdf' },
     });
     const sinNombre = mount(BubbleFile, {
       ...opciones,
-      propsData: { url: 'https://cdn.mx/x123.pdf' },
+      props: { url: 'https://cdn.mx/x123.pdf' },
     });
 
     expect(conNombre.text()).toContain('Factura A1.pdf');

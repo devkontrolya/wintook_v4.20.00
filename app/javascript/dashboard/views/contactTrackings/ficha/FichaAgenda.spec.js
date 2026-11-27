@@ -31,8 +31,12 @@ describe('FichaAgenda', () => {
 
   const montar = (value = {}) =>
     shallowMount(FichaAgenda, {
-      propsData: { value, integrationIds: [3] },
-      mocks: { $t: (clave, args) => (args ? `${clave}:${args.count}` : clave) },
+      props: { modelValue: value, integrationIds: [3] },
+      global: {
+        mocks: {
+          $t: (clave, args) => (args ? `${clave}:${args.count}` : clave),
+        },
+      },
     });
 
   it('muestra solo las agendas marcadas y elige en qué calendario aparta', async () => {
@@ -40,7 +44,7 @@ describe('FichaAgenda', () => {
     await esperar();
     expect(wrapper.vm.selected.map(i => i.id)).toEqual([3]);
     wrapper.vm.toggleCalendar(wrapper.vm.selected[0], { id: 'citas@group' });
-    expect(wrapper.emitted('input')[0][0]).toEqual({
+    expect(wrapper.emitted('update:modelValue')[0][0]).toEqual({
       booking_calendar_ids: { 3: ['citas@group'] },
     });
   });
@@ -54,7 +58,7 @@ describe('FichaAgenda', () => {
       'TRACKING_TEMPLATES.FICHA.HOURS:2'
     );
     wrapper.vm.set('calendar_event_duration', 60);
-    expect(wrapper.emitted('input')[0][0]).toEqual({
+    expect(wrapper.emitted('update:modelValue')[0][0]).toEqual({
       calendar_event_duration: 60,
     });
   });

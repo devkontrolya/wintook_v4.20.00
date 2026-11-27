@@ -3,9 +3,12 @@ import VoiceCall from '../VoiceCall.vue';
 
 const montar = data =>
   shallowMount(VoiceCall, {
-    propsData: { data },
-    mocks: {
-      $t: (clave, args) => (args ? `${clave}:${JSON.stringify(args)}` : clave),
+    props: { data },
+    global: {
+      mocks: {
+        $t: (clave, args) =>
+          args ? `${clave}:${JSON.stringify(args)}` : clave,
+      },
     },
   });
 

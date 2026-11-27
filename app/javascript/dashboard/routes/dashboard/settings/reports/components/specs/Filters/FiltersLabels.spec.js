@@ -1,9 +1,6 @@
-import { shallowMount, createLocalVue } from '@vue/test-utils';
-import Vuex from 'vuex';
+import { shallowMount } from '@vue/test-utils';
+import { createStore } from 'vuex';
 import ReportsFiltersLabels from '../../Filters/Labels.vue';
-
-const localVue = createLocalVue();
-localVue.use(Vuex);
 
 const mountParams = {
   mocks: {
@@ -11,6 +8,10 @@ const mountParams = {
   },
   stubs: ['multiselect'],
 };
+
+const mountOptions = (plugins = []) => ({
+  global: { plugins, ...mountParams },
+});
 
 describe('ReportsFiltersLabels.vue', () => {
   let store;
@@ -30,7 +31,7 @@ describe('ReportsFiltersLabels.vue', () => {
       },
     };
 
-    store = new Vuex.Store({
+    store = createStore({
       modules: {
         labels: labelsModule,
       },
@@ -38,23 +39,15 @@ describe('ReportsFiltersLabels.vue', () => {
   });
 
   it('dispatches "labels/get" action when component is mounted', () => {
-    shallowMount(ReportsFiltersLabels, {
-      store,
-      localVue,
-      ...mountParams,
-    });
+    shallowMount(ReportsFiltersLabels, mountOptions([store]));
     expect(labelsModule.actions.get).toHaveBeenCalled();
   });
 
-  it('emits "labels-filter-selection" event when handleInput is called', () => {
-    const wrapper = shallowMount(ReportsFiltersLabels, {
-      store,
-      localVue,
-      ...mountParams,
-    });
+  it('emits "labels-filter-selection" event when handleInput is called', async () => {
+    const wrapper = shallowMount(ReportsFiltersLabels, mountOptions([store]));
 
     const selectedLabel = { id: 1, title: 'Label 1', color: 'red' };
-    wrapper.setData({ selectedOption: selectedLabel });
+    await wrapper.setData({ selectedOption: selectedLabel });
 
     wrapper.vm.handleInput();
 

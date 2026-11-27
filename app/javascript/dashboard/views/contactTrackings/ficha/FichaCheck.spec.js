@@ -51,14 +51,16 @@ describe('FichaTest', () => {
 
   const montar = () =>
     shallowMount(FichaTest, {
-      propsData: {
+      props: {
         payload: { name: 'Ventas' },
         routes: [
           { name: 'precios', key: 'google_sheet:1', label: 'Precios' },
           { name: 'agendar', key: 'calendar:3', label: 'Agendar citas' },
         ],
       },
-      mocks,
+      global: {
+        mocks,
+      },
     });
 
   it('corre en segundo plano, muestra el avance y el resultado', async () => {
@@ -101,8 +103,10 @@ describe('FichaTest en un agente que ya existe', () => {
   it('prueba su Entrenamiento y toma las rutas del resultado', async () => {
     FichaAPI.testExisting.mockResolvedValue({ data: { turn_id: 'x' } });
     const wrapper = shallowMount(FichaTest, {
-      propsData: { templateId: 7 },
-      mocks,
+      props: { templateId: 7 },
+      global: {
+        mocks,
+      },
     });
     await wrapper.vm.run();
     expect(FichaAPI.testExisting).toHaveBeenCalledWith(7, expect.any(String));
@@ -134,8 +138,10 @@ describe('FichaReadiness', () => {
 
   it('cuenta lo que está listo y arma los enlaces a Configuración', () => {
     const wrapper = shallowMount(FichaReadiness, {
-      propsData: { items: ITEMS },
-      mocks,
+      props: { items: ITEMS },
+      global: {
+        mocks,
+      },
     });
     expect(wrapper.vm.readyCount).toBe(1);
     expect(wrapper.vm.link(ITEMS[2])).toBe(
@@ -146,16 +152,20 @@ describe('FichaReadiness', () => {
 
   it('al crear, activar es una casilla; en uno que existe, un botón', async () => {
     const nuevo = shallowMount(FichaReadiness, {
-      propsData: { items: ITEMS, isNew: true, canActivate: true },
-      mocks,
+      props: { items: ITEMS, isNew: true, canActivate: true },
+      global: {
+        mocks,
+      },
     });
     const casilla = nuevo.find('[data-key="assignment"] input');
     await casilla.setChecked(true);
     expect(nuevo.emitted('update:activateOnCreate')[0]).toEqual([true]);
 
     const existe = shallowMount(FichaReadiness, {
-      propsData: { items: ITEMS, canActivate: true },
-      mocks,
+      props: { items: ITEMS, canActivate: true },
+      global: {
+        mocks,
+      },
     });
     expect(existe.find('[data-key="assignment"] input').exists()).toBe(false);
   });

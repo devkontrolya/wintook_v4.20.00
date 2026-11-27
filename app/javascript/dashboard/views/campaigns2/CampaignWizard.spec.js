@@ -84,7 +84,7 @@ const flush = () =>
 
 describe('CampaignWizard', () => {
   it('«Cómo atiende» viene lleno con lo de la última campaña y va al guardar; arma la audiencia por etiqueta', async () => {
-    const w = mount(CampaignWizard, { mocks, stubs });
+    const w = mount(CampaignWizard, { global: { mocks, stubs } });
     await flush();
     expect(w.vm.form.attend).toMatchObject({
       display_name: 'Ana',
@@ -102,7 +102,7 @@ describe('CampaignWizard', () => {
   });
 
   it('WhatsApp: el primer mensaje de «Probar» es la plantilla del primer toque', async () => {
-    const w = mount(CampaignWizard, { mocks, stubs });
+    const w = mount(CampaignWizard, { global: { mocks, stubs } });
     await flush();
     w.vm.form.inbox_id = 3;
     w.vm.setTemplate(1, 'promo');
@@ -110,7 +110,7 @@ describe('CampaignWizard', () => {
   });
 
   it('más toques agregan su correo; los bloques salen como markdown', async () => {
-    const w = mount(CampaignWizard, { mocks, stubs });
+    const w = mount(CampaignWizard, { global: { mocks, stubs } });
     await flush();
     w.vm.form.touches.attempts = 3;
     await w.vm.$nextTick();
@@ -129,8 +129,13 @@ describe('CampaignWizard › Editar', () => {
   it('editando, «Guardar» modifica esa campaña aunque no haya cargado su número todavía', async () => {
     const API = (await import('dashboard/api/motor2Campaigns')).default;
     const w = mount(CampaignWizard, {
-      mocks: { ...mocks, $route: { params: { campaignId: '15' }, query: {} } },
-      stubs,
+      global: {
+        mocks: {
+          ...mocks,
+          $route: { params: { campaignId: '15' }, query: {} },
+        },
+        stubs,
+      },
     });
     await flush();
     // No se pudo cargar: no guarda (crearía otra campaña).
@@ -144,7 +149,7 @@ describe('CampaignWizard › Editar', () => {
 
 describe('CampaignWizard › Revisar', () => {
   it('«Más tarde» sin fecha futura o fin antes del inicio no deja lanzar; el resumen dice el ritmo y el tope', async () => {
-    const w = mount(CampaignWizard, { mocks, stubs });
+    const w = mount(CampaignWizard, { global: { mocks, stubs } });
     await flush();
     w.vm.form.start = 'later';
     expect(w.vm.scheduleProblem).toContain('WHEN.NEEDS_FUTURE');
@@ -159,7 +164,7 @@ describe('CampaignWizard › Revisar', () => {
   });
 
   it('en una encuesta no hay relevo «al agente»: queda a una persona', async () => {
-    const w = mount(CampaignWizard, { mocks, stubs });
+    const w = mount(CampaignWizard, { global: { mocks, stubs } });
     await flush();
     w.vm.form.brief.relay = 'agent';
     w.vm.form.brief.kind = 'survey';
@@ -171,8 +176,10 @@ describe('CampaignWizard › Revisar', () => {
 describe('CampaignResults', () => {
   it('el embudo con % sobre lo enviado (WhatsApp: leídos)', async () => {
     const w = mount(CampaignResults, {
-      mocks: { ...mocks, $route: { params: { campaignId: '9' } } },
-      stubs,
+      global: {
+        mocks: { ...mocks, $route: { params: { campaignId: '9' } } },
+        stubs,
+      },
     });
     await flush();
     const read = w.vm.steps.find(s => s.key === 'read');

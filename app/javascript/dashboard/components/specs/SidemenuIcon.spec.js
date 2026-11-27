@@ -3,8 +3,12 @@ import SidemenuIcon from '../SidemenuIcon.vue';
 
 describe('SidemenuIcon', () => {
   test('matches snapshot', () => {
+    const WootButton = { template: '<button><slot /></button>' };
     const wrapper = shallowMount(SidemenuIcon, {
-      stubs: { WootButton: { template: '<button><slot /></button>' } },
+      global: {
+        components: { WootButton },
+        stubs: { WootButton },
+      },
     });
     expect(wrapper.vm).toBeTruthy();
     expect(wrapper.element).toMatchSnapshot();

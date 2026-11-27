@@ -3,9 +3,11 @@ import ConstantsModal from './ConstantsModal.vue';
 
 const montar = props =>
   shallowMount(ConstantsModal, {
-    propsData: { show: false, ...props },
-    mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
-    stubs: ['woot-modal', 'woot-button', 'CopyChip'],
+    props: { show: false, ...props },
+    global: {
+      mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
+      stubs: ['woot-modal', 'woot-button', 'CopyChip'],
+    },
   });
 
 const abrir = async props => {

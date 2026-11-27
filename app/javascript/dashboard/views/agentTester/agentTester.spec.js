@@ -38,12 +38,14 @@ vi.mock('dashboard/composables', () => ({ useAlert: vi.fn() }));
 
 const mountChat = (props = {}) =>
   shallowMount(TesterChat, {
-    propsData: { agents: [{ id: 3, name: 'Becas', engine: '1' }], ...props },
-    mocks: {
-      $t: (k, a) => (a ? `${k} ${JSON.stringify(a)}` : k),
-      $router: { resolve: () => ({ href: '#' }) },
+    props: { agents: [{ id: 3, name: 'Becas', engine: '1' }], ...props },
+    global: {
+      mocks: {
+        $t: (k, a) => (a ? `${k} ${JSON.stringify(a)}` : k),
+        $router: { resolve: () => ({ href: '#' }) },
+      },
+      stubs: { WootButton: true },
     },
-    stubs: { WootButton: true },
   });
 
 describe('TesterChat', () => {
@@ -152,12 +154,14 @@ describe('TesterChat de quien prueba', () => {
 describe('TesterReview', () => {
   const mountReview = () =>
     shallowMount(TesterReview, {
-      propsData: { agents: [{ id: 3, name: 'Becas' }] },
-      mocks: {
-        $t: (k, a) => (a ? `${k} ${JSON.stringify(a)}` : k),
-        $router: { resolve: () => ({ href: '#' }) },
+      props: { agents: [{ id: 3, name: 'Becas' }] },
+      global: {
+        mocks: {
+          $t: (k, a) => (a ? `${k} ${JSON.stringify(a)}` : k),
+          $router: { resolve: () => ({ href: '#' }) },
+        },
+        stubs: { WootButton: true },
       },
-      stubs: { WootButton: true },
     });
 
   it('carga lo pendiente, abre la plática y descarta o pide otro diagnóstico', async () => {
@@ -165,7 +169,17 @@ describe('TesterReview', () => {
       data: { conversations: [{ conversation_id: 9, open: 1, total: 1 }] },
     });
     AgentTesterAPI.reviewConversation.mockResolvedValue({
-      data: { messages: [{ id: 51, role: 'assistant', logs: [{ id: 4 }] }] },
+      // Con `diagnosis`: la plantilla lee `log.diagnosis.text`. En Vue 2 el error de render se
+      // tragaba; en Vue 3 se lanza y rompe los montajes siguientes.
+      data: {
+        messages: [
+          {
+            id: 51,
+            role: 'assistant',
+            logs: [{ id: 4, diagnosis: { text: 'Diagnóstico' } }],
+          },
+        ],
+      },
     });
     AgentTesterAPI.dismiss.mockResolvedValue({ data: {} });
     AgentTesterAPI.rediagnose.mockResolvedValue({ data: {} });
@@ -243,12 +257,14 @@ describe('TesterChat con la búsqueda nueva', () => {
 describe('TesterBatches con la búsqueda nueva', () => {
   const mountBatches = () =>
     shallowMount(TesterBatches, {
-      propsData: {
+      props: {
         agents: [{ id: 3, name: 'Becas', engine: '1' }],
         batches: [{ id: 5, name: 'Lote', template_id: 3, cases: [{ id: 1 }] }],
       },
-      mocks: { $t: (k, a) => (a ? `${k} ${JSON.stringify(a)}` : k) },
-      stubs: { WootButton: true },
+      global: {
+        mocks: { $t: (k, a) => (a ? `${k} ${JSON.stringify(a)}` : k) },
+        stubs: { WootButton: true },
+      },
     });
 
   it('corre con la búsqueda elegida y compara las dos', async () => {

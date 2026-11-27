@@ -46,9 +46,11 @@ const RESULTADO = {
 
 const montar = async () => {
   const wrapper = shallowMount(SourceProbePanel, {
-    propsData: { draft: '@ruta(x: y): @buscar_predefinidas(PATITAS)' },
-    mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
-    stubs: { 'woot-button': true },
+    props: { draft: '@ruta(x: y): @buscar_predefinidas(PATITAS)' },
+    global: {
+      mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
+      stubs: { 'woot-button': true },
+    },
   });
   await wrapper.setProps({ active: true });
   await flushPromises();

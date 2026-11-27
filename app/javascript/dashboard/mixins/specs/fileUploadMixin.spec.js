@@ -1,4 +1,5 @@
-import Vue from 'vue';
+import { defineComponent } from 'vue';
+import { shallowMount } from '@vue/test-utils';
 import { useAlert } from 'dashboard/composables';
 import fileUploadMixin from 'dashboard/mixins/fileUploadMixin';
 
@@ -20,7 +21,15 @@ describe('FileUploadMixin', () => {
   let vm;
 
   beforeEach(() => {
-    vm = new Vue(fileUploadMixin);
+    // Vue 3: en vez de new Vue(mixin) se monta un componente con el mixin.
+    vm = shallowMount(
+      defineComponent({
+        mixins: [fileUploadMixin],
+        render() {
+          return null;
+        },
+      })
+    ).vm;
     vm.isATwilioSMSChannel = false;
     vm.globalConfig = {
       directUploadsEnabled: true,

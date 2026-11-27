@@ -8,24 +8,27 @@ vi.mock('./engineCatalogMarkdown', () => ({
 
 const montar = props =>
   shallowMount(ExportMenu, {
-    propsData: props,
-    mocks: {
-      $t: c => c,
-      $i18n: { locale: 'es' },
-      $store: {
-        getters: {
-          getCurrentAccountId: 2,
-          'accounts/getAccount': () => ({ name: 'Kontrolya' }),
+    props: props,
+    global: {
+      mocks: {
+        $t: c => c,
+        $i18n: { locale: 'es' },
+        $store: {
+          getters: {
+            getCurrentAccountId: 2,
+            'accounts/getAccount': () => ({ name: 'Kontrolya' }),
+          },
         },
       },
-    },
-    directives: { onClickaway: {} },
-    stubs: {
-      'woot-button': {
-        template: '<button @click="$emit(\'click\')"><slot /></button>',
+      directives: { onClickaway: {} },
+      stubs: {
+        'woot-button': {
+          emits: ['click'],
+          template: '<button @click="$emit(\'click\')"><slot /></button>',
+        },
+        WootDropdownMenu: { template: '<div><slot /></div>' },
+        WootDropdownItem: { template: '<div><slot /></div>' },
       },
-      WootDropdownMenu: { template: '<div><slot /></div>' },
-      WootDropdownItem: { template: '<div><slot /></div>' },
     },
   });
 
@@ -38,7 +41,7 @@ describe('ExportMenu', () => {
     const wrapper = montar({ catalog: [{ key: 'hoja' }], hasAgent: true });
     await abrir(wrapper);
 
-    const opciones = wrapper.findAll('button').wrappers.slice(1);
+    const opciones = wrapper.findAll('button').slice(1);
     expect(opciones.map(b => b.text())).toEqual([
       'TRACKING_ASSISTANT_VIEW.EXPORT_INSTRUCTIONS',
       'TRACKING_ASSISTANT_VIEW.EXPORT_RESOURCES',
@@ -51,7 +54,7 @@ describe('ExportMenu', () => {
     const wrapper = montar({ catalog: [{ key: 'hoja' }] });
     await abrir(wrapper);
 
-    const opciones = wrapper.findAll('button').wrappers.slice(1);
+    const opciones = wrapper.findAll('button').slice(1);
     expect(opciones).toHaveLength(1);
     await opciones[0].trigger('click');
     expect(downloadEngineCatalog).toHaveBeenCalledWith(

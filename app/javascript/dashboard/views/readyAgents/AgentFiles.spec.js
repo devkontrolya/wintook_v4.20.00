@@ -2,11 +2,13 @@
 import { shallowMount } from '@vue/test-utils';
 import AgentFiles, { fileProblem, blankRule } from './AgentFiles.vue';
 
-const mountFiles = props =>
+const mountFiles = ({ value = {}, ...props } = {}) =>
   shallowMount(AgentFiles, {
-    propsData: { value: {}, ...props },
-    mocks: { $t: (x, p) => (p ? `${x} ${JSON.stringify(p)}` : x) },
-    stubs: { FluentIcon: true },
+    props: { modelValue: value, ...props },
+    global: {
+      mocks: { $t: (x, p) => (p ? `${x} ${JSON.stringify(p)}` : x) },
+      stubs: { FluentIcon: true },
+    },
   });
 
 describe('AgentFiles', () => {
@@ -34,13 +36,17 @@ describe('AgentFiles', () => {
       value: { instructivo: blankRule() },
     });
     wrapper.vm.setRule('instructivo', 'about', 'Pasos para entrar');
-    expect(wrapper.emitted('input')[0][0].instructivo.about).toBe(
+    expect(wrapper.emitted('update:modelValue')[0][0].instructivo.about).toBe(
       'Pasos para entrar'
     );
     wrapper.vm.toggle('instructivo', 'tickets');
-    expect(wrapper.emitted('input')[1][0].instructivo.tickets).toEqual(['*']);
+    expect(
+      wrapper.emitted('update:modelValue')[1][0].instructivo.tickets
+    ).toEqual(['*']);
     wrapper.vm.toggleTouch('instructivo', 2);
-    expect(wrapper.emitted('input')[2][0].instructivo.attempts).toEqual([2]);
+    expect(
+      wrapper.emitted('update:modelValue')[2][0].instructivo.attempts
+    ).toEqual([2]);
   });
 
   it('solo deja lo que WhatsApp acepta', () => {

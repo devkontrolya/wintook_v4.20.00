@@ -3,18 +3,21 @@ import CampaignSettingsMenu from '../CampaignSettingsMenu.vue';
 
 const montar = () =>
   shallowMount(CampaignSettingsMenu, {
-    propsData: {
+    props: {
       handoffSummary: 'Solo con el botón «Entregar» · Sin plazo',
       scoringSummary: 'Sin reglas de Perfil: solo cuenta el Interés',
     },
-    mocks: { $t: key => key },
-    directives: { onClickaway: {} },
-    stubs: {
-      'woot-button': {
-        template:
-          '<button class="toggle" @click="$emit(\'click\')"><slot /></button>',
+    global: {
+      mocks: { $t: key => key },
+      directives: { onClickaway: {} },
+      stubs: {
+        'woot-button': {
+          emits: ['click'],
+          template:
+            '<button class="toggle" @click="$emit(\'click\')"><slot /></button>',
+        },
+        'fluent-icon': true,
       },
-      'fluent-icon': true,
     },
   });
 

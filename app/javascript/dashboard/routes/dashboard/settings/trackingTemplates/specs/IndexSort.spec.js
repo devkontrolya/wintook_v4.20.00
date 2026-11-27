@@ -25,23 +25,25 @@ const esperar = () =>
 
 const montar = () =>
   shallowMount(Index, {
-    mocks: {
-      $t: clave => clave,
-      $route: { query: {} },
-      $router: { push: vi.fn() },
-      $store: {
-        dispatch: vi.fn().mockResolvedValue(),
-        getters: {
-          'trackingTemplates/getUIFlags': {},
-          'trackingTemplates/getTemplates': TEMPLATES,
-          'trackingTemplates/getAllInboxIds': [],
-          'inboxes/getInboxes': [{ id: 9 }],
-          getCurrentUser: {},
-          getCurrentRole: 'administrator',
+    global: {
+      mocks: {
+        $t: clave => clave,
+        $route: { query: {} },
+        $router: { push: vi.fn() },
+        $store: {
+          dispatch: vi.fn().mockResolvedValue(),
+          getters: {
+            'trackingTemplates/getUIFlags': {},
+            'trackingTemplates/getTemplates': TEMPLATES,
+            'trackingTemplates/getAllInboxIds': [],
+            'inboxes/getInboxes': [{ id: 9 }],
+            getCurrentUser: {},
+            getCurrentRole: 'administrator',
+          },
         },
       },
+      stubs: ['woot-button', 'woot-tabs', 'woot-tabs-item', 'woot-label'],
     },
-    stubs: ['woot-button', 'woot-tabs', 'woot-tabs-item', 'woot-label'],
   });
 
 describe('Agentes IA — orden de la tabla', () => {

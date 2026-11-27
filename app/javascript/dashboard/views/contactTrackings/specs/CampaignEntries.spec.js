@@ -16,9 +16,11 @@ const t = (key, args) => (args ? `${key} ${JSON.stringify(args)}` : key);
 
 const mountTab = () =>
   shallowMount(CampaignEntries, {
-    propsData: { campaignId: 5 },
-    mocks: { $t: t },
-    stubs: ['TableFooter'],
+    props: { campaignId: 5 },
+    global: {
+      mocks: { $t: t },
+      stubs: ['TableFooter'],
+    },
   });
 
 describe('CampaignEntries', () => {

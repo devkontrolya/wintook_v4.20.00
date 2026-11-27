@@ -1,3 +1,4 @@
+import { h } from 'vue';
 import { shallowMount } from '@vue/test-utils';
 import TrackingTemplatesAPI from 'dashboard/api/trackingTemplates';
 import trainingSectionsMixin from './trainingSectionsMixin';
@@ -14,7 +15,7 @@ const Pantalla = {
     trainingView: 'sections',
     validation: null,
   }),
-  render: h => h('div'),
+  render: () => h('div'),
 };
 
 const conCierre =

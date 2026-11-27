@@ -35,17 +35,19 @@ const plantillas = [
 
 const montar = provider =>
   shallowMount(TemplatesPicker, {
-    propsData: { inboxId: 1 },
-    mocks: {
-      $t: clave => clave,
-      $store: {
-        getters: {
-          'inboxes/getWhatsAppTemplates': () => plantillas,
-          'inboxes/getInbox': () => ({ id: 1, provider }),
+    props: { inboxId: 1 },
+    global: {
+      mocks: {
+        $t: clave => clave,
+        $store: {
+          getters: {
+            'inboxes/getWhatsAppTemplates': () => plantillas,
+            'inboxes/getInbox': () => ({ id: 1, provider }),
+          },
         },
       },
+      stubs: ['fluent-icon'],
     },
-    stubs: ['fluent-icon'],
   });
 
 describe('TemplatesPicker', () => {

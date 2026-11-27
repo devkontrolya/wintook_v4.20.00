@@ -1,10 +1,8 @@
-import { createLocalVue, shallowMount } from '@vue/test-utils';
+import { shallowMount } from '@vue/test-utils';
 import ReportMetricCard from '../ReportMetricCard.vue';
 
-import VTooltip from 'v-tooltip';
-
-const localVue = createLocalVue();
-localVue.use(VTooltip);
+// v-tooltip (Vue 2) se reemplazó por FloatingVue, registrado globalmente en
+// vitest.setup.js; su directiva marca el elemento con 'v-popper--has-tooltip'.
 
 describe('ReportMetricCard.vue', () => {
   it('renders props correctly', () => {
@@ -12,23 +10,22 @@ describe('ReportMetricCard.vue', () => {
     const value = '100';
     const infoText = 'Total number of responses';
     const wrapper = shallowMount(ReportMetricCard, {
-      propsData: { label, value, infoText },
-      localVue,
-      stubs: ['fluent-icon'],
+      props: { label, value, infoText },
+      global: { stubs: ['fluent-icon'] },
     });
 
     expect(wrapper.find({ ref: 'reportMetricLabel' }).text()).toMatch(label);
     expect(wrapper.find({ ref: 'reportMetricValue' }).text()).toMatch(value);
-    expect(wrapper.find({ ref: 'reportMetricInfo' }).classes()).toContain(
-      'has-tooltip'
-    );
+    // En VTU 2, find({ ref }) sobre un componente (stub) va con findComponent.
+    expect(
+      wrapper.findComponent({ ref: 'reportMetricInfo' }).classes()
+    ).toContain('v-popper--has-tooltip');
   });
 
   it('adds disabled class when disabled prop is true', () => {
     const wrapper = shallowMount(ReportMetricCard, {
-      propsData: { label: '', value: '', infoText: '', disabled: true },
-      localVue,
-      stubs: ['fluent-icon'],
+      props: { label: '', value: '', infoText: '', disabled: true },
+      global: { stubs: ['fluent-icon'] },
     });
 
     expect(wrapper.classes().join(' ')).toContain(
@@ -38,9 +35,8 @@ describe('ReportMetricCard.vue', () => {
 
   it('does not add disabled class when disabled prop is false', () => {
     const wrapper = shallowMount(ReportMetricCard, {
-      propsData: { label: '', value: '', infoText: '', disabled: false },
-      localVue,
-      stubs: ['fluent-icon'],
+      props: { label: '', value: '', infoText: '', disabled: false },
+      global: { stubs: ['fluent-icon'] },
     });
 
     expect(

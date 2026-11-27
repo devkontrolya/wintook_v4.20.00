@@ -1,9 +1,6 @@
-import { shallowMount, createLocalVue } from '@vue/test-utils';
-import Vuex from 'vuex';
+import { shallowMount } from '@vue/test-utils';
+import { createStore } from 'vuex';
 import CsatMetrics from '../CsatMetrics.vue';
-
-const localVue = createLocalVue();
-localVue.use(Vuex);
 
 const mountParams = {
   mocks: {
@@ -26,15 +23,13 @@ describe('CsatMetrics.vue', () => {
       'csat/getResponseRate': () => 90,
     };
 
-    store = new Vuex.Store({
+    store = createStore({
       getters,
     });
 
     wrapper = shallowMount(CsatMetrics, {
-      store,
-      localVue,
-      propsData: { filters },
-      ...mountParams,
+      props: { filters },
+      global: { plugins: [store], ...mountParams },
     });
   });
 

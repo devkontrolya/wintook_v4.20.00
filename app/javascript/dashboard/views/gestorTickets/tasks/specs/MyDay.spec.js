@@ -23,17 +23,19 @@ const agenda = [
 ];
 const mount = props =>
   shallowMount(MyDay, {
-    propsData: {
+    props: {
       rows,
       meta: { missed: [2], new_urgent: [2], agenda },
       ...props,
     },
-    mocks: {
-      $t: (key, args) => (args ? `${key}:${JSON.stringify(args)}` : key),
-      $emitter: { on: vi.fn(), off: vi.fn() },
-      $store: { getters: { getCurrentUserID: 7 } },
+    global: {
+      mocks: {
+        $t: (key, args) => (args ? `${key}:${JSON.stringify(args)}` : key),
+        $emitter: { on: vi.fn(), off: vi.fn() },
+        $store: { getters: { getCurrentUserID: 7 } },
+      },
+      stubs: { FluentIcon: true, WootButton: true },
     },
-    stubs: { FluentIcon: true, WootButton: true },
   });
 
 describe('MyDay', () => {
@@ -58,7 +60,7 @@ describe('MyDay', () => {
     expect(wrapper.vm.doneTodayFilters.user_id).toBe(9);
     wrapper
       .findAllComponents({ name: 'MyDayTaskRow' })
-      .wrappers.forEach(row => expect(row.props('readonly')).toBe(true));
+      .forEach(row => expect(row.props('readonly')).toBe(true));
   });
 
   it('completa una cita de hoy (no la de un caso cerrado)', () => {

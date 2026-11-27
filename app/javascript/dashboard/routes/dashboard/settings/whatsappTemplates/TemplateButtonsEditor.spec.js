@@ -4,9 +4,13 @@ import TemplateButtonsEditor from './TemplateButtonsEditor.vue';
 // feat/plantillas_whatsapp_mejoras F10.3 — la pestaña Botones del editor
 const montar = value =>
   shallowMount(TemplateButtonsEditor, {
-    propsData: { value },
-    mocks: { $t: clave => clave },
-    stubs: ['fluent-icon', 'woot-input', 'woot-button', 'Draggable'],
+    // v-model de Vue 3: la prop es modelValue y el evento update:modelValue
+    // (antes value / input).
+    props: { modelValue: value },
+    global: {
+      mocks: { $t: clave => clave },
+      stubs: ['fluent-icon', 'woot-input', 'woot-button', 'Draggable'],
+    },
   });
 
 describe('TemplateButtonsEditor', () => {
@@ -25,10 +29,9 @@ describe('TemplateButtonsEditor', () => {
 
     wrapper.vm.add('QUICK_REPLY');
 
-    expect(wrapper.emitted('input')[0][0].map(b => b.type)).toEqual([
-      'QUICK_REPLY',
-      'URL',
-    ]);
+    expect(wrapper.emitted('update:modelValue')[0][0].map(b => b.type)).toEqual(
+      ['QUICK_REPLY', 'URL']
+    );
   });
 
   it('no agrega más del tope de Meta y dice por qué', () => {
@@ -36,7 +39,7 @@ describe('TemplateButtonsEditor', () => {
 
     wrapper.vm.add('COPY_CODE');
 
-    expect(wrapper.emitted('input')).toBeUndefined();
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
     expect(wrapper.vm.blockerText('COPY_CODE')).toBe(
       'WHATSAPP_TEMPLATE_EDITOR.BUTTONS.LIMIT_TYPE'
     );

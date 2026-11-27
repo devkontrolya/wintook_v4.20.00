@@ -7,22 +7,29 @@ const montar = (
   etiquetas = [{ title: 'demo' }, { title: 'tracking' }]
 ) =>
   shallowMount(CannedResponseForm, {
-    propsData: {
+    props: {
       shortCode: 'COTIZACION',
       content: 'Cotización de equipo.',
       ...props,
     },
-    mocks: {
-      $t: (clave, args) => (args ? `${clave} ${JSON.stringify(args)}` : clave),
-      $store: { getters: { 'labels/getLabels': etiquetas }, dispatch: vi.fn() },
+    global: {
+      // VTU 2 ya no permite sobreescribir `computed` al montar: `labels` sale
+      // de mapGetters, que lee el getter del $store simulado.
+      mocks: {
+        $t: (clave, args) =>
+          args ? `${clave} ${JSON.stringify(args)}` : clave,
+        $store: {
+          getters: { 'labels/getLabels': etiquetas },
+          dispatch: vi.fn(),
+        },
+      },
+      stubs: [
+        'woot-tabs',
+        'woot-tabs-item',
+        'WootMessageEditor',
+        'WootSubmitButton',
+      ],
     },
-    computed: { labels: () => etiquetas },
-    stubs: [
-      'woot-tabs',
-      'woot-tabs-item',
-      'WootMessageEditor',
-      'WootSubmitButton',
-    ],
   });
 
 describe('CannedResponseForm', () => {

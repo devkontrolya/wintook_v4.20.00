@@ -4,12 +4,14 @@ import OrganizationForm from '../OrganizationForm.vue';
 
 const mountForm = props =>
   shallowMount(OrganizationForm, {
-    propsData: { show: true, ...props },
-    mocks: {
-      $t: x => x,
-      $store: { getters: { 'agents/getAgents': [] }, dispatch: vi.fn() },
+    props: { show: true, ...props },
+    global: {
+      mocks: {
+        $t: x => x,
+        $store: { getters: { 'agents/getAgents': [] }, dispatch: vi.fn() },
+      },
+      stubs: { WootModal: true, WootModalHeader: true, WootSubmitButton: true },
     },
-    stubs: { WootModal: true, WootModalHeader: true, WootSubmitButton: true },
   });
 
 describe('OrganizationForm', () => {

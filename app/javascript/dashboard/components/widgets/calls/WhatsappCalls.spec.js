@@ -24,12 +24,16 @@ const store = (getters = {}) => ({
 describe('Ventana de llamada', () => {
   const montar = getters =>
     shallowMount(WhatsappCallWidget, {
-      mocks: {
-        $t: clave => clave,
-        $store: store(getters),
-        $router: { push: vi.fn() },
+      global: {
+        mocks: {
+          $t: clave => clave,
+          $store: store(getters),
+          $router: { push: vi.fn() },
+        },
+        stubs: ['woot-button', 'Draggable', 'Thumbnail'],
+        // test-utils 1 pintaba el slot por defecto de los stubs de shallowMount.
+        renderStubDefaultSlot: true,
       },
-      stubs: ['woot-button', 'Draggable', 'Thumbnail'],
     });
 
   beforeEach(() => {
@@ -38,7 +42,8 @@ describe('Ventana de llamada', () => {
   });
 
   it('sin llamada no se muestra', () => {
-    expect(montar().html()).toBe('');
+    // Vue 3 deja el comentario del v-if en lugar de un nodo vacío.
+    expect(montar().html()).toBe('<!--v-if-->');
   });
 
   it('sonando: quién llama y la bandeja, con Contestar y Rechazar', () => {
@@ -119,9 +124,11 @@ describe('Ventana de llamada', () => {
 describe('Botón Llamar', () => {
   const montar = (getters, conversation = { id: 9, inbox_id: 3 }) =>
     shallowMount(WhatsappCallButton, {
-      propsData: { conversation },
-      mocks: { $t: clave => clave, $store: store(getters) },
-      stubs: ['woot-button'],
+      props: { conversation },
+      global: {
+        mocks: { $t: clave => clave, $store: store(getters) },
+        stubs: ['woot-button'],
+      },
     });
 
   it('aparece si la bandeja permite salientes', () => {

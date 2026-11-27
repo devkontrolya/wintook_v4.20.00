@@ -3,8 +3,10 @@ import LiveProbeResult from './LiveProbeResult.vue';
 
 const montar = result =>
   shallowMount(LiveProbeResult, {
-    propsData: { result },
-    mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
+    props: { result },
+    global: {
+      mocks: { $t: (c, a) => (a ? `${c} ${JSON.stringify(a)}` : c) },
+    },
   });
 
 describe('LiveProbeResult', () => {
@@ -25,9 +27,10 @@ describe('LiveProbeResult', () => {
 
     expect(texto).toContain('PROBE.FORUM_KEYWORD');
     expect(texto).toContain('"terms":"timbrar factura"');
-    expect(
-      wrapper.findAll('a').wrappers.map(a => a.attributes('href'))
-    ).toEqual(['https://f/t/1', 'https://f/t/2']);
+    expect(wrapper.findAll('a').map(a => a.attributes('href'))).toEqual([
+      'https://f/t/1',
+      'https://f/t/2',
+    ]);
     expect(texto).toContain('PROBE.USED');
     expect(texto).toContain('PROBE.REASON_OVER_LIMIT');
   });

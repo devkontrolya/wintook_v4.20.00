@@ -16,8 +16,10 @@ const esperar = () =>
 
 const montar = () =>
   shallowMount(CallSimulator, {
-    mocks: { $t: clave => clave },
-    stubs: ['woot-button', 'woot-label', 'BaseSettingsHeader'],
+    global: {
+      mocks: { $t: clave => clave },
+      stubs: ['woot-button', 'woot-label', 'BaseSettingsHeader'],
+    },
   });
 
 describe('Cliente simulado', () => {
@@ -27,7 +29,7 @@ describe('Cliente simulado', () => {
     await esperar();
     expect(wrapper.vm.disabled).toBe(true);
     expect(wrapper.vm.pollTimer).toBeNull();
-    wrapper.destroy();
+    wrapper.unmount();
   });
 
   it('toma la primera bandeja con llamadas', async () => {
@@ -37,7 +39,7 @@ describe('Cliente simulado', () => {
     const wrapper = montar();
     await esperar();
     expect(wrapper.vm.inboxId).toBe(7);
-    wrapper.destroy();
+    wrapper.unmount();
   });
 
   it('cuando el negocio llama, suena; cuando pide permiso, lo muestra', async () => {
@@ -55,7 +57,7 @@ describe('Cliente simulado', () => {
       text: '¿Te llamamos?',
     });
     expect(wrapper.vm.permission.wamid).toBe('w1');
-    wrapper.destroy();
+    wrapper.unmount();
   });
 
   it('un fin de otra llamada no corta la propia', async () => {
@@ -67,6 +69,6 @@ describe('Cliente simulado', () => {
 
     await wrapper.vm.handle({ type: 'ended', call_id: 'otra' });
     expect(wrapper.vm.state).toBe('in_call');
-    wrapper.destroy();
+    wrapper.unmount();
   });
 });

@@ -4,9 +4,15 @@ import VariablesModal from './VariablesModal.vue';
 // proyecto@crear_agente_conversando — F1 (docs/creacion_conversacional_agentes_plan.md §3)
 const montar = (props = {}) =>
   shallowMount(VariablesModal, {
-    propsData: { show: false, ...props },
-    mocks: { $t: c => c, $tc: c => c },
-    stubs: ['woot-modal', 'woot-button'],
+    props: { show: false, ...props },
+    global: {
+      mocks: { $t: c => c, $tc: c => c },
+      // test-utils 1 pintaba el slot de los stubs; aquí se pinta a mano.
+      stubs: {
+        'woot-modal': { template: '<div><slot /></div>' },
+        'woot-button': { template: '<button><slot /></button>' },
+      },
+    },
   });
 
 const abrir = async (props = {}) => {

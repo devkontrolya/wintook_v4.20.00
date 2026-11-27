@@ -56,46 +56,52 @@ const mocks = { $t: (clave, args) => (args ? `${clave}` : clave) };
 describe('FichaCards', () => {
   const montar = (value, extra = {}) =>
     shallowMount(FichaCards, {
-      propsData: { cards: CARDS, value, ...extra },
-      mocks,
-      directives: { tooltip: {} },
+      props: { cards: CARDS, modelValue: value, ...extra },
+      global: {
+        mocks,
+        directives: { tooltip: {} },
+      },
     });
 
   it('marca y desmarca un recurso sin modal con un clic', () => {
     const wrapper = montar([]);
     wrapper.vm.toggle(CARDS[1]);
-    expect(wrapper.emitted('input')[0][0]).toEqual([{ key: 'google_doc:2' }]);
+    expect(wrapper.emitted('update:modelValue')[0][0]).toEqual([
+      { key: 'google_doc:2' },
+    ]);
     const marcado = montar([{ key: 'google_doc:2' }]);
     marcado.vm.toggle(CARDS[1]);
-    expect(marcado.emitted('input')[0][0]).toEqual([]);
+    expect(marcado.emitted('update:modelValue')[0][0]).toEqual([]);
   });
 
   it('«Marcar las listas» solo agrega las que están listas; «Quitar todas» las quita', () => {
     const wrapper = montar([]);
     const fuentes = wrapper.vm.groups.find(g => g.id === 'sources');
     wrapper.vm.selectReady(fuentes);
-    expect(wrapper.emitted('input')[0][0].map(i => i.key)).toEqual([
+    expect(wrapper.emitted('update:modelValue')[0][0].map(i => i.key)).toEqual([
       'google_sheet:1',
       'canned_response',
     ]);
     const marcadas = montar([{ key: 'google_sheet:1' }, { key: 'calendar:3' }]);
     marcadas.vm.clearGroup(marcadas.vm.groups.find(g => g.id === 'sources'));
-    expect(marcadas.emitted('input')[0][0]).toEqual([{ key: 'calendar:3' }]);
+    expect(marcadas.emitted('update:modelValue')[0][0]).toEqual([
+      { key: 'calendar:3' },
+    ]);
   });
 
   it('elige grupos de predefinidas; sin grupos = todos; sin ninguno se desmarca', () => {
     const wrapper = montar([{ key: 'canned_response' }]);
     expect(wrapper.vm.isPartOn(CARDS[2], CARDS[2].parts[1])).toBe(true);
     wrapper.vm.togglePart(CARDS[2], CARDS[2].parts[1]);
-    expect(wrapper.emitted('input')[0][0]).toEqual([
+    expect(wrapper.emitted('update:modelValue')[0][0]).toEqual([
       { key: 'canned_response', parts: ['PATITAS'] },
     ]);
     const uno = montar([{ key: 'canned_response', parts: ['PATITAS'] }]);
     uno.vm.togglePart(CARDS[2], CARDS[2].parts[0]);
-    expect(uno.emitted('input')[0][0]).toEqual([]);
+    expect(uno.emitted('update:modelValue')[0][0]).toEqual([]);
     const nada = montar([]);
     nada.vm.togglePart(CARDS[2], CARDS[2].parts[1]);
-    expect(nada.emitted('input')[0][0]).toEqual([
+    expect(nada.emitted('update:modelValue')[0][0]).toEqual([
       { key: 'canned_response', parts: ['SSUSA'] },
     ]);
   });
@@ -104,11 +110,11 @@ describe('FichaCards', () => {
     const wrapper = montar([]);
     wrapper.vm.toggle(CARDS[0]);
     expect(wrapper.vm.modalKey).toBe('google_sheet:1');
-    expect(wrapper.emitted('input')).toBeUndefined();
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
     // Cancelar: no se marca nada.
     wrapper.vm.closeModal();
     expect(wrapper.vm.modalKey).toBeNull();
-    expect(wrapper.emitted('input')).toBeUndefined();
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
     // Aceptar: se marca con lo capturado.
     wrapper.vm.toggle(CARDS[0]);
     wrapper.vm.modalDraft = {
@@ -117,7 +123,7 @@ describe('FichaCards', () => {
       answer_with: ['Precio'],
     };
     wrapper.vm.confirmModal();
-    expect(wrapper.emitted('input')[0][0]).toEqual([
+    expect(wrapper.emitted('update:modelValue')[0][0]).toEqual([
       {
         key: 'google_sheet:1',
         sheet: {
@@ -135,9 +141,9 @@ describe('FichaCards', () => {
     marcada.vm.openModal(CARDS[0]);
     marcada.vm.modalDraft = { purpose: 'b' };
     marcada.vm.closeModal();
-    expect(marcada.emitted('input')).toBeUndefined();
+    expect(marcada.emitted('update:modelValue')).toBeUndefined();
     marcada.vm.toggle(CARDS[0]);
-    expect(marcada.emitted('input')[0][0]).toEqual([]);
+    expect(marcada.emitted('update:modelValue')[0][0]).toEqual([]);
   });
 
   it('un tipo de ticket se abre para sus motivos y se marca con Aceptar', () => {
@@ -148,12 +154,14 @@ describe('FichaCards', () => {
       status: 'ready',
     };
     const marcado = shallowMount(FichaCards, {
-      propsData: {
+      props: {
         cards: [tipo],
-        value: [{ key: 'case_type:7', ticket: { reasons: ['x'] } }],
+        modelValue: [{ key: 'case_type:7', ticket: { reasons: ['x'] } }],
       },
-      mocks,
-      directives: { tooltip: {} },
+      global: {
+        mocks,
+        directives: { tooltip: {} },
+      },
     });
     marcado.vm.openModal(tipo);
     expect(marcado.vm.modalDraft).toEqual({ reasons: ['x'] });
@@ -162,7 +170,7 @@ describe('FichaCards', () => {
       priority: 'alta',
     };
     marcado.vm.confirmModal();
-    expect(marcado.emitted('input')[0][0]).toEqual([
+    expect(marcado.emitted('update:modelValue')[0][0]).toEqual([
       {
         key: 'case_type:7',
         ticket: { reasons: ['tiene una urgencia'], priority: 'alta' },
@@ -205,22 +213,24 @@ describe('FichaWizard', () => {
 
   const montar = () =>
     shallowMount(FichaWizard, {
-      mocks: {
-        ...mocks,
-        $store: {
-          getters: {
-            'inboxes/getInboxes': [
-              { id: 5, name: 'Web', channel_type: 'Channel::WebWidget' },
-            ],
-            'integrations/getAppIntegrations': [
-              {
-                id: 'tracking_bot',
-                enabled: true,
-                hooks: [{ status: true, inbox: { id: 5, name: 'Web' } }],
-              },
-            ],
+      global: {
+        mocks: {
+          ...mocks,
+          $store: {
+            getters: {
+              'inboxes/getInboxes': [
+                { id: 5, name: 'Web', channel_type: 'Channel::WebWidget' },
+              ],
+              'integrations/getAppIntegrations': [
+                {
+                  id: 'tracking_bot',
+                  enabled: true,
+                  hooks: [{ status: true, inbox: { id: 5, name: 'Web' } }],
+                },
+              ],
+            },
+            dispatch: vi.fn(),
           },
-          dispatch: vi.fn(),
         },
       },
     });
@@ -389,17 +399,18 @@ describe('FichaFiles', () => {
     expect(nameFromFile('Catálogo 2026.pdf')).toBe('catalogo-2026');
     expect(uniqueName('catalogo', ['Catalogo'])).toBe('catalogo-2');
     const wrapper = shallowMount(FichaFiles, {
-      propsData: { value: [], existingNames: ['garantia'] },
-      mocks,
+      props: { modelValue: [], existingNames: ['garantia'] },
+      global: {
+        mocks,
+      },
     });
     wrapper.vm.add([
       { name: 'Garantía.pdf', size: 10 },
       { name: 'garantia.doc', size: 10 },
     ]);
-    expect(wrapper.emitted('input')[0][0].map(i => i.name)).toEqual([
-      'garantia-2',
-      'garantia-3',
-    ]);
+    expect(wrapper.emitted('update:modelValue')[0][0].map(i => i.name)).toEqual(
+      ['garantia-2', 'garantia-3']
+    );
   });
 });
 
@@ -425,7 +436,7 @@ describe('AgentFicha', () => {
   });
 
   const montar = () =>
-    shallowMount(AgentFicha, { propsData: { templateId: 7 }, mocks });
+    shallowMount(AgentFicha, { props: { templateId: 7 }, global: { mocks } });
 
   it('un archivo subido se marca y se guarda solo', async () => {
     const wrapper = montar();
@@ -458,7 +469,7 @@ describe('AgentFicha', () => {
     const wrapper = montar();
     await esperar();
     const showConfirmation = vi.fn().mockResolvedValueOnce(false);
-    wrapper.vm.$refs.activateDialog = { showConfirmation };
+    Object.assign(wrapper.vm.$refs.activateDialog, { showConfirmation });
     await wrapper.vm.activate();
     expect(FichaAPI.activate).not.toHaveBeenCalled();
     showConfirmation.mockResolvedValueOnce(true);

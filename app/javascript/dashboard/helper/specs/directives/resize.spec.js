@@ -35,7 +35,7 @@ describe('resize directive', () => {
   });
 
   it('should create ResizeObserver on bind', () => {
-    resize.bind(el, binding);
+    resize.beforeMount(el, binding);
 
     expect(ResizeObserver).toHaveBeenCalled();
     expect(observer.observe).toHaveBeenCalledWith(el);
@@ -47,7 +47,7 @@ describe('resize directive', () => {
       value: vi.fn(),
     };
 
-    resize.bind(el, binding);
+    resize.beforeMount(el, binding);
 
     const entries = [{ contentRect: { width: 100, height: 100 } }];
     const callback = binding.value;
@@ -57,9 +57,9 @@ describe('resize directive', () => {
   });
 
   it('should destroy and recreate observer on update', () => {
-    resize.bind(el, binding);
+    resize.beforeMount(el, binding);
 
-    resize.update(el, { ...binding, oldValue: 'old' });
+    resize.updated(el, { ...binding, oldValue: 'old' });
 
     expect(observer.unobserve).toHaveBeenCalledWith(el);
     expect(observer.disconnect).toHaveBeenCalled();
@@ -68,9 +68,9 @@ describe('resize directive', () => {
   });
 
   it('should destroy observer on unbind', () => {
-    resize.bind(el, binding);
+    resize.beforeMount(el, binding);
 
-    resize.unbind(el);
+    resize.unmounted(el);
 
     expect(observer.unobserve).toHaveBeenCalledWith(el);
     expect(observer.disconnect).toHaveBeenCalled();

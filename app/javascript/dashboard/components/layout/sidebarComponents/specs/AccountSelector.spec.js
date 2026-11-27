@@ -1,25 +1,20 @@
 import AccountSelector from '../AccountSelector.vue';
-import { createLocalVue, mount } from '@vue/test-utils';
-import Vuex from 'vuex';
-import VueI18n from 'vue-i18n';
+import { mount } from '@vue/test-utils';
+import { createStore } from 'vuex';
+import createLegacyI18n from 'shared/helpers/i18n';
 
 import i18n from 'dashboard/i18n';
 import WootModal from 'dashboard/components/Modal.vue';
 import WootModalHeader from 'dashboard/components/ModalHeader.vue';
 import FluentIcon from 'shared/components/FluentIcon/DashboardIcon.vue';
 
-const localVue = createLocalVue();
-localVue.component('woot-modal', WootModal);
-localVue.component('woot-modal-header', WootModalHeader);
-localVue.component('fluent-icon', FluentIcon);
+const globalComponents = {
+  'woot-modal': WootModal,
+  'woot-modal-header': WootModalHeader,
+  'fluent-icon': FluentIcon,
+};
 
-localVue.use(Vuex);
-localVue.use(VueI18n);
-
-const i18nConfig = new VueI18n({
-  locale: 'en',
-  messages: i18n,
-});
+const i18nConfig = createLegacyI18n(i18n, 'en');
 
 describe('accountSelctor', () => {
   let accountSelector = null;
@@ -57,21 +52,22 @@ describe('accountSelctor', () => {
       },
     };
 
-    let store = new Vuex.Store({ actions, modules });
+    let store = createStore({ actions, modules });
     accountSelector = mount(AccountSelector, {
-      store,
-      localVue,
-      i18n: i18nConfig,
-      propsData: { showAccountModal: true },
-      stubs: { WootButton: { template: '<button />' } },
+      props: { showAccountModal: true },
+      global: {
+        plugins: [store, i18nConfig],
+        components: globalComponents,
+        stubs: { WootButton: { template: '<button />' } },
+      },
     });
   });
 
   it('title and sub title exist', () => {
     const headerComponent = accountSelector.findComponent(WootModalHeader);
-    const title = headerComponent.findComponent({ ref: 'modalHeaderTitle' });
+    const title = headerComponent.find({ ref: 'modalHeaderTitle' });
     expect(title.text()).toBe('Switch Account');
-    const content = headerComponent.findComponent({
+    const content = headerComponent.find({
       ref: 'modalHeaderContent',
     });
     expect(content.text()).toBe('Select an account from the following list');

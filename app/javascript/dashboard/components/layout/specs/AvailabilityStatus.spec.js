@@ -1,8 +1,7 @@
 import AvailabilityStatus from '../AvailabilityStatus.vue';
-import { createLocalVue, mount } from '@vue/test-utils';
-import Vuex from 'vuex';
-import VueI18n from 'vue-i18n';
-import VTooltip from 'v-tooltip';
+import { mount } from '@vue/test-utils';
+import { createStore } from 'vuex';
+import createLegacyI18n from 'shared/helpers/i18n';
 
 import WootButton from 'dashboard/components/ui/WootButton.vue';
 import WootDropdownItem from 'shared/components/ui/dropdown/DropdownItem.vue';
@@ -13,20 +12,17 @@ import FluentIcon from 'shared/components/FluentIcon/DashboardIcon.vue';
 
 import i18n from 'dashboard/i18n';
 
-const localVue = createLocalVue();
-localVue.use(VTooltip, {
-  defaultHtml: false,
-});
-localVue.use(Vuex);
-localVue.use(VueI18n);
-localVue.component('woot-button', WootButton);
-localVue.component('woot-dropdown-header', WootDropdownHeader);
-localVue.component('woot-dropdown-menu', WootDropdownMenu);
-localVue.component('woot-dropdown-divider', WootDropdownDivider);
-localVue.component('woot-dropdown-item', WootDropdownItem);
-localVue.component('fluent-icon', FluentIcon);
+// v-tooltip lo da FloatingVue, registrado globalmente en vitest.setup.js.
+const globalComponents = {
+  'woot-button': WootButton,
+  'woot-dropdown-header': WootDropdownHeader,
+  'woot-dropdown-menu': WootDropdownMenu,
+  'woot-dropdown-divider': WootDropdownDivider,
+  'woot-dropdown-item': WootDropdownItem,
+  'fluent-icon': FluentIcon,
+};
 
-const i18nConfig = new VueI18n({ locale: 'en', messages: i18n });
+const i18nConfig = createLegacyI18n(i18n, 'en');
 
 describe('AvailabilityStatus', () => {
   const currentAvailability = 'online';
@@ -54,27 +50,26 @@ describe('AvailabilityStatus', () => {
       },
     };
 
-    store = new Vuex.Store({ actions, modules });
+    store = createStore({ actions, modules });
 
     availabilityStatus = mount(AvailabilityStatus, {
-      store,
-      localVue,
-      i18n: i18nConfig,
-      stubs: { WootSwitch: { template: '<button />' } },
+      global: {
+        plugins: [store, i18nConfig],
+        components: globalComponents,
+        stubs: { WootSwitch: { template: '<button />' } },
+      },
     });
   });
 
   it('dispatches an action when user changes status', async () => {
     await availabilityStatus;
-    availabilityStatus
-      .findAll('.status-change--dropdown-button')
-      .at(2)
+    await availabilityStatus
+      .findAll('.status-change--dropdown-button')[2]
       .trigger('click');
 
-    expect(actions.updateAvailability).toBeCalledWith(
-      expect.any(Object),
-      { availability: 'offline', account_id: currentAccountId },
-      undefined
-    );
+    expect(actions.updateAvailability).toBeCalledWith(expect.any(Object), {
+      availability: 'offline',
+      account_id: currentAccountId,
+    });
   });
 });

@@ -26,13 +26,15 @@ const estructura = () => ({
 
 const montar = (props = {}) =>
   shallowMount(AgentStructure, {
-    propsData: { value: estructura(), ...props },
-    mocks: { $t: clave => clave },
-    stubs: ['woot-button', 'fluent-icon', 'woot-modal'],
+    props: { modelValue: estructura(), ...props },
+    global: {
+      mocks: { $t: clave => clave },
+      stubs: ['woot-button', 'fluent-icon', 'woot-modal'],
+    },
   });
 
 const ultimo = wrapper => {
-  const eventos = wrapper.emitted('input');
+  const eventos = wrapper.emitted('update:modelValue');
   return eventos[eventos.length - 1][0].blocks;
 };
 
@@ -146,7 +148,7 @@ describe('AgentStructure', () => {
     // «[ESTILO» sin «]»: guardarla desde el formulario escribe el rótulo bien.
     it('una con el rótulo mal escrito se guarda sin el rótulo viejo', () => {
       const wrapper = montar({
-        value: {
+        modelValue: {
           blocks: [
             {
               type: 'section',
@@ -169,7 +171,9 @@ describe('AgentStructure', () => {
     // El texto inicial no lleva rótulo: su contenido va en `text`, no en `body`.
     it('el texto inicial se guarda en su propio campo', () => {
       const wrapper = montar({
-        value: { blocks: [{ type: 'preamble', text: 'AGENTE v1', gap: 1 }] },
+        modelValue: {
+          blocks: [{ type: 'preamble', text: 'AGENTE v1', gap: 1 }],
+        },
       });
       wrapper.vm.openEditSection(0);
 
@@ -230,7 +234,7 @@ describe('AgentStructure', () => {
 
       wrapper.vm.reorderSection({ from: 0, to: 0 });
 
-      expect(wrapper.emitted('input')).toBeUndefined();
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined();
     });
 
     it('los nombres en uso son los que no se pueden repetir', () => {
@@ -249,7 +253,7 @@ describe('AgentStructure', () => {
       objective: 'Atender',
       ai_context: 'Horario',
     });
-    expect(wrapper.emitted('input')).toBeUndefined();
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
   });
 
   it('usa el nombre que la cuenta le da a la sección de alcance', () => {

@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import DraftLineMarks from './DraftLineMarks.vue';
 
 // En jsdom nada tiene tamaño: cada línea mide 16px y el marco 400×300.
@@ -14,23 +14,26 @@ const caja = (top, alto, ancho = 400) => ({
 const montar = async () => {
   const marco = document.createElement('div');
   const editor = document.createElement('textarea');
-  // Vue 2 REEMPLAZA el elemento donde monta: va uno de relleno dentro del marco.
-  const lugar = document.createElement('div');
-  marco.append(lugar, editor);
+  marco.append(editor);
   document.body.appendChild(marco);
-  marco.getBoundingClientRect = () => caja(0, 300);
   const wrapper = mount(DraftLineMarks, {
-    attachTo: lugar,
-    propsData: {
+    attachTo: marco,
+    props: {
       text: 'uno\n@ruta(x #x: algo)\ntres',
       marks: { 2: 'blocking' },
       messages: { 2: [{ level: 'blocking', message: 'La ruta no cierra.' }] },
       target: editor,
     },
   });
+  // test-utils 2 monta dentro de un <div> propio que agrega a attachTo: ese <div> es
+  // el padre del componente, así que es el que hace de marco.
+  wrapper.vm.$el.parentElement.getBoundingClientRect = () => caja(0, 300);
   wrapper.vm.$refs.lines.forEach((fila, i) => {
     fila.getBoundingClientRect = () => caja(8 + i * 16, 16);
   });
+  // Vue 3 encadena el nextTick de measure() detrás del primer render: se espera a
+  // que termine de alinearse (su sync() limpia el aviso) antes de mover el mouse.
+  await flushPromises();
   return { wrapper, editor };
 };
 

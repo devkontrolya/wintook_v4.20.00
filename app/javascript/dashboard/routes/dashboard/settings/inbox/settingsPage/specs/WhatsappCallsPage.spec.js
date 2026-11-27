@@ -41,19 +41,22 @@ const esperar = () =>
 const montar = () => {
   const dispatch = vi.fn();
   const wrapper = shallowMount(WhatsappCallsPage, {
-    propsData: { inbox: { id: 3 } },
-    mocks: {
-      $t: (clave, args) => (args ? `${clave}:${JSON.stringify(args)}` : clave),
-      $store: { dispatch },
-      $route: { params: { accountId: 2 } },
+    props: { inbox: { id: 3 } },
+    global: {
+      mocks: {
+        $t: (clave, args) =>
+          args ? `${clave}:${JSON.stringify(args)}` : clave,
+        $store: { dispatch },
+        $route: { params: { accountId: 2 } },
+      },
+      stubs: [
+        'woot-switch',
+        'woot-button',
+        'woot-loading-state',
+        'SettingsSection',
+        'router-link',
+      ],
     },
-    stubs: [
-      'woot-switch',
-      'woot-button',
-      'woot-loading-state',
-      'SettingsSection',
-      'router-link',
-    ],
   });
   return { wrapper, dispatch };
 };

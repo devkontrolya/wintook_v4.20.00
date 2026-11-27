@@ -16,10 +16,13 @@ const flush = () =>
 
 const mountFields = value =>
   shallowMount(ColumnFunnelFields, {
-    propsData: { value },
-    mocks: {
-      $t: key => key,
-      $store: { getters: { 'labels/getLabels': [] }, dispatch: vi.fn() },
+    // v-model de Vue 3: la prop es modelValue.
+    props: { modelValue: value },
+    global: {
+      mocks: {
+        $t: key => key,
+        $store: { getters: { 'labels/getLabels': [] }, dispatch: vi.fn() },
+      },
     },
   });
 
@@ -36,7 +39,7 @@ describe('ColumnFunnelFields', () => {
     });
     await flush();
     await wrapper.vm.$nextTick();
-    const select = wrapper.findAll('select').at(1);
+    const select = wrapper.findAll('select')[1];
     expect(select.element.value).toBe('5');
   });
 
@@ -49,6 +52,6 @@ describe('ColumnFunnelFields', () => {
     await flush();
     await wrapper.vm.$nextTick();
     expect(wrapper.vm.savedTypeMissing).toBe(true);
-    expect(wrapper.findAll('select').at(1).element.value).toBe('9');
+    expect(wrapper.findAll('select')[1].element.value).toBe('9');
   });
 });

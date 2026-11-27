@@ -22,12 +22,19 @@ const estructura = () => ({
 
 const montar = (props = {}) =>
   shallowMount(TrainingTree, {
-    propsData: { value: estructura(), ...props },
-    mocks: {
-      $t: (clave, args) => (args ? `${clave} ${JSON.stringify(args)}` : clave),
+    props: { value: estructura(), ...props },
+    global: {
+      mocks: {
+        $t: (clave, args) =>
+          args ? `${clave} ${JSON.stringify(args)}` : clave,
+      },
+      // test-utils 1 pintaba el slot de los stubs; aquí se pinta a mano.
+      stubs: {
+        'woot-button': { template: '<button><slot /></button>' },
+        'fluent-icon': true,
+      },
+      directives: { tooltip: {} },
     },
-    stubs: ['woot-button', 'fluent-icon'],
-    directives: { tooltip: {} },
   });
 
 describe('TrainingTree', () => {
@@ -208,7 +215,7 @@ describe('TrainingTree', () => {
     const wrapper = montar({ value: conVariables() });
     const renglon = wrapper
       .findAll('button')
-      .wrappers.find(b => b.text().startsWith('LIGA'));
+      .find(b => b.text().startsWith('LIGA'));
     await renglon.trigger('click');
     expect(wrapper.emitted('editVariables')).toEqual([[1]]);
 

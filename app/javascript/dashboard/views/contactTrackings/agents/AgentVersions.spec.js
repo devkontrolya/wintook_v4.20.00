@@ -30,11 +30,14 @@ const esperar = () =>
 
 const montar = (canRestore = true) =>
   shallowMount(AgentVersions, {
-    propsData: { templateId: 7, canRestore },
-    mocks: {
-      $t: (clave, args) => (args ? `${clave}:${JSON.stringify(args)}` : clave),
+    props: { templateId: 7, canRestore },
+    global: {
+      mocks: {
+        $t: (clave, args) =>
+          args ? `${clave}:${JSON.stringify(args)}` : clave,
+      },
+      stubs: ['woot-button', 'woot-confirm-modal'],
     },
-    stubs: ['woot-button', 'woot-confirm-modal'],
   });
 
 describe('AgentVersions', () => {
@@ -83,9 +86,9 @@ describe('AgentVersions', () => {
     });
     const wrapper = montar();
     await esperar();
-    wrapper.vm.$refs.restoreDialog = {
+    Object.assign(wrapper.vm.$refs.restoreDialog, {
       showConfirmation: vi.fn().mockResolvedValue(true),
-    };
+    });
 
     await wrapper.vm.askRestore(VERSIONES[2]);
 
@@ -105,9 +108,9 @@ describe('AgentVersions', () => {
     TrackingTemplatesAPI.restoreVersion.mockClear();
     const wrapper = montar();
     await esperar();
-    wrapper.vm.$refs.restoreDialog = {
+    Object.assign(wrapper.vm.$refs.restoreDialog, {
       showConfirmation: vi.fn().mockResolvedValue(false),
-    };
+    });
 
     await wrapper.vm.askRestore(VERSIONES[2]);
     expect(TrackingTemplatesAPI.restoreVersion).not.toHaveBeenCalled();

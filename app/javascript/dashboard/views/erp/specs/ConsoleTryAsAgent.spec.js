@@ -14,15 +14,22 @@ const saldo = { id: 8, name: 'saldo_cliente', params_schema: [{ key: 'rfc' }] };
 
 const mountConsole = dispatch =>
   shallowMount(Console, {
-    mocks: {
-      $t: key => key,
-      $store: { dispatch },
+    global: {
+      mocks: {
+        $t: key => key,
+        // Los getters que en Vue 2 se sustituían con la opción `computed`.
+        $store: {
+          dispatch,
+          getters: {
+            'externalDb/getCatalog': [
+              { id: 1, name: 'SAE', queries: [search, saldo] },
+            ],
+            'externalDb/getUIFlags': { runningQuery: false },
+          },
+        },
+      },
+      stubs: ['woot-button'],
     },
-    computed: {
-      catalog: () => [{ id: 1, name: 'SAE', queries: [search, saldo] }],
-      uiFlags: () => ({ runningQuery: false }),
-    },
-    stubs: ['woot-button'],
   });
 
 describe('Consola ERP · Probar como el agente', () => {
@@ -71,8 +78,6 @@ describe('Consola ERP · Probar como el agente', () => {
     await wrapper.setData({ connectionId: 1, queryId: 7 });
 
     const selects = wrapper.findAll('select');
-    expect(
-      selects.wrappers.some(s => s.text().includes('ERP.CONSOLE.YES'))
-    ).toBe(true);
+    expect(selects.some(s => s.text().includes('ERP.CONSOLE.YES'))).toBe(true);
   });
 });

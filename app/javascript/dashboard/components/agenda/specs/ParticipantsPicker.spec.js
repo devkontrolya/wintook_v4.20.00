@@ -34,7 +34,8 @@ describe('ParticipantsPicker', () => {
   it('agrega y quita participantes', () => {
     const ctx = context({ value: [2] });
     methods.toggle.call(ctx, 2);
-    expect(ctx.$emit).toHaveBeenCalledWith('input', []);
+    // v-model de Vue 3: el evento es update:modelValue (antes 'input').
+    expect(ctx.$emit).toHaveBeenCalledWith('update:modelValue', []);
     methods.toggle.call(context(), 3);
   });
 

@@ -1,26 +1,18 @@
 import AgentDetails from '../AgentDetails.vue';
-import { createLocalVue, shallowMount } from '@vue/test-utils';
-import Vuex from 'vuex';
-import VueI18n from 'vue-i18n';
-import VTooltip from 'v-tooltip';
+import { shallowMount } from '@vue/test-utils';
+import { createStore } from 'vuex';
+import createLegacyI18n from 'shared/helpers/i18n';
 
 import i18n from 'dashboard/i18n';
 import Thumbnail from 'dashboard/components/widgets/Thumbnail.vue';
 import WootButton from 'dashboard/components/ui/WootButton.vue';
-const localVue = createLocalVue();
-localVue.use(Vuex);
-localVue.use(VueI18n);
-localVue.component('thumbnail', Thumbnail);
-localVue.component('woot-button', WootButton);
-localVue.component('woot-button', WootButton);
-localVue.use(VTooltip, {
-  defaultHtml: false,
-});
+// v-tooltip lo da FloatingVue, registrado globalmente en vitest.setup.js.
+const globalComponents = {
+  thumbnail: Thumbnail,
+  'woot-button': WootButton,
+};
 
-const i18nConfig = new VueI18n({
-  locale: 'en',
-  messages: i18n,
-});
+const i18nConfig = createLegacyI18n(i18n, 'en');
 
 describe('agentDetails', () => {
   const currentUser = {
@@ -47,20 +39,25 @@ describe('agentDetails', () => {
       },
     };
 
-    store = new Vuex.Store({
+    store = createStore({
       actions,
       modules,
     });
 
     agentDetails = shallowMount(AgentDetails, {
-      store,
-      localVue,
-      i18n: i18nConfig,
+      global: {
+        plugins: [store, i18nConfig],
+        components: globalComponents,
+        // test-utils 1 pintaba el slot por defecto de los stubs de shallowMount.
+        renderStubDefaultSlot: true,
+      },
     });
   });
 
   it(' the agent status', () => {
-    expect(agentDetails.find('thumbnail-stub').vm.status).toBe('online');
+    expect(agentDetails.findComponent(Thumbnail).props('status')).toBe(
+      'online'
+    );
   });
 
   it('agent thumbnail exists', () => {

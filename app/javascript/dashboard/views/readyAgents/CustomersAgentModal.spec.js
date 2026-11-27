@@ -5,21 +5,23 @@ import CustomersAgentModal from './CustomersAgentModal.vue';
 
 const mountModal = props =>
   shallowMount(CustomersAgentModal, {
-    propsData: { show: true, ...props },
-    mocks: {
-      $t: (x, p) => (p ? `${x} ${JSON.stringify(p)}` : x),
-      $te: () => false,
-      $store: {
-        getters: { 'agents/getAgents': [], 'teams/getTeams': [] },
-        dispatch: vi.fn(),
+    props: { show: true, ...props },
+    global: {
+      mocks: {
+        $t: (x, p) => (p ? `${x} ${JSON.stringify(p)}` : x),
+        $te: () => false,
+        $store: {
+          getters: { 'agents/getAgents': [], 'teams/getTeams': [] },
+          dispatch: vi.fn(),
+        },
       },
-    },
-    stubs: {
-      WootModal: true,
-      WootModalHeader: true,
-      WootButton: true,
-      ReadyAgentChat: true,
-      FluentIcon: true,
+      stubs: {
+        WootModal: true,
+        WootModalHeader: true,
+        WootButton: true,
+        ReadyAgentChat: true,
+        FluentIcon: true,
+      },
     },
   });
 

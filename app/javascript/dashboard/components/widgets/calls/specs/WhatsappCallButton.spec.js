@@ -4,20 +4,22 @@ import WhatsappCallButton from '../WhatsappCallButton.vue';
 
 const mountButton = (inbox, { active = null } = {}) =>
   shallowMount(WhatsappCallButton, {
-    propsData: { conversation: { id: 1, inbox_id: 1 } },
-    mocks: {
-      $t: (key, params) => (params ? `${key}:${params.inbox}` : key),
-      $store: {
-        getters: {
-          'inboxes/getInbox': () => inbox,
-          'whatsappCalls/getActive': active,
-          'whatsappCalls/getIncoming': null,
+    props: { conversation: { id: 1, inbox_id: 1 } },
+    global: {
+      mocks: {
+        $t: (key, params) => (params ? `${key}:${params.inbox}` : key),
+        $store: {
+          getters: {
+            'inboxes/getInbox': () => inbox,
+            'whatsappCalls/getActive': active,
+            'whatsappCalls/getIncoming': null,
+          },
+          dispatch: vi.fn(),
         },
-        dispatch: vi.fn(),
       },
+      directives: { tooltip: {} },
+      stubs: { FluentIcon: true },
     },
-    directives: { tooltip: {} },
-    stubs: { FluentIcon: true },
   });
 
 const CLOUD = { channel_type: 'Channel::Whatsapp', name: 'Ventas' };
@@ -41,7 +43,7 @@ describe('WhatsappCallButton', () => {
       ...CLOUD,
       whatsapp_calls: { outbound: false },
     });
-    expect(wrapper.find('button').attributes('disabled')).toBe('disabled');
+    expect(wrapper.find('button').attributes('disabled')).toBe('');
     expect(wrapper.vm.hint).toBe(
       'WHATSAPP_CALLS.WIDGET.CALL_BUTTON_OFF:Ventas'
     );
@@ -49,7 +51,7 @@ describe('WhatsappCallButton', () => {
 
   it('UnoAPI o 360dialog: desactivado porque esa conexión no permite llamadas', () => {
     const wrapper = mountButton({ ...CLOUD });
-    expect(wrapper.find('button').attributes('disabled')).toBe('disabled');
+    expect(wrapper.find('button').attributes('disabled')).toBe('');
     expect(wrapper.vm.hint).toBe(
       'WHATSAPP_CALLS.WIDGET.CALL_BUTTON_UNSUPPORTED'
     );

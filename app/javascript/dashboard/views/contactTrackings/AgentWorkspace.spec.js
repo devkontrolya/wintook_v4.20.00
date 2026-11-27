@@ -39,25 +39,27 @@ const montar = ({
 } = {}) => {
   const router = { push: vi.fn(), replace: vi.fn() };
   const wrapper = shallowMount(AgentWorkspace, {
-    mocks: {
-      $t: clave => clave,
-      $route: { params: { templateId }, query },
-      $router: router,
-      $store: {
-        dispatch: vi.fn(),
-        getters: {
-          getCurrentRole: role,
-          'trackingTemplates/getTemplates': [TEMPLATE],
+    global: {
+      mocks: {
+        $t: clave => clave,
+        $route: { params: { templateId }, query },
+        $router: router,
+        $store: {
+          dispatch: vi.fn(),
+          getters: {
+            getCurrentRole: role,
+            'trackingTemplates/getTemplates': [TEMPLATE],
+          },
         },
       },
+      stubs: [
+        'woot-button',
+        'woot-sidemenu-icon',
+        'AgentVersions',
+        'FichaWizard',
+        'AgentFicha',
+      ],
     },
-    stubs: [
-      'woot-button',
-      'woot-sidemenu-icon',
-      'AgentVersions',
-      'FichaWizard',
-      'AgentFicha',
-    ],
   });
   return { wrapper, router };
 };
