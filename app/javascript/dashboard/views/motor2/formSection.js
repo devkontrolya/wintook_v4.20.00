@@ -1,13 +1,17 @@
 // Motor 2.0 — base de cada sección de la ficha: recibe la ficha entera (v-model) y emite una
 // copia con el cambio, sin mutar la prop.
 export default {
-  model: { prop: 'value', event: 'input' },
+  // v-model de Vue 3 (modelValue / update:modelValue). `value` queda como
+  // nombre interno para las plantillas de las secciones.
   props: {
-    value: { type: Object, required: true },
+    modelValue: { type: Object, required: true },
     options: { type: Object, default: () => ({}) },
   },
-  emits: ['input'],
+  emits: ['update:modelValue'],
   computed: {
+    value() {
+      return this.modelValue;
+    },
     m2() {
       return this.value.motor2;
     },
@@ -17,7 +21,7 @@ export default {
       return this.$t(`MOTOR2.${key}`, args);
     },
     set(field, val) {
-      this.$emit('input', { ...this.value, [field]: val });
+      this.$emit('update:modelValue', { ...this.value, [field]: val });
     },
     setM2(field, val) {
       this.set('motor2', { ...this.m2, [field]: val });

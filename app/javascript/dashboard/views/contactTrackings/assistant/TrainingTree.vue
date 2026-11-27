@@ -35,7 +35,7 @@ export default {
   },
   emits: [
     'editDefinition',
-    // F1 (crear_agente_conversando): la sección [VARIABLES, 'addRoute', 'addSection', 'editConstants', 'editRoute', 'editSection', 'editVariables', 'findRoute', 'findSection', 'removeConstant', 'removeVariable', 'reorderRoute', 'reorderSection'], con su propio modal.
+    // F1 (crear_agente_conversando): la sección [VARIABLES], con su propio modal.
     // Con null (la lista completa), un índice (una) o 'new' (agregar una).
     'editVariables',
     'removeVariable',

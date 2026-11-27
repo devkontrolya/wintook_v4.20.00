@@ -2,7 +2,6 @@
 import { useAlert } from 'dashboard/composables';
 import Spinner from 'shared/components/Spinner.vue';
 export default {
-  emits: ['input'],
   components: {
     Spinner,
   },
@@ -12,6 +11,7 @@ export default {
       default: '',
     },
   },
+  emits: ['update:modelValue'],
   data() {
     return {
       uploadState: 'idle',
@@ -34,7 +34,7 @@ export default {
           'automations/uploadAttachment',
           file
         );
-        this.$emit('input', [id]);
+        this.$emit('update:modelValue', [id]);
         this.uploadState = 'uploaded';
         this.label = this.$t('AUTOMATION.ATTACHMENT.LABEL_UPLOADED');
       } catch (error) {

@@ -56,11 +56,13 @@ describe('agentForm', () => {
 describe('Tester', () => {
   const mountTester = () =>
     shallowMount(Tester, {
-      propsData: { templateId: 7, payload: () => ({}) },
-      mocks: {
-        $t: (key, args) => (args ? `${key} ${JSON.stringify(args)}` : key),
+      props: { templateId: 7, payload: () => ({}) },
+      global: {
+        mocks: {
+          $t: (key, args) => (args ? `${key} ${JSON.stringify(args)}` : key),
+        },
+        stubs: { WootButton: true },
       },
-      stubs: { WootButton: true },
     });
 
   it('manda la plática y la memoria, y enseña qué fuente consultó', async () => {
@@ -125,7 +127,7 @@ describe('las secciones de la ficha compilan y pintan con una ficha vacía', () 
       data: [{ id: 3, name: 'Viejo' }],
     });
     const { default: AgentPage } = await import('./AgentPage.vue');
-    const wrapper = shallowMount(AgentPage, { mocks });
+    const wrapper = shallowMount(AgentPage, { global: { mocks } });
     await new Promise(r => {
       setTimeout(r);
     });
@@ -135,11 +137,21 @@ describe('las secciones de la ficha compilan y pintan con una ficha vacía', () 
   Object.entries(sections).forEach(([path, mod]) => {
     it(path, () => {
       const wrapper = shallowMount(mod.default, {
-        propsData: { value: emptyForm(), options: {}, templateId: null },
-        mocks,
+        props: { modelValue: emptyForm(), options: {}, templateId: null },
+        global: { mocks },
       });
       expect(wrapper.html()).toBeTruthy();
     });
+  });
+  // v-model de Vue 3: la ficha entra por modelValue y vuelve por update:modelValue.
+  it('las secciones devuelven la ficha con update:modelValue', () => {
+    const wrapper = shallowMount(sections['./SectionAgent.vue'].default, {
+      props: { modelValue: emptyForm(), options: {} },
+      global: { mocks },
+    });
+    wrapper.vm.set('customer_display_name', 'Ana');
+    const [form] = wrapper.emitted('update:modelValue')[0];
+    expect(form.customer_display_name).toBe('Ana');
   });
 });
 
