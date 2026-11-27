@@ -43,9 +43,9 @@ class CaseTypeColumnTask < ApplicationRecord
   belongs_to :team, optional: true
 
   # Mismos valores que CaseTask#priority, para copiarla tal cual.
-  enum priority: { low: 0, medium: 1, high: 2, urgent: 3 }, _prefix: :priority
+  enum :priority, { low: 0, medium: 1, high: 2, urgent: 3 }, prefix: :priority
   # Quién la hace: el responsable del caso (defecto), una persona fija o un equipo.
-  enum assignee_mode: { case_assignee: 0, user: 1, team: 2 }, _prefix: :assigned_to
+  enum :assignee_mode, { case_assignee: 0, user: 1, team: 2 }, prefix: :assigned_to
 
   validates :title, presence: true, length: { maximum: 255 }
   validates :due_after_hours, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true

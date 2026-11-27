@@ -79,8 +79,8 @@ class Message < ApplicationRecord
   # when you have a temperory id in your frontend and want it echoed back via action cable
   attr_accessor :echo_id
 
-  enum message_type: { incoming: 0, outgoing: 1, activity: 2, template: 3 }
-  enum content_type: {
+  enum :message_type, { incoming: 0, outgoing: 1, activity: 2, template: 3 }
+  enum :content_type, {
     text: 0,
     input_text: 1,
     input_textarea: 2,
@@ -95,7 +95,7 @@ class Message < ApplicationRecord
     sticker: 11,
     voice_call: 12 # diag/llamadas_whatsapp: la burbuja de una llamada (estado, duración, quién la tomó)
   }
-  enum status: { progress: -1, sent: 0, delivered: 1, read: 2, failed: 3 }
+  enum :status, { progress: -1, sent: 0, delivered: 1, read: 2, failed: 3 }
   # [:submitted_email, :items, :submitted_values] : Used for bot message types
   # [:email] : Used by conversation_continuity incoming email messages
   # [:in_reply_to] : Used to reply to a particular tweet in threads

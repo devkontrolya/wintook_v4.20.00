@@ -42,7 +42,7 @@ class CaseTimeEntry < ApplicationRecord
   belongs_to :task_report, optional: true
 
   # report: lo dejó un reporte de tarea o actividad con su tiempo dedicado.
-  enum source: { timer: 0, manual: 1, visit: 2, report: 3 }
+  enum :source, { timer: 0, manual: 1, visit: 2, report: 3 }
 
   before_validation :compute_minutes
   after_commit :refresh_actual_hours

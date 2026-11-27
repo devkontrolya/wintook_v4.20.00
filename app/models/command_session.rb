@@ -58,7 +58,7 @@ class CommandSession < ApplicationRecord
   # ==============================================================================
   # Enums - Estados posibles de la sesion
   # ==============================================================================
-  enum status: {
+  enum :status, {
     active: 'active',         # Sesion en curso, esperando respuesta del agente
     completed: 'completed',   # Comando ejecutado exitosamente
     cancelled: 'cancelled',   # Cancelado por el agente (/cancelar)

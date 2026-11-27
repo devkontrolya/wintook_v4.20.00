@@ -33,7 +33,7 @@ class ContractType < ApplicationRecord
   belongs_to :account
   has_many :contracts, dependent: :restrict_with_error
 
-  enum default_unit: { day: 0, week: 1, month: 2, year: 3 }, _prefix: :default
+  enum :default_unit, { day: 0, week: 1, month: 2, year: 3 }, prefix: :default
 
   before_validation :normalize_custom_fields
 

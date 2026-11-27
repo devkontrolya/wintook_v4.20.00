@@ -28,8 +28,8 @@ class CaseSlaPolicy < ApplicationRecord
   belongs_to :account
   belongs_to :case_type, optional: true
 
-  enum priority:    { low: 0, medium: 1, high: 2, urgent: 3 }, _prefix: :priority
-  enum ticket_kind: { incident: 0, service_request: 1, problem: 2, change: 3, query: 4 }, _prefix: :kind
+  enum :priority, { low: 0, medium: 1, high: 2, urgent: 3 }, prefix: :priority
+  enum :ticket_kind, { incident: 0, service_request: 1, problem: 2, change: 3, query: 4 }, prefix: :kind
 
   validates :priority, presence: true
   # El índice único de BD no dedup­lica cuando case_type_id/ticket_kind son NULL

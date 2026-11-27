@@ -127,7 +127,7 @@ class ContactTracking < ApplicationRecord
   # ==============================================================================
   # Enums - Estados posibles del seguimiento
   # ==============================================================================
-  enum status: {
+  enum :status, {
     pending: 'pending',       # Creado, esperando primera ejecución
     scheduled: 'scheduled',   # Programado para próximo intento
     active: 'active',         # En proceso de ejecución

@@ -61,8 +61,8 @@ class Call < ApplicationRecord
 
   store_accessor :meta, :sdp_offer, :sdp_answer, :ice_servers, :initiated_at, :ended_at, :recording_enabled
 
-  enum provider: { twilio: 0, whatsapp: 1 }
-  enum direction: { incoming: 0, outgoing: 1 }
+  enum :provider, { twilio: 0, whatsapp: 1 }
+  enum :direction, { incoming: 0, outgoing: 1 }
 
   belongs_to :account
   belongs_to :inbox

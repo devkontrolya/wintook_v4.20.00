@@ -80,7 +80,7 @@ class Inbox < ApplicationRecord
   has_many :command_sessions, dependent: :destroy
   has_many :tracking_templates, dependent: :destroy
 
-  enum sender_name_type: { friendly: 0, professional: 1 }
+  enum :sender_name_type, { friendly: 0, professional: 1 }
 
   after_destroy :delete_round_robin_agents
 

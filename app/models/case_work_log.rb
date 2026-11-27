@@ -36,8 +36,8 @@ class CaseWorkLog < ApplicationRecord
 
   has_one_attached :file
 
-  enum kind: { note: 0, photo: 1, document: 2 }
-  enum tag: { before: 0, after: 1 }, _prefix: :tag
+  enum :kind, { note: 0, photo: 1, document: 2 }
+  enum :tag, { before: 0, after: 1 }, prefix: :tag
 
   validates :content, presence: true, if: :note?
   validate :file_present, unless: :note?

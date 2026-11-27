@@ -48,8 +48,8 @@ class Organization < ApplicationRecord
   has_many :contacts, dependent: :nullify
   has_many :events, class_name: 'OrganizationEvent', dependent: :destroy
 
-  enum stage: { prospect: 0, customer: 1 }
-  enum kind: { company: 0, general_public: 1 }
+  enum :stage, { prospect: 0, customer: 1 }
+  enum :kind, { company: 0, general_public: 1 }
 
   before_validation :normalize
 

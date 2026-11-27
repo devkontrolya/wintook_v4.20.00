@@ -26,7 +26,7 @@ class CaseTicketRelation < ApplicationRecord
   belongs_to :ticket,         class_name: 'CaseTicket'
   belongs_to :related_ticket, class_name: 'CaseTicket'
 
-  enum relation_type: {
+  enum :relation_type, {
     duplicate: 0, # ticket es duplicado de related
     parent_child: 1, # ticket es padre de related
     incident_problem: 2, # ticket (incidente) pertenece a related (problema)

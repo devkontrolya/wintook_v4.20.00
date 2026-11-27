@@ -69,7 +69,7 @@ class Notification < ApplicationRecord
     task_recurrence_missed: 19 # Tareas que se repiten: la anterior sigue pendiente (actor: TaskRecurrence). Campanita + toast
   }.freeze
 
-  enum notification_type: NOTIFICATION_TYPES
+  enum :notification_type, NOTIFICATION_TYPES
 
   before_create :set_last_activity_at
   after_create_commit :process_notification_delivery, :dispatch_create_event

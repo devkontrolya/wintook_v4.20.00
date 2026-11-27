@@ -29,7 +29,7 @@ class TaskOutcome < ApplicationRecord
   validates :label, presence: true, length: { maximum: 100 }
 
   # report: resultado del reporte de cierre (como siempre) · cancel: motivo de cancelación.
-  enum purpose: { report: 0, cancel: 1 }, _prefix: :for
+  enum :purpose, { report: 0, cancel: 1 }, prefix: :for
 
   scope :ordered, -> { order(:position, :id) }
 

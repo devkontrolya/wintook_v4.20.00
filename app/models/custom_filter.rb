@@ -27,7 +27,7 @@ class CustomFilter < ApplicationRecord
   # Un tipo nuevo se agrega SIEMPRE AL FINAL. Insertarlo en medio le cambia el
   # tipo a todos los filtros guardados que ya existen, en todas las cuentas, sin
   # error ni aviso: los que valian 1 pasarian a leerse como el tipo insertado.
-  enum filter_type: { conversation: 0, contact: 1, report: 2, case_ticket: 3 }
+  enum :filter_type, { conversation: 0, contact: 1, report: 2, case_ticket: 3 }
   validate :validate_number_of_filters
 
   # @tickets_cases F2 — las vistas que un usuario puede ver de un tipo: las suyas

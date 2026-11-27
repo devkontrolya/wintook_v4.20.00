@@ -84,7 +84,7 @@ class Quote < ApplicationRecord
 
   has_secure_token :public_token
 
-  enum status: { draft: 0, sent: 1, won: 2, lost: 3, postponed: 4, cancelled: 5 }
+  enum :status, { draft: 0, sent: 1, won: 2, lost: 3, postponed: 4, cancelled: 5 }
 
   before_validation :assign_number, on: :create
   before_validation -> { self.currency = currency.to_s.upcase.presence || 'MXN' }

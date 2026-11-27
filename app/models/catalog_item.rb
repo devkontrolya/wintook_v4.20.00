@@ -42,7 +42,7 @@ class CatalogItem < ApplicationRecord
   IMAGE_TYPES = %w[image/png image/jpeg image/webp].freeze
   MAX_IMAGE = 5.megabytes
 
-  enum kind: { product: 0, service: 1, part: 2 }
+  enum :kind, { product: 0, service: 1, part: 2 }
 
   before_validation :normalize
   after_update :update_contract_prices, if: -> { saved_change_to_price? || saved_change_to_currency? }

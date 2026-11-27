@@ -44,7 +44,7 @@ class EventAttendee < ApplicationRecord
   belongs_to :contact
   belongs_to :updated_by, class_name: 'User', optional: true
 
-  enum status: { invited: 0, confirmed: 1, attended: 2, no_show: 3, cancelled: 4 }
+  enum :status, { invited: 0, confirmed: 1, attended: 2, no_show: 3, cancelled: 4 }
 
   before_validation :stamp_status, if: :will_save_change_to_status?
   # Plan-Eventos E3 — al llegar a un estado, entra a las campañas continuas de ese estado.

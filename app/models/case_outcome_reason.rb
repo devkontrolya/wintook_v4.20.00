@@ -30,7 +30,7 @@ class CaseOutcomeReason < ApplicationRecord
   # 0–2 = mismo mapeo que CaseTicket#outcome. `postponed` no es un resultado (la
   # pospuesta sigue abierta): solo existe en el catálogo. Valores nuevos SIEMPRE al
   # final (Trampa 17).
-  enum outcome: { won: 0, lost: 1, cancelled: 2, postponed: 3 }, _prefix: :outcome
+  enum :outcome, { won: 0, lost: 1, cancelled: 2, postponed: 3 }, prefix: :outcome
 
   validates :label, presence: true, length: { maximum: 100 }
   validates :outcome, presence: true

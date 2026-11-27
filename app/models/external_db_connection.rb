@@ -34,9 +34,9 @@ class ExternalDbConnection < ApplicationRecord
   belongs_to :account
   has_many :external_db_queries, dependent: :destroy
 
-  enum engine: { firebird: 0, mssql: 1 }
+  enum :engine, { firebird: 0, mssql: 1 }
   # Tipo de ERP → determina la librería de consultas a sembrar (F6).
-  enum erp_type: { generic: 0, sae: 1, microsip: 2, contpaq: 3 }, _prefix: :erp
+  enum :erp_type, { generic: 0, sae: 1, microsip: 2, contpaq: 3 }, prefix: :erp
 
   validates :name, presence: true, uniqueness: { scope: :account_id }
   validates :engine, presence: true

@@ -33,7 +33,7 @@ class ExternalDbQuery < ApplicationRecord
   belongs_to :external_db_connection
 
   # `table` colisiona con ActiveRecord::Relation#table → prefijo obligatorio.
-  enum result_format: { table: 0, summary: 1, template: 2 }, _prefix: :format
+  enum :result_format, { table: 0, summary: 1, template: 2 }, prefix: :format
 
   validates :name, presence: true,
                    format: { with: /\A[a-z0-9_]+\z/, message: I18n.t('errors.messages.invalid') },

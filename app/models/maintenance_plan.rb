@@ -53,7 +53,7 @@ class MaintenancePlan < ApplicationRecord
   belongs_to :assignee, class_name: 'User', optional: true
   has_many :case_tickets, dependent: :nullify
 
-  enum unit: { week: 0, month: 1 }
+  enum :unit, { week: 0, month: 1 }
 
   validates :title, presence: true, length: { maximum: 200 }
   validates :every, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 60 }

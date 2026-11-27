@@ -257,24 +257,24 @@ class CaseTicket < ApplicationRecord
   has_many   :inverse_ticket_relations, class_name: 'CaseTicketRelation', foreign_key: :related_ticket_id, dependent: :destroy, inverse_of: :related_ticket
 
   # @tickets_cases Fase C — `internal` (5) al final: ticket agente→agente sin cliente.
-  enum origin:       { whatsapp: 0, web: 1, email: 2, bot: 3, manual: 4, internal: 5 }
-  enum priority:     { low: 0, medium: 1, high: 2, urgent: 3 }
-  enum status:       { open: 0, classified: 1, in_progress: 2, waiting_on_customer: 3,
+  enum :origin, { whatsapp: 0, web: 1, email: 2, bot: 3, manual: 4, internal: 5 }
+  enum :priority, { low: 0, medium: 1, high: 2, urgent: 3 }
+  enum :status, { open: 0, classified: 1, in_progress: 2, waiting_on_customer: 3,
                        waiting_on_internal: 4, escalated: 5, resolved: 6, closed: 7, cancelled: 8,
                        assigned: 9, in_diagnosis: 10, waiting_on_third_party: 11, validating: 12 }
-  enum assignee_type: { bot: 0, agent: 1, team: 2, system: 3 }, _prefix: :assignee
-  enum sla_status:   { on_time: 0, at_risk: 1, overdue: 2 }
+  enum :assignee_type, { bot: 0, agent: 1, team: 2, system: 3 }, prefix: :assignee
+  enum :sla_status, { on_time: 0, at_risk: 1, overdue: 2 }
   # @tickets_cases 2B — clasificación ITIL del ticket (eje distinto al case_type/área).
-  enum ticket_kind:  { incident: 0, service_request: 1, problem: 2, change: 3, query: 4 }, _prefix: :kind
+  enum :ticket_kind, { incident: 0, service_request: 1, problem: 2, change: 3, query: 4 }, prefix: :kind
   # impact/urgency comparten valores low/medium/high con priority → prefijo obligatorio.
-  enum impact:       { low: 0, medium: 1, high: 2 }, _prefix: :impact
-  enum urgency:      { low: 0, medium: 1, high: 2 }, _prefix: :urgency
+  enum :impact, { low: 0, medium: 1, high: 2 }, prefix: :impact
+  enum :urgency, { low: 0, medium: 1, high: 2 }, prefix: :urgency
   # @tickets_cases 2G — tipo de cierre documentado. Prefijo obligatorio: resolved/cancelled
   # colisionan con los valores del enum status.
-  enum closure_type: { resolved: 0, duplicate: 1, not_applicable: 2, cancelled: 3 }, _prefix: :closure
+  enum :closure_type, { resolved: 0, duplicate: 1, not_applicable: 2, cancelled: 3 }, prefix: :closure
   # @tickets_cases — Plan-Clase-Comercial F3: resultado de una oportunidad, separado de
   # `status` (las tres quedan en `closed`). Valores nuevos SIEMPRE al final (Trampa 17).
-  enum outcome:      { won: 0, lost: 1, cancelled: 2 }, _prefix: :outcome
+  enum :outcome, { won: 0, lost: 1, cancelled: 2 }, prefix: :outcome
 
   validates :title,         presence: true, length: { maximum: 255 }
   validates :origin,        presence: true

@@ -34,7 +34,7 @@ class CaseEvent < ApplicationRecord
   # NULL = nota del ticket mismo (comportamiento por defecto).
   belongs_to :case_task, optional: true
 
-  enum event_type: {
+  enum :event_type, {
     ticket_created:     0,
     ticket_classified:  1,
     status_changed:     2,
@@ -103,7 +103,7 @@ class CaseEvent < ApplicationRecord
     task_reported:         56  # reporte (cierre, avance o actividad); payload: kind, content, title, minutes, sequence
   }
 
-  enum origin: { bot: 0, agent: 1, system: 2 }
+  enum :origin, { bot: 0, agent: 1, system: 2 }
 
   # Asistente (Dali) — lo hecho al confirmar una propuesta del asistente.
   before_create -> { self.payload = (payload || {}).merge('via' => 'assistant') }, if: -> { Current.via_assistant }

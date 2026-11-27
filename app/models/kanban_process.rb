@@ -50,7 +50,7 @@ class KanbanProcess < ApplicationRecord
   # sola (solo si el tablero tiene «Movimiento automático»). Ver Kanban::FunnelMover.
   TRIGGER_TYPES = %w[conversation_created first_reply label_added appointment_scheduled case_created
                      conversation_resolved].freeze
-  enum stage_kind: { open: 0, converted: 1, discarded: 2 }, _prefix: :stage
+  enum :stage_kind, { open: 0, converted: 1, discarded: 2 }, prefix: :stage
   belongs_to :convert_case_type, class_name: 'CaseType', optional: true
   validate :entry_triggers_shape
 

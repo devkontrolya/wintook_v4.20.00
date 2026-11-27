@@ -91,7 +91,7 @@ class CaseTask < ApplicationRecord
   belongs_to :documentation_for_column, class_name: 'CaseTypeColumn', optional: true
   # Tareas con el cliente — quién la hace: internal (como siempre), visible (nosotros; el
   # cliente ve el avance en su portal) o client (la trabaja el cliente en su portal).
-  enum audience: { internal: 0, visible: 1, client: 2 }, _prefix: :for
+  enum :audience, { internal: 0, visible: 1, client: 2 }, prefix: :for
   CLIENT_STATUSES = %w[in_progress].freeze # avance del cliente mientras sigue pendiente
   belongs_to :completed_by_contact, class_name: 'Contact', optional: true
   has_many :client_entries, class_name: 'CaseTaskClientEntry', dependent: :destroy
@@ -101,12 +101,12 @@ class CaseTask < ApplicationRecord
   before_validation :client_task_rules
 
   # Valores nuevos SIEMPRE al final. `cancelled`: su caso se cerró (Cases::PendingTasksOnClose).
-  enum status: { pending: 0, done: 1, cancelled: 2 }
+  enum :status, { pending: 0, done: 1, cancelled: 2 }
   # @tickets_cases — prioridad propia de la tarea: NO se hereda del ticket ni se
   # deriva de impacto/urgencia como en CaseTicket. Mismos valores para que la UI
   # comparta etiquetas y colores. Con prefijo para que `low`/`high` no se
   # confundan con los de la prioridad del ticket al leer el código.
-  enum priority: { low: 0, medium: 1, high: 2, urgent: 3 }, _prefix: :priority
+  enum :priority, { low: 0, medium: 1, high: 2, urgent: 3 }, prefix: :priority
 
   validates :title, presence: true, length: { maximum: 255 }
   validates :priority, presence: true

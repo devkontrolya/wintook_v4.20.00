@@ -67,8 +67,8 @@ class Contract < ApplicationRecord
   belongs_to :customer_asset, optional: true
   belongs_to :assignee, class_name: 'User', optional: true
 
-  enum unit: { day: 0, week: 1, month: 2, year: 3 }, _prefix: :every
-  enum status: { active: 0, suspended: 1, cancelled: 2 }
+  enum :unit, { day: 0, week: 1, month: 2, year: 3 }, prefix: :every
+  enum :status, { active: 0, suspended: 1, cancelled: 2 }
 
   before_validation :fill_defaults
 

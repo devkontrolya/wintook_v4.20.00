@@ -69,10 +69,10 @@ class CaseMeetingSeries < ApplicationRecord
 
   has_many :case_meetings, dependent: :destroy
 
-  enum freq: { daily: 0, weekly: 1, monthly: 2 }, _prefix: :freq
+  enum :freq, { daily: 0, weekly: 1, monthly: 2 }, prefix: :freq
   # `local_only` NO es un error: es el modo degradado válido de la Opción B
   # (la cuenta no tiene el flag `google_calendar` o el agente no conectó Calendar).
-  enum sync_status: { pending: 0, synced: 1, failed: 2, local_only: 3 }, _prefix: :sync
+  enum :sync_status, { pending: 0, synced: 1, failed: 2, local_only: 3 }, prefix: :sync
 
   validates :title, presence: true, length: { maximum: 255 }
   validates :starts_at, :ends_at, presence: true

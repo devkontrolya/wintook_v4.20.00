@@ -38,7 +38,7 @@ class CaseTypeField < ApplicationRecord
   belongs_to :case_type
 
   # text/number/date → input simple · list → select con `options` · checkbox → booleano
-  enum field_type: { text: 0, number: 1, date: 2, list: 3, checkbox: 4 }, _prefix: :field
+  enum :field_type, { text: 0, number: 1, date: 2, list: 3, checkbox: 4 }, prefix: :field
 
   validates :label, presence: true, length: { maximum: 100 }
   validates :key,

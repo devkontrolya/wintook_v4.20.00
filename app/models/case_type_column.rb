@@ -47,12 +47,12 @@ class CaseTypeColumn < ApplicationRecord
   validate  :statuses_are_valid
   # Plan-Clase-Comercial F3 — columna final del embudo (Ganada/Perdida/Cancelada) y
   # probabilidad que toma la oportunidad al entrar. Valores nuevos SIEMPRE al final.
-  enum outcome: { won: 0, lost: 1, cancelled: 2 }, _prefix: :outcome
+  enum :outcome, { won: 0, lost: 1, cancelled: 2 }, prefix: :outcome
   validates :probability, numericality: { only_integer: true, in: 0..100 }, allow_nil: true
   validate  :outcome_column_is_closed
   # Plan-Plantilla-Tareas-Etapa — al terminar las tareas obligatorias: sugerir pasar a
   # la siguiente etapa (defecto), pasar sola o no hacer nada. Valores nuevos al final.
-  enum advance_mode: { suggest: 0, automatic: 1, manual: 2 }, _prefix: :advance
+  enum :advance_mode, { suggest: 0, automatic: 1, manual: 2 }, prefix: :advance
 
   scope :ordered, -> { order(:position, :id) }
 

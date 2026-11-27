@@ -36,7 +36,7 @@ class CaseType < ApplicationRecord
 
   # @tickets_cases — Clase de caso (Plan-Clase-Comercial). Se guarda el entero:
   # valores nuevos SIEMPRE al final, igual que filter_type de CustomFilter (Trampa 17).
-  enum case_class: { support: 0, commercial: 1, work_order: 2, project: 3 }, _prefix: :class
+  enum :case_class, { support: 0, commercial: 1, work_order: 2, project: 3 }, prefix: :class
 
   # Plan-Clase-Orden-de-Trabajo F1 — lo que cada clase hace, en un solo lugar (en
   # vez de preguntar «¿es Comercial?» por todo el código):

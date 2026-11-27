@@ -17,7 +17,7 @@
 #  index_response_sources_on_source_model  (source_model_type,source_model_id)
 #
 class ResponseSource < ApplicationRecord
-  enum source_type: { external: 0, kbase: 1, inbox: 2 }
+  enum :source_type, { external: 0, kbase: 1, inbox: 2 }
   has_many :inbox_response_sources, dependent: :destroy_async
   has_many :inboxes, through: :inbox_response_sources
   belongs_to :account

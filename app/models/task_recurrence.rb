@@ -20,7 +20,7 @@ class TaskRecurrence < ApplicationRecord
   has_many :case_tasks, dependent: :nullify
   has_many :case_meetings, dependent: :nullify
 
-  enum priority: { low: 0, medium: 1, high: 2, urgent: 3 }, _prefix: :priority
+  enum :priority, { low: 0, medium: 1, high: 2, urgent: 3 }, prefix: :priority
 
   validates :title, presence: true, length: { maximum: 255 }
   validates :mode, inclusion: { in: MODES }

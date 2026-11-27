@@ -91,9 +91,9 @@ class CaseMeeting < ApplicationRecord
   has_many :participants, class_name: 'CaseMeetingParticipant', dependent: :delete_all
   has_many :participant_users, through: :participants, source: :user
 
-  enum status: { scheduled: 0, held: 1, no_show: 2, cancelled: 3, rescheduled: 4 }
+  enum :status, { scheduled: 0, held: 1, no_show: 2, cancelled: 3, rescheduled: 4 }
   # `local_only` = existe solo en MGCI. Modo degradado válido de la Opción B.
-  enum sync_status: { pending: 0, synced: 1, failed: 2, local_only: 3 }, _prefix: :sync
+  enum :sync_status, { pending: 0, synced: 1, failed: 2, local_only: 3 }, prefix: :sync
 
   validates :title, presence: true, length: { maximum: 255 }
   validates :starts_at, :ends_at, presence: true

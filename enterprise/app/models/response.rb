@@ -27,7 +27,7 @@ class Response < ApplicationRecord
   before_save :update_response_embedding
   before_validation :ensure_account
 
-  enum status: { pending: 0, active: 1 }
+  enum :status, { pending: 0, active: 1 }
 
   def self.search(query)
     embedding = Openai::EmbeddingsService.new.get_embedding(query)

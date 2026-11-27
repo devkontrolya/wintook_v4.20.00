@@ -38,7 +38,7 @@ class QuoteItem < ApplicationRecord
   belongs_to :quote, inverse_of: :items
   belongs_to :catalog_item, optional: true
 
-  enum kind: { product: 0, service: 1, part: 2 }
+  enum :kind, { product: 0, service: 1, part: 2 }
 
   before_validation :compute_total
 
