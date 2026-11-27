@@ -10,12 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
-  # These are extensions that must be enabled in order to support this database
+ActiveRecord::Schema[7.2].define(version: 2026_11_27_100000) do
+  # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
+  enable_extension "vector"
 
   create_table "academy_progresses", force: :cascade do |t|
     t.bigint "account_id", null: false
@@ -285,7 +286,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
     t.index ["account_id"], name: "index_ai_follow_ups_on_account_id"
     t.index ["case_ticket_id"], name: "index_ai_follow_ups_on_case_ticket_id"
     t.index ["contact_id"], name: "index_ai_follow_ups_on_contact_id"
-    t.index ["conversation_id"], name: "index_ai_follow_ups_live_per_conversation", unique: true, where: "((status)::text = ANY ((ARRAY['active'::character varying, 'paused'::character varying])::text[]))"
+    t.index ["conversation_id"], name: "index_ai_follow_ups_live_per_conversation", unique: true, where: "((status)::text = ANY (ARRAY[('active'::character varying)::text, ('paused'::character varying)::text]))"
     t.index ["conversation_id"], name: "index_ai_follow_ups_on_conversation_id"
     t.index ["created_by_id"], name: "index_ai_follow_ups_on_created_by_id"
     t.index ["status", "next_run_at"], name: "index_ai_follow_ups_on_status_and_next_run_at"
@@ -760,7 +761,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
     t.bigint "business_summary_user_ids", default: [], null: false, array: true
     t.boolean "quotes_require_opportunity", default: false, null: false
     t.decimal "default_tax_percent", precision: 5, scale: 2, default: "0.0", null: false
-    t.jsonb "organization_rules", default: {"customer_on_won"=>true, "customer_on_contract"=>true, "prospect_on_quote_sent"=>false, "prospect_on_opportunity"=>true, "customer_on_quote_accepted"=>false}, null: false
+    t.jsonb "organization_rules", default: {"customer_on_won" => true, "customer_on_contract" => true, "prospect_on_quote_sent" => false, "prospect_on_opportunity" => true, "customer_on_quote_accepted" => false}, null: false
     t.index ["account_id"], name: "index_case_settings_on_account_id", unique: true
   end
 
@@ -1430,7 +1431,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
     t.index "((last_sentiment_analysis ->> 'sentiment'::text))", name: "index_contact_trackings_on_sentiment"
     t.index ["account_id"], name: "index_contact_trackings_on_account_id"
     t.index ["appointment_at"], name: "index_contact_trackings_on_appointment_at"
-    t.index ["contact_id", "inbox_id", "status"], name: "index_unique_active_tracking_per_contact_inbox", unique: true, where: "((status)::text = ANY ((ARRAY['pending'::character varying, 'scheduled'::character varying, 'active'::character varying, 'paused'::character varying])::text[]))"
+    t.index ["contact_id", "inbox_id", "status"], name: "index_unique_active_tracking_per_contact_inbox", unique: true, where: "((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('scheduled'::character varying)::text, ('active'::character varying)::text, ('paused'::character varying)::text]))"
     t.index ["contact_id"], name: "index_contact_trackings_on_contact_id"
     t.index ["conversation_id", "inbox_id"], name: "index_contact_trackings_on_conversation_id_and_inbox_id"
     t.index ["conversation_id"], name: "index_contact_trackings_on_conversation_id"
@@ -1475,6 +1476,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
     t.index "lower((email)::text), account_id", name: "index_contacts_on_lower_email_account_id"
     t.index ["account_id", "email", "phone_number", "identifier"], name: "index_contacts_on_nonempty_fields", where: "(((email)::text <> ''::text) OR ((phone_number)::text <> ''::text) OR ((identifier)::text <> ''::text))"
     t.index ["account_id", "last_activity_at"], name: "index_contacts_on_account_id_and_last_activity_at", order: { last_activity_at: "DESC NULLS LAST" }
+    t.index ["account_id", "list_quarantine"], name: "index_contacts_on_list_quarantine", where: "list_quarantine"
     t.index ["account_id"], name: "index_contacts_on_account_id"
     t.index ["account_id"], name: "index_resolved_contact_account_id", where: "(((email)::text <> ''::text) OR ((phone_number)::text <> ''::text) OR ((identifier)::text <> ''::text))"
     t.index ["blocked"], name: "index_contacts_on_blocked"
@@ -1484,7 +1486,6 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
     t.index ["organization_id"], name: "index_contacts_on_organization_id"
     t.index ["owner_id"], name: "index_contacts_on_owner_id"
     t.index ["phone_number", "account_id"], name: "index_contacts_on_phone_number_and_account_id"
-    t.index ["account_id", "list_quarantine"], name: "index_contacts_on_list_quarantine", where: "list_quarantine"
     t.index ["prospect_list_id"], name: "index_contacts_on_prospect_list_id"
   end
 
@@ -1998,7 +1999,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
     t.datetime "updated_at", null: false
     t.string "sync_status", default: "idle", null: false
     t.integer "sync_jobs_pending", default: 0, null: false
-    t.index ["account_id", "source_type"], name: "idx_unique_native_knowledge_sources", unique: true, where: "((source_type)::text = ANY ((ARRAY['canned_response'::character varying, 'article'::character varying])::text[]))"
+    t.index ["account_id", "source_type"], name: "idx_unique_native_knowledge_sources", unique: true, where: "((source_type)::text = ANY (ARRAY[('canned_response'::character varying)::text, ('article'::character varying)::text]))"
     t.index ["account_id", "source_type"], name: "index_knowledge_sources_on_account_id_and_source_type"
     t.index ["account_id"], name: "index_knowledge_sources_on_account_id"
   end
@@ -2305,7 +2306,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
     t.text "header_text"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.jsonb "config", default: {"allowed_locales"=>["en"]}
+    t.jsonb "config", default: {"allowed_locales" => ["en"]}
     t.boolean "archived", default: false
     t.bigint "channel_web_widget_id"
     t.index ["channel_web_widget_id"], name: "index_portals_on_channel_web_widget_id"
@@ -2449,7 +2450,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
     t.index ["account_id"], name: "index_ready_agent_sessions_on_account_id"
     t.index ["case_meeting_id"], name: "index_ready_agent_sessions_on_case_meeting_id"
     t.index ["contact_id"], name: "index_ready_agent_sessions_on_contact_id"
-    t.index ["conversation_id"], name: "index_ready_agent_sessions_live_per_conversation", unique: true, where: "((status)::text = ANY ((ARRAY['active'::character varying, 'paused'::character varying])::text[]))"
+    t.index ["conversation_id"], name: "index_ready_agent_sessions_live_per_conversation", unique: true, where: "((status)::text = ANY (ARRAY[('active'::character varying)::text, ('paused'::character varying)::text]))"
     t.index ["conversation_id"], name: "index_ready_agent_sessions_on_conversation_id"
     t.index ["ready_agent_id"], name: "index_ready_agent_sessions_on_ready_agent_id"
   end
@@ -3143,8 +3144,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
   add_foreign_key "agent_test_runs", "tracking_templates"
   add_foreign_key "agent_test_runs", "users", column: "created_by_id"
   add_foreign_key "ai_agent_attachments", "accounts"
-  add_foreign_key "ai_agent_attachments", "tracking_templates"
   add_foreign_key "ai_agent_attachments", "tracking_campaigns", on_delete: :cascade
+  add_foreign_key "ai_agent_attachments", "tracking_templates"
   add_foreign_key "ai_follow_up_presets", "accounts"
   add_foreign_key "ai_follow_up_presets", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "ai_follow_ups", "accounts"
@@ -3167,6 +3168,9 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
   add_foreign_key "case_ai_configs", "accounts"
   add_foreign_key "case_categories", "case_types"
   add_foreign_key "case_events", "case_tasks", on_delete: :nullify
+  add_foreign_key "case_meeting_participants", "accounts"
+  add_foreign_key "case_meeting_participants", "case_meetings", on_delete: :cascade
+  add_foreign_key "case_meeting_participants", "users", on_delete: :cascade
   add_foreign_key "case_meeting_series", "accounts"
   add_foreign_key "case_meeting_series", "case_tasks", on_delete: :nullify
   add_foreign_key "case_meeting_series", "case_tickets"
@@ -3263,6 +3267,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
   add_foreign_key "customer_assets", "accounts"
   add_foreign_key "customer_assets", "contacts", on_delete: :cascade
   add_foreign_key "customer_assets", "organizations", on_delete: :nullify
+  add_foreign_key "email_suppressions", "accounts"
   add_foreign_key "event_attendees", "accounts"
   add_foreign_key "event_attendees", "contacts", on_delete: :cascade
   add_foreign_key "event_attendees", "events", on_delete: :cascade
@@ -3302,6 +3307,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
   add_foreign_key "payment_claims", "receivable_customers", on_delete: :cascade
   add_foreign_key "payment_promises", "accounts"
   add_foreign_key "payment_promises", "receivable_customers", on_delete: :cascade
+  add_foreign_key "prospect_lists", "accounts"
+  add_foreign_key "prospect_lists", "tracking_campaigns", on_delete: :nullify
   add_foreign_key "published_prompt_files", "published_prompts", on_delete: :cascade
   add_foreign_key "published_prompts", "accounts"
   add_foreign_key "published_prompts", "tracking_templates", on_delete: :nullify
@@ -3362,17 +3369,14 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
   add_foreign_key "tracking_assistant_sessions", "accounts"
   add_foreign_key "tracking_assistant_sessions", "tracking_templates", on_delete: :nullify
   add_foreign_key "tracking_assistant_sessions", "users", on_delete: :cascade
+  add_foreign_key "tracking_campaign_clicks", "accounts"
+  add_foreign_key "tracking_campaign_clicks", "tracking_campaigns", on_delete: :cascade
   add_foreign_key "tracking_campaign_entries", "accounts", on_delete: :cascade
   add_foreign_key "tracking_campaign_entries", "automation_rules", on_delete: :nullify
   add_foreign_key "tracking_campaign_entries", "contact_trackings", on_delete: :nullify
   add_foreign_key "tracking_campaign_entries", "contacts", on_delete: :cascade
   add_foreign_key "tracking_campaign_entries", "conversations", on_delete: :nullify
   add_foreign_key "tracking_campaign_entries", "tracking_campaigns", on_delete: :cascade
-  add_foreign_key "email_suppressions", "accounts"
-  add_foreign_key "prospect_lists", "accounts"
-  add_foreign_key "prospect_lists", "tracking_campaigns", on_delete: :nullify
-  add_foreign_key "tracking_campaign_clicks", "accounts"
-  add_foreign_key "tracking_campaign_clicks", "tracking_campaigns", on_delete: :cascade
   add_foreign_key "tracking_campaigns", "accounts"
   add_foreign_key "tracking_campaigns", "events", on_delete: :nullify
   add_foreign_key "tracking_campaigns", "inboxes"
@@ -3423,7 +3427,4 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_27_100000) do
     "NEW.display_id := nextval('camp_dpid_seq_' || NEW.account_id);"
   end
 
-  add_foreign_key "case_meeting_participants", "accounts"
-  add_foreign_key "case_meeting_participants", "case_meetings", on_delete: :cascade
-  add_foreign_key "case_meeting_participants", "users", on_delete: :cascade
 end
