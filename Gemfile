@@ -238,10 +238,12 @@ group :development, :test do
   gem 'pry-rails'
   gem 'rspec_junit_formatter'
   gem 'rspec-rails', '>= 6.1.5'
-  gem 'rubocop', require: false
-  gem 'rubocop-performance', require: false
-  gem 'rubocop-rails', require: false
-  gem 'rubocop-rspec', require: false
+  # Versiones de v4190: RuboCop 1.50 no admite Ruby 3.4.
+  gem 'rubocop', '1.75.6', require: false
+  gem 'rubocop-factory_bot', '2.27.1', require: false
+  gem 'rubocop-performance', '1.25.0', require: false
+  gem 'rubocop-rails', '2.32.0', require: false
+  gem 'rubocop-rspec', '3.6.0', require: false
   gem 'seed_dump'
   gem 'shoulda-matchers'
   gem 'simplecov', '0.17.1', require: false
