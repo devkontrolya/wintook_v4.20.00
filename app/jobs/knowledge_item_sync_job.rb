@@ -21,7 +21,7 @@ class KnowledgeItemSyncJob < ApplicationJob
   # No se arregla esperando: el motivo va a la pantalla.
   class PermanentError < StandardError; end
 
-  retry_on TransientError, wait: :exponentially_longer, attempts: ATTEMPTS do |job, error|
+  retry_on TransientError, wait: :polynomially_longer, attempts: ATTEMPTS do |job, error|
     job.mark_failed(error.message.presence || 'temporary')
   end
 

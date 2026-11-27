@@ -58,11 +58,14 @@ class ContactInboxBuilder
     end
   end
 
+  # where(...).first_or_create! (como v4190): en Rails 7.2 find_or_create_by!
+  # captura RecordNotUnique y reintenta un find_by! que acaba en RecordNotFound
+  # (404). Así un source_id repetido sigue llegando como RecordNotUnique (422).
   def create_contact_inbox
-    ::ContactInbox.create_with(hmac_verified: hmac_verified || false).find_or_create_by!(
+    ::ContactInbox.where(
       contact_id: @contact.id,
       inbox_id: @inbox.id,
       source_id: @source_id
-    )
+    ).first_or_create!(hmac_verified: hmac_verified || false)
   end
 end

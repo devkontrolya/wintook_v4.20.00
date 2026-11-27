@@ -910,7 +910,9 @@ RSpec.describe Conversation do
 
     context 'when a new conversation is created' do
       it 'sets last_activity_at to the created_at time' do
-        expect(conversation.last_activity_at).to eq(conversation.created_at)
+        # Rails 7.1+ lee tras el INSERT el valor por defecto de la base
+        # (CURRENT_TIMESTAMP): difiere de created_at (hora de Ruby) en milisegundos.
+        expect(conversation.last_activity_at).to be_within(1.second).of(conversation.created_at)
       end
     end
 

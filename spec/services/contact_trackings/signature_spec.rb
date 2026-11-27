@@ -10,7 +10,9 @@ RSpec.describe ContactTrackings::Signature do
   let(:template) { create(:tracking_template, account: account, email_signature: "Ana López\nVentas · Wintook") }
 
   def tracking_in(inbox)
-    build(:contact_tracking, account: account, inbox: inbox, tracking_template: template)
+    # Contacto guardado: el pie de baja firma su id (Rails 7.1+ no firma registros nuevos).
+    build(:contact_tracking, account: account, inbox: inbox, tracking_template: template,
+                             contact: create(:contact, account: account))
   end
 
   it 'fuera de correo deja la marca de siempre' do
