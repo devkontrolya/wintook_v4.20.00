@@ -57,7 +57,7 @@
     "axios": "^1.6.0",
     "chart.js": "~2.9.4",
     "color2k": "^2.0.2",
-    "company-email-validator": "^1.0.8",
+    "company-email-validator": "^1.1.0",
     "core-js": "3.11.0",
     "countries-and-timezones": "^3.6.0",
     "date-fns": "2.21.1",
