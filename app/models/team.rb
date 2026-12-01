@@ -60,6 +60,9 @@ class Team < ApplicationRecord
   private
 
   def remove_internal_conversation
+    # Al borrar la cuenta completa, los equipos se borran en segundo plano sin cuenta.
+    return if account.blank?
+
     inbox = account.internal_channel&.inbox
     inbox&.conversations&.where("additional_attributes -> 'internal' ->> 'key' = ?", "team:#{id}")&.destroy_all
   end

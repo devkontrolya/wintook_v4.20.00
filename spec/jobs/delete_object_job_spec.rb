@@ -18,6 +18,31 @@ RSpec.describe DeleteObjectJob do
     end
   end
 
+  # Los hijos se borran en segundo plano (destroy_async) cuando la cuenta ya no existe:
+  # sus callbacks no deben fallar ni dejar registros huérfanos.
+  context 'when the account has agents, teams, inboxes and contacts' do
+    let(:agent) { create(:user, account: account, role: :agent) }
+    let(:inbox) { create(:inbox, account: account) }
+    let(:team) { create(:team, account: account) }
+    let(:contact) { create(:contact, account: account) }
+
+    before do
+      create(:inbox_member, inbox: inbox, user: agent)
+      create(:team_member, team: team, user: agent)
+      create(:contact_inbox, contact: contact, inbox: inbox)
+    end
+
+    it 'deletes the account and its children without errors' do
+      perform_enqueued_jobs { described_class.perform_later(account) }
+
+      expect(Account.exists?(account.id)).to be(false)
+      expect(AccountUser.where(account_id: account.id)).to be_empty
+      expect(TeamMember.where(team_id: team.id)).to be_empty
+      expect(ContactInbox.where(inbox_id: inbox.id)).to be_empty
+      expect(User.exists?(agent.id)).to be(true)
+    end
+  end
+
   # Las llaves foráneas a users sin ON DELETE impedían borrar al usuario (PG::ForeignKeyViolation).
   context 'when the user has records in custom tables' do
     let(:user) { create(:user, account: account) }

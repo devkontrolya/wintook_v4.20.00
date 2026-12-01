@@ -68,11 +68,17 @@ class AccountUser < ApplicationRecord
 
   # feat/chat_interno: quien sale de la cuenta sale de sus conversaciones en «Interno».
   def remove_internal_chat_memberships
+    # Al borrar la cuenta completa, esto corre en segundo plano cuando la cuenta ya no existe.
+    return if account.blank?
+
     inbox = account.internal_channel&.inbox
     ConversationParticipant.where(user_id: user_id, conversation_id: inbox.conversations.select(:id)).delete_all if inbox
   end
 
   def remove_user_from_account
+    # Si se borró la cuenta o el usuario, no queda nada que limpiar y el job fallaría.
+    return if account.blank? || user.blank?
+
     ::Agents::DestroyJob.perform_later(account, user)
   end
 

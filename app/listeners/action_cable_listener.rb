@@ -14,7 +14,7 @@ class ActionCableListener < BaseListener
   end
 
   def notification_deleted(event)
-    return if event.data[:notification].user.blank?
+    return if event.data[:notification].user.blank? || event.data[:notification].account.blank?
 
     notification, account, unread_count, count = extract_notification_and_account(event)
     tokens = [event.data[:notification].user.pubsub_token]
@@ -158,6 +158,9 @@ class ActionCableListener < BaseListener
 
   def contact_deleted(event)
     contact, account = extract_contact_and_account(event)
+    # Al borrar la cuenta completa ya no hay a quién avisar (v4190 hace lo mismo).
+    return if account.blank?
+
     tokens = user_tokens(account, account.agents)
 
     broadcast(account, tokens, CONTACT_DELETED, contact.push_event_data)
