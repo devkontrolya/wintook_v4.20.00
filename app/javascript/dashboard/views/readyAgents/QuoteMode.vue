@@ -5,8 +5,11 @@
   v-model: { mode, follow, follow_days, template, cart }. cart: ir armando «su cuenta» en el chat (Motor2::Skills::QuoteCart).
 -->
 <script>
+import TemplateEye from './TemplateEye.vue';
+
 export default {
   name: 'QuoteMode',
+  components: { TemplateEye },
   props: {
     modelValue: { type: Object, required: true },
     // Sin productos en el Catálogo no puede cotizar.
@@ -111,8 +114,9 @@ export default {
         <p v-if="!value.template" class="m-0 text-xs text-amber-700">
           {{ templates.length ? t('TEMPLATE_WARN') : t('TEMPLATE_NONE') }}
         </p>
-        <p v-else class="m-0 text-xs text-slate-500">
+        <p v-else class="flex items-center gap-1 m-0 text-xs text-slate-500">
           {{ t('TEMPLATE_HINT') }}
+          <TemplateEye :key="value.template" :name="value.template" />
         </p>
       </template>
     </template>

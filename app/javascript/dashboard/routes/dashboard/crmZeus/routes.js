@@ -22,7 +22,6 @@ export const routes = [
   ].map(([path, name]) => ({
     path: frontendURL(`accounts/:accountId/crm-zeus/${path}`),
     name,
-    // v4.20: buildPermissionsFromRouter exige permisos en toda ruta con nombre (sin ellos no arranca la app).
     meta: AGENT,
     redirect: to => ({
       name: 'organizations_list',

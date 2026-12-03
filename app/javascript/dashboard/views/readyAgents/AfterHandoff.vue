@@ -4,8 +4,11 @@
   (appointment_notice, Motor2::AppointmentNotice). v-model: los settings del agente.
 -->
 <script>
+import TemplateEye from './TemplateEye.vue';
+
 export default {
   name: 'AfterHandoff',
+  components: { TemplateEye },
   props: {
     modelValue: { type: Object, required: true },
     templates: { type: Array, default: () => [] },
@@ -75,6 +78,11 @@ export default {
           </option>
         </select>
       </label>
+      <TemplateEye
+        v-if="notice.on && notice.template"
+        :key="notice.template"
+        :name="notice.template"
+      />
       <!-- Sin plantilla, pasadas 24 h el recordatorio no sale (Motor2::LateMessage): se avisa a quien atiende la cita. -->
       <p
         v-if="notice.on && templates.length && !notice.template"
