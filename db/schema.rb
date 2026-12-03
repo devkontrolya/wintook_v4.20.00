@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_05_110000) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2483,6 +2483,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
     t.datetime "updated_at", precision: nil, null: false
   end
 
+  create_table "general_conditions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "title", limit: 100, null: false
+    t.text "body", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((title)::text)", name: "index_general_conditions_on_account_and_title", unique: true
+    t.index ["account_id"], name: "index_general_conditions_on_account_id"
+  end
+
   create_table "google_sheet_rows", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "knowledge_source_id", null: false
@@ -2899,10 +2910,12 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.decimal "hourly_rate", precision: 14, scale: 2
+    t.bigint "payment_term_id"
     t.index ["account_id", "stage"], name: "index_organizations_on_account_id_and_stage"
     t.index ["account_id", "tax_id"], name: "index_organizations_on_account_id_and_tax_id", unique: true, where: "(tax_id IS NOT NULL)"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["owner_id"], name: "index_organizations_on_owner_id"
+    t.index ["payment_term_id"], name: "index_organizations_on_payment_term_id"
   end
 
   create_table "part_orders", force: :cascade do |t|
@@ -2956,6 +2969,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_payment_promises_on_account_id"
     t.index ["receivable_customer_id"], name: "index_payment_promises_on_receivable_customer_id"
+  end
+
+  create_table "payment_terms", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", limit: 60, null: false
+    t.boolean "active", default: true, null: false
+    t.boolean "is_default", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_payment_terms_on_account_and_name", unique: true
+    t.index ["account_id"], name: "index_payment_terms_on_account_id"
   end
 
   create_table "platform_app_permissibles", force: :cascade do |t|
@@ -3145,16 +3169,23 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
     t.boolean "apply_withholdings", default: false, null: false
     t.decimal "withholding_total", precision: 14, scale: 2, default: "0.0", null: false
     t.bigint "quote_format_id"
+    t.bigint "payment_term_id"
+    t.string "payment_term_name", limit: 60
+    t.bigint "general_condition_id"
+    t.text "general_condition_text"
+    t.boolean "terms_legacy", default: false, null: false
     t.index ["account_id", "number", "version"], name: "index_quotes_on_account_id_and_number_and_version", unique: true
     t.index ["account_id", "status"], name: "index_quotes_on_account_id_and_status"
     t.index ["account_id"], name: "index_quotes_on_account_id"
     t.index ["assignee_id"], name: "index_quotes_on_assignee_id"
     t.index ["contact_id"], name: "index_quotes_on_contact_id"
+    t.index ["general_condition_id"], name: "index_quotes_on_general_condition_id"
     t.index ["opportunity_id"], name: "index_quotes_on_opportunity_id"
     t.index ["organization_id"], name: "index_quotes_on_organization_id"
     t.index ["origin_ticket_id"], name: "index_quotes_on_origin_ticket_id"
     t.index ["outcome_reason_id"], name: "index_quotes_on_outcome_reason_id"
     t.index ["parent_quote_id"], name: "index_quotes_on_parent_quote_id"
+    t.index ["payment_term_id"], name: "index_quotes_on_payment_term_id"
     t.index ["public_token"], name: "index_quotes_on_public_token", unique: true
     t.index ["quote_format_id"], name: "index_quotes_on_quote_format_id"
   end
@@ -4113,6 +4144,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
   add_foreign_key "event_capture_links", "users", on_delete: :nullify
   add_foreign_key "events", "accounts"
   add_foreign_key "events", "users", column: "owner_id", on_delete: :nullify
+  add_foreign_key "general_conditions", "accounts"
   add_foreign_key "inboxes", "portals"
   add_foreign_key "kanban_processes", "accounts"
   add_foreign_key "kanban_processes", "kanban_type_processes"
@@ -4140,6 +4172,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
   add_foreign_key "organization_events", "organizations", on_delete: :cascade
   add_foreign_key "organization_events", "users", on_delete: :nullify
   add_foreign_key "organizations", "accounts"
+  add_foreign_key "organizations", "payment_terms", on_delete: :nullify
   add_foreign_key "organizations", "users", column: "owner_id", on_delete: :nullify
   add_foreign_key "part_orders", "accounts", on_delete: :cascade
   add_foreign_key "part_orders", "case_tickets", on_delete: :cascade
@@ -4149,6 +4182,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
   add_foreign_key "payment_claims", "receivable_customers", on_delete: :cascade
   add_foreign_key "payment_promises", "accounts"
   add_foreign_key "payment_promises", "receivable_customers", on_delete: :cascade
+  add_foreign_key "payment_terms", "accounts"
   add_foreign_key "prospect_lists", "accounts"
   add_foreign_key "prospect_lists", "tracking_campaigns", on_delete: :nullify
   add_foreign_key "published_prompt_files", "published_prompts", on_delete: :cascade
@@ -4166,7 +4200,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
   add_foreign_key "quotes", "case_tickets", column: "opportunity_id", on_delete: :nullify
   add_foreign_key "quotes", "case_tickets", column: "origin_ticket_id", on_delete: :nullify
   add_foreign_key "quotes", "contacts"
+  add_foreign_key "quotes", "general_conditions", on_delete: :nullify
   add_foreign_key "quotes", "organizations", on_delete: :nullify
+  add_foreign_key "quotes", "payment_terms", on_delete: :nullify
   add_foreign_key "quotes", "quote_formats", on_delete: :nullify
   add_foreign_key "quotes", "quotes", column: "parent_quote_id", on_delete: :nullify
   add_foreign_key "quotes", "users", column: "assignee_id", on_delete: :nullify
