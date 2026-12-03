@@ -11,7 +11,7 @@ import { useAlert } from 'dashboard/composables';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import { useConfig } from 'dashboard/composables/useConfig';
 import { FEATURE_FLAGS } from '../../../../featureFlags';
-import semver from 'semver';
+import { hasAnUpdateAvailable } from 'dashboard/components/app/versionCheckHelper';
 import AccountBrandSettings from './AccountBrandSettings.vue'; // feat/apariencia B1
 import AccountAssistantSettings from './AccountAssistantSettings.vue'; // Asistente (Dali)
 import { getLanguageDirection } from 'dashboard/components/widgets/conversation/advancedFilterItems/languages';
@@ -67,13 +67,9 @@ export default {
       );
     },
     hasAnUpdateAvailable() {
-      if (!semver.valid(this.latestChatwootVersion)) {
-        return false;
-      }
-
-      return semver.lt(
-        this.globalConfig.appVersion,
-        this.latestChatwootVersion
+      return hasAnUpdateAvailable(
+        this.latestChatwootVersion,
+        this.globalConfig.appVersion
       );
     },
     languagesSortedByCode() {
@@ -285,16 +281,13 @@ export default {
         </div>
       </div>
       <div class="p-4 text-sm text-center">
-        <div>{{ `v${globalConfig.appVersion}` }}</div>
+        <div>{{ `Wintook v${globalConfig.appVersion}` }}</div>
         <div v-if="hasAnUpdateAvailable && globalConfig.displayManifest">
           {{
             $t('GENERAL_SETTINGS.UPDATE_CHATWOOT', {
               latestChatwootVersion: latestChatwootVersion,
             })
           }}
-        </div>
-        <div class="build-id">
-          <div>{{ `Build ${globalConfig.gitSha}` }}</div>
         </div>
       </div>
 
