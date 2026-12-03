@@ -11,6 +11,7 @@ describe('#mutations', () => {
         all_count: 2,
       });
       expect(state).toEqual({
+        aiAgents: {}, // v3.13 #224: «Agente IA» (sin ai_agents en la respuesta)
         mineCount: 1,
         unAssignedCount: 1,
         allCount: 2,
