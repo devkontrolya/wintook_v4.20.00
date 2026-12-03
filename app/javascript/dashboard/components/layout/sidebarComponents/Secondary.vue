@@ -28,7 +28,6 @@ import {
 const ACCESS_CHECKS = { dispatch: canDispatch };
 
 export default {
-  emits: ['addKanbanType', 'addLabel', 'toggleAccounts'],
   components: {
     AccountContext,
     SecondaryNavItem,
@@ -72,6 +71,7 @@ export default {
       default: false,
     },
   },
+  emits: ['addKanbanType', 'addLabel', 'toggleAccounts'],
   setup() {
     const { uiSettings } = useUISettings();
     return { uiSettings };
@@ -200,6 +200,16 @@ export default {
             item.accessCheck &&
             !ACCESS_CHECKS[item.accessCheck](
               getUserAccess(this.currentUser, this.accountId)
+            )
+          ) {
+            return false;
+          }
+          // Plan-Organizador-Sectores — la capacidad apagada en Ajustes › Tu empresa no sale.
+          if (
+            item.capability &&
+            !this.$store.getters['accounts/hasCapability'](
+              this.accountId,
+              item.capability
             )
           ) {
             return false;
@@ -587,7 +597,7 @@ export default {
     <!-- Cambiar de cuenta: solo en el menú de Inicio (se usa poco; también está en el
          menú de la foto, abajo). En los demás menús la lista empieza directo. -->
     <div v-if="isHomeMenu" class="flex items-center justify-between pt-2 mb-2">
-      <AccountContext @toggleAccounts="toggleAccountModal" />
+      <AccountContext @toggle-accounts="toggleAccountModal" />
     </div>
     <div v-else class="pt-2" />
 
@@ -598,7 +608,7 @@ export default {
         :key="menuItem.toState"
         :menu-item="menuItem"
         :open-group="openGroup"
-        @toggleGroup="onToggleGroup"
+        @toggle-group="onToggleGroup"
       />
       <SecondaryNavItem
         v-for="menuItem in additionalSecondaryMenuItems[
@@ -607,9 +617,9 @@ export default {
         :key="menuItem.key"
         :menu-item="menuItem"
         :open-group="openGroup"
-        @toggleGroup="onToggleGroup"
-        @addLabel="showAddLabelPopup"
-        @addKanbanType="showAddKanbanTypePopup"
+        @toggle-group="onToggleGroup"
+        @add-label="showAddLabelPopup"
+        @add-kanban-type="showAddKanbanTypePopup"
         @fold="onFoldInboxGroup"
       />
     </transition-group>

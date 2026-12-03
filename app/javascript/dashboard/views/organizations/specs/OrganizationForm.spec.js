@@ -8,7 +8,14 @@ const mountForm = props =>
     global: {
       mocks: {
         $t: x => x,
-        $store: { getters: { 'agents/getAgents': [] }, dispatch: vi.fn() },
+        $store: {
+          getters: {
+            'agents/getAgents': [],
+            // v3.13 #236: el formulario pregunta las capacidades del sector.
+            'accounts/hasCapability': () => true,
+          },
+          dispatch: vi.fn(),
+        },
       },
       stubs: { WootModal: true, WootModalHeader: true, WootSubmitButton: true },
     },

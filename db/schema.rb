@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_04_100000) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -960,6 +960,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.string "external_token"
     t.datetime "external_token_expires_at"
     t.bigint "organization_id"
+    t.datetime "survey_requested_at"
     t.index ["account_id", "case_type_id"], name: "index_case_tickets_on_account_id_and_case_type_id"
     t.index ["account_id", "committed_at"], name: "index_case_tickets_on_account_committed", where: "(committed_at IS NOT NULL)"
     t.index ["account_id", "contact_id"], name: "index_case_tickets_on_account_id_and_contact_id"
@@ -1001,6 +1002,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.datetime "updated_at", null: false
     t.jsonb "location", default: {}, null: false
     t.bigint "task_report_id"
+    t.string "billing"
     t.index ["account_id"], name: "index_case_time_entries_on_account_id"
     t.index ["case_ticket_id"], name: "index_case_time_entries_on_case_ticket_id"
     t.index ["task_report_id"], name: "index_case_time_entries_on_task_report_id"
@@ -1350,6 +1352,49 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.index ["phone_number"], name: "index_channel_whatsapp_on_phone_number", unique: true
   end
 
+  create_table "client_obligations", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "obligation_assignment_id", null: false
+    t.bigint "obligation_type_id", null: false
+    t.string "period", null: false
+    t.date "due_on", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "done_at"
+    t.bigint "done_by_id"
+    t.string "note"
+    t.bigint "reminder_task_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "period"], name: "index_client_obligations_on_account_id_and_period"
+    t.index ["account_id"], name: "index_client_obligations_on_account_id"
+    t.index ["obligation_assignment_id", "period"], name: "index_client_obligations_on_obligation_assignment_id_and_period", unique: true
+    t.index ["obligation_assignment_id"], name: "index_client_obligations_on_obligation_assignment_id"
+    t.index ["obligation_type_id"], name: "index_client_obligations_on_obligation_type_id"
+  end
+
+  create_table "client_payments", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "organization_id"
+    t.bigint "contact_id"
+    t.bigint "user_id"
+    t.string "concept", null: false
+    t.decimal "amount", precision: 14, scale: 2
+    t.string "currency", default: "MXN", null: false
+    t.date "due_on", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "reported_at"
+    t.datetime "confirmed_at"
+    t.bigint "confirmed_by_id"
+    t.date "reminded_on"
+    t.string "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "status", "due_on"], name: "index_client_payments_on_account_id_and_status_and_due_on"
+    t.index ["account_id"], name: "index_client_payments_on_account_id"
+    t.index ["contact_id"], name: "index_client_payments_on_contact_id"
+    t.index ["organization_id"], name: "index_client_payments_on_organization_id"
+  end
+
   create_table "client_portal_links", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "organization_id"
@@ -1539,6 +1584,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "automation", default: {}, null: false
     t.index ["account_id", "name"], name: "index_contract_types_on_account_id_and_name", unique: true
     t.index ["account_id"], name: "index_contract_types_on_account_id"
   end
@@ -1571,6 +1617,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.datetime "updated_at", null: false
     t.boolean "price_from_catalog", default: false, null: false
     t.bigint "organization_id"
+    t.jsonb "renewal", default: {}, null: false
+    t.jsonb "included", default: {}, null: false
     t.index ["account_id", "ends_on"], name: "index_contracts_on_account_id_and_ends_on"
     t.index ["account_id", "status", "next_charge_on"], name: "index_contracts_on_account_id_and_status_and_next_charge_on"
     t.index ["account_id"], name: "index_contracts_on_account_id"
@@ -2225,6 +2273,24 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.index ["user_id"], name: "index_demo_imports_on_user_id"
   end
 
+  create_table "document_requests", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "organization_id"
+    t.bigint "contact_id"
+    t.bigint "user_id"
+    t.string "name", null: false
+    t.text "description"
+    t.string "frequency", default: "monthly", null: false
+    t.integer "day", default: 5, null: false
+    t.string "last_period"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_document_requests_on_account_id"
+    t.index ["contact_id"], name: "index_document_requests_on_contact_id"
+    t.index ["organization_id"], name: "index_document_requests_on_organization_id"
+  end
+
   create_table "email_suppressions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "email", null: false
@@ -2774,6 +2840,36 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
+  create_table "obligation_assignments", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "obligation_type_id", null: false
+    t.bigint "organization_id"
+    t.bigint "contact_id"
+    t.bigint "user_id"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_obligation_assignments_on_account_id"
+    t.index ["contact_id"], name: "index_obligation_assignments_on_contact_id"
+    t.index ["obligation_type_id"], name: "index_obligation_assignments_on_obligation_type_id"
+    t.index ["organization_id"], name: "index_obligation_assignments_on_organization_id"
+  end
+
+  create_table "obligation_types", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.string "frequency", default: "monthly", null: false
+    t.integer "due_day", default: 17, null: false
+    t.integer "due_month"
+    t.string "preset"
+    t.boolean "active", default: true, null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "name"], name: "index_obligation_types_on_account_id_and_name", unique: true
+    t.index ["account_id"], name: "index_obligation_types_on_account_id"
+  end
+
   create_table "organization_events", force: :cascade do |t|
     t.bigint "organization_id", null: false
     t.bigint "user_id"
@@ -2802,6 +2898,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.datetime "became_customer_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "hourly_rate", precision: 14, scale: 2
     t.index ["account_id", "stage"], name: "index_organizations_on_account_id_and_stage"
     t.index ["account_id", "tax_id"], name: "index_organizations_on_account_id_and_tax_id", unique: true, where: "(tax_id IS NOT NULL)"
     t.index ["account_id"], name: "index_organizations_on_account_id"
@@ -2822,6 +2919,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.datetime "arrived_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "quote_id"
+    t.bigint "delivery_task_id"
+    t.datetime "customer_notified_at"
     t.index ["account_id"], name: "index_part_orders_on_account_id"
     t.index ["case_ticket_id"], name: "index_part_orders_on_case_ticket_id"
     t.index ["catalog_item_id"], name: "index_part_orders_on_catalog_item_id"
@@ -2991,6 +3091,25 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.index ["account_id"], name: "index_quote_items_on_account_id"
     t.index ["catalog_item_id"], name: "index_quote_items_on_catalog_item_id"
     t.index ["quote_id"], name: "index_quote_items_on_quote_id"
+  end
+
+  create_table "quote_milestones", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "quote_id", null: false
+    t.integer "position", default: 0, null: false
+    t.string "label", null: false
+    t.decimal "percent", precision: 6, scale: 2
+    t.decimal "amount", precision: 14, scale: 2, default: "0.0", null: false
+    t.string "due_kind", default: "manual", null: false
+    t.date "due_on"
+    t.string "status", default: "pending", null: false
+    t.datetime "notified_at"
+    t.datetime "paid_at"
+    t.bigint "receivable_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_quote_milestones_on_account_id"
+    t.index ["quote_id"], name: "index_quote_milestones_on_quote_id"
   end
 
   create_table "quotes", force: :cascade do |t|
@@ -3342,6 +3461,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
     t.bigint "case_time_entry_id"
     t.integer "minutes"
     t.boolean "progress", default: false, null: false
+    t.string "billing"
     t.index ["account_id", "closed_at"], name: "index_task_reports_on_account_id_and_closed_at"
     t.index ["account_id"], name: "index_task_reports_on_account_id"
     t.index ["case_meeting_id"], name: "index_task_reports_on_case_meeting_id"
@@ -3864,6 +3984,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
   add_foreign_key "catalog_items", "catalog_units"
   add_foreign_key "catalog_items", "tax_rates"
   add_foreign_key "catalog_units", "accounts"
+  add_foreign_key "client_obligations", "accounts", on_delete: :cascade
+  add_foreign_key "client_obligations", "obligation_assignments", on_delete: :cascade
+  add_foreign_key "client_payments", "accounts", on_delete: :cascade
   add_foreign_key "client_portal_links", "accounts", on_delete: :cascade
   add_foreign_key "client_portal_links", "contacts", on_delete: :cascade
   add_foreign_key "client_portal_links", "organizations", on_delete: :cascade
@@ -3969,6 +4092,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
   add_foreign_key "customer_assets", "organizations", on_delete: :nullify
   add_foreign_key "demo_imports", "accounts", on_delete: :cascade
   add_foreign_key "demo_imports", "users", on_delete: :nullify
+  add_foreign_key "document_requests", "accounts", on_delete: :cascade
   add_foreign_key "email_suppressions", "accounts"
   add_foreign_key "equipment_readings", "accounts", on_delete: :cascade
   add_foreign_key "equipment_readings", "case_tickets", on_delete: :nullify
@@ -4010,6 +4134,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
   add_foreign_key "motor2_versions", "accounts"
   add_foreign_key "motor2_versions", "tracking_templates"
   add_foreign_key "motor2_versions", "users"
+  add_foreign_key "obligation_assignments", "accounts", on_delete: :cascade
+  add_foreign_key "obligation_assignments", "obligation_types", on_delete: :cascade
+  add_foreign_key "obligation_types", "accounts", on_delete: :cascade
   add_foreign_key "organization_events", "organizations", on_delete: :cascade
   add_foreign_key "organization_events", "users", on_delete: :nullify
   add_foreign_key "organizations", "accounts"
@@ -4032,6 +4159,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_100000) do
   add_foreign_key "quote_items", "accounts"
   add_foreign_key "quote_items", "catalog_items", on_delete: :nullify
   add_foreign_key "quote_items", "quotes", on_delete: :cascade
+  add_foreign_key "quote_milestones", "accounts", on_delete: :cascade
+  add_foreign_key "quote_milestones", "quotes", on_delete: :cascade
   add_foreign_key "quotes", "accounts"
   add_foreign_key "quotes", "case_outcome_reasons", column: "outcome_reason_id", on_delete: :nullify
   add_foreign_key "quotes", "case_tickets", column: "opportunity_id", on_delete: :nullify
