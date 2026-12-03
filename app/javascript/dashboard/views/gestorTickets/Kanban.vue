@@ -862,7 +862,7 @@ export default {
         @scope="onScopeChange"
         @sla="onSlaChange"
         @committed="onCommittedChange"
-        @nextStep="onNextStepChange"
+        @next-step="onNextStepChange"
       >
         <template #before>
           <!-- E1.1 — el tipo decide las columnas; el embudo exige uno -->
@@ -1071,6 +1071,55 @@ export default {
               >
                 <fluent-icon icon="calendar" size="12" />
                 {{ day(ticket.expected_close_at) }}
+              </span>
+            </div>
+            <!-- Plan-Servicio-Taller-Equipos T8 — taller: identificador, técnico, promesa y días en la etapa -->
+            <div
+              v-else-if="ticket.workshop"
+              class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-xs text-slate-500 dark:text-slate-400"
+            >
+              <span
+                v-if="ticket.workshop.identifier"
+                class="px-1.5 py-0.5 font-mono font-semibold rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
+              >
+                {{ ticket.workshop.identifier }}
+              </span>
+              <span v-if="ticket.workshop.technician" class="truncate">
+                {{ ticket.workshop.technician }}
+              </span>
+              <span
+                v-if="ticket.workshop.promised_at"
+                class="inline-flex items-center gap-1 tabular-nums"
+                :class="
+                  ticket.workshop.overdue
+                    ? 'font-semibold text-red-600 dark:text-red-400'
+                    : ''
+                "
+                :title="$t('WORKSHOP.CARD.PROMISED')"
+              >
+                <fluent-icon icon="calendar" size="12" />
+                {{ day(ticket.workshop.promised_at) }}
+              </span>
+              <span class="ml-auto tabular-nums">
+                {{
+                  $t('WORKSHOP.CARD.DAYS', { n: ticket.workshop.days_in_stage })
+                }}
+              </span>
+              <span
+                v-if="ticket.workshop.pending_parts.length"
+                class="w-full truncate text-amber-700 dark:text-amber-400"
+              >
+                {{
+                  $t('WORKSHOP.CARD.WAITING', {
+                    parts: ticket.workshop.pending_parts.join(', '),
+                  })
+                }}
+              </span>
+              <span
+                v-if="ticket.workshop.warranty_claim"
+                class="text-amber-700 dark:text-amber-400"
+              >
+                {{ $t('WORKSHOP.CARD.WARRANTY') }}
               </span>
             </div>
             <div

@@ -56,6 +56,10 @@ vi.mock('dashboard/api/motor2Campaigns', () => ({
       }),
   },
 }));
+// v3.13 #232: CampaignResults usa useAdmin (useStore de Vuex); aquí no hay store real.
+vi.mock('dashboard/composables/useAdmin', () => ({
+  useAdmin: () => ({ isAdmin: { value: true } }),
+}));
 
 const mocks = {
   $t: (key, params) => (params ? `${key} ${JSON.stringify(params)}` : key),
