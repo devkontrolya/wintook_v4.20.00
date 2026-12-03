@@ -20,13 +20,6 @@ import {
 } from '../../helper/accessHelper';
 
 export default {
-  emits: [
-    'closeKeyShortcutModal',
-    'openKeyShortcutModal',
-    'openNotificationPanel',
-    'showAddLabelPopup',
-    'toggleAccountModal',
-  ],
   components: {
     PrimarySidebar,
     SecondarySidebar,
@@ -42,6 +35,13 @@ export default {
       default: '',
     },
   },
+  emits: [
+    'closeKeyShortcutModal',
+    'openKeyShortcutModal',
+    'openNotificationPanel',
+    'showAddLabelPopup',
+    'toggleAccountModal',
+  ],
   setup(props, { emit }) {
     const route = useRoute();
     const router = useRouter();
@@ -242,29 +242,9 @@ export default {
       );
     },
 
-    // NUEVO: Computed para determinar si debemos mostrar el sidebar secundario
+    // ¿Se ve el menú de la sección? Según la preferencia (el botón general de Dashboard.vue lo oculta y lo muestra en
+    // todas las pantallas). Antes Casos, Oportunidades y el Embudo lo forzaban siempre (no tenían ☰ y quedabas sin menú).
     shouldShowSecondarySidebar() {
-      const currentRoute = this.$route.name;
-
-      // Rutas que siempre muestran el sidebar sin importar la preferencia del usuario
-      const alwaysShowRoutes = [
-        'kanban_dashboard',
-        'kanban_board',
-        'kanban_processes',
-        'kanban_label',
-        'kanban_status',
-        'kanban_type',
-        'gestorTickets_index',
-        'gestorTickets_detail',
-        'gestorTickets_rules',
-        'gestorTickets_metrics', // @tickets_cases
-        'gestorTickets_class_list',
-        'gestorTickets_class_board',
-        'gestorTickets_class_metrics', // Plan-Casos E1
-      ];
-      if (alwaysShowRoutes.includes(currentRoute)) return true;
-
-      // Para el resto, respetar la preferencia del usuario
       if (!this.showSecondarySidebar) return false;
       return Object.keys(this.activeSecondaryMenu).length > 0;
     },
@@ -382,9 +362,9 @@ export default {
       :installation-name="globalConfig.installationName"
       :menu-items="primaryMenuItems"
       :active-menu-item="activePrimaryMenu.key"
-      @toggleAccounts="toggleAccountModal"
-      @openKeyShortcutModal="toggleKeyShortcutModal"
-      @openNotificationPanel="openNotificationPanel"
+      @toggle-accounts="toggleAccountModal"
+      @open-key-shortcut-modal="toggleKeyShortcutModal"
+      @open-notification-panel="openNotificationPanel"
     />
     <SecondarySidebar
       v-if="shouldShowSecondarySidebar"
@@ -398,9 +378,9 @@ export default {
       :menu-config="activeSecondaryMenu"
       :current-user="currentUser"
       :is-on-chatwoot-cloud="isOnChatwootCloud"
-      @addLabel="showAddLabelPopup"
-      @addKanbanType="showAddKanbanTypePopup"
-      @toggleAccounts="toggleAccountModal"
+      @add-label="showAddLabelPopup"
+      @add-kanban-type="showAddKanbanTypePopup"
+      @toggle-accounts="toggleAccountModal"
     />
 
     <!-- Modal para crear nuevo tipo de proceso -->
