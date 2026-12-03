@@ -43,7 +43,6 @@ import {
 import { ASSIGNEE_TYPE_TAB_PERMISSIONS } from 'dashboard/constants/permissions.js';
 
 export default {
-  emits: ['conversationLoad'],
   components: {
     AiAgentFilter,
     ChatListHeader,
@@ -103,6 +102,7 @@ export default {
       type: Boolean,
     },
   },
+  emits: ['conversationLoad'],
   setup() {
     const { uiSettings } = useUISettings();
 
@@ -525,6 +525,15 @@ export default {
         this.$store.dispatch('updateChatListFilters', newVal);
       }
     },
+  },
+  created() {
+    // ?assignee=all|unassigned|me abre en esa pestaña (p. ej. el Resumen del negocio
+    // → «conversaciones sin atender» cuenta las de todo el equipo). Si el rol no
+    // tiene esa pestaña, se queda en «Mías».
+    const wanted = this.$route?.query?.assignee;
+    if (wanted && this.assigneeTabItems.some(t => t.key === wanted)) {
+      this.activeAssigneeTab = wanted;
+    }
   },
   mounted() {
     this.$store.dispatch('setChatListFilters', this.conversationFilters);
@@ -1053,12 +1062,12 @@ export default {
       :has-hide-filters-for-agents="hideFiltersForAgents"
       :has-active-folders="hasActiveFolders"
       :active-status="activeStatus"
-      @addFolders="onClickOpenAddFoldersModal"
-      @deleteFolders="onClickOpenDeleteFoldersModal"
-      @filtersModal="onToggleAdvanceFiltersModal"
-      @resetFilters="resetAndFetchData"
-      @basicFilterChange="onBasicFilterChange"
-      @newInternalChat="showNewInternalChat = true"
+      @add-folders="onClickOpenAddFoldersModal"
+      @delete-folders="onClickOpenDeleteFoldersModal"
+      @filters-modal="onToggleAdvanceFiltersModal"
+      @reset-filters="resetAndFetchData"
+      @basic-filter-change="onBasicFilterChange"
+      @new-internal-chat="showNewInternalChat = true"
     >
       <template #aiAgent>
         <AiAgentFilter
@@ -1102,7 +1111,7 @@ export default {
       v-if="!hasAppliedFiltersOrActiveFolders && !isInternalInbox"
       :items="assigneeTabItems"
       :active-tab="activeAssigneeTab"
-      @chatTabChange="updateAssigneeTab"
+      @chat-tab-change="updateAssigneeTab"
     />
 
     <p
@@ -1123,11 +1132,11 @@ export default {
       :show-open-action="allSelectedConversationsStatus('open')"
       :show-resolved-action="allSelectedConversationsStatus('resolved')"
       :show-snoozed-action="allSelectedConversationsStatus('snoozed')"
-      @selectAllConversations="selectAllConversations"
-      @assignAgent="onAssignAgent"
-      @updateConversations="onUpdateConversations"
-      @assignLabels="onAssignLabels"
-      @assignTeam="onAssignTeamsForBulk"
+      @select-all-conversations="selectAllConversations"
+      @assign-agent="onAssignAgent"
+      @update-conversations="onUpdateConversations"
+      @assign-labels="onAssignLabels"
+      @assign-team="onAssignTeamsForBulk"
     />
     <!-- feat/chat_interno_pulido: Grupos y Directos en lugar de las tarjetas de clientes -->
     <div
@@ -1186,8 +1195,8 @@ export default {
         :active-folder-name="activeFolderName"
         :on-close="closeAdvanceFiltersModal"
         :is-folder-view="hasActiveFolders"
-        @applyFilter="onApplyFilter"
-        @updateFolder="onUpdateSavedFilter"
+        @apply-filter="onApplyFilter"
+        @update-folder="onUpdateSavedFilter"
       />
     </woot-modal>
   </div>
