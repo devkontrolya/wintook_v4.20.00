@@ -13,6 +13,7 @@ import AddLabelModal from 'dashboard/routes/dashboard/settings/labels/AddLabel.v
 import NotificationPanel from 'dashboard/routes/dashboard/notifications/components/NotificationPanel.vue';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import wootConstants from 'dashboard/constants/globals';
+import { shouldShowWelcome } from 'dashboard/views/academy/academyHelpers'; // primera vez → Bienvenida
 const CommandBar = defineAsyncComponent(() =>
   import('./commands/commandbar.vue')
 );
@@ -50,6 +51,11 @@ export default {
     };
   },
   computed: {
+    // La cuenta abierta (para llevar a Bienvenida la primera vez en una cuenta nueva).
+    welcomeAccount() {
+      const id = Number(this.$route.params.accountId);
+      return id ? this.$store.getters['accounts/getAccount'](id) : null;
+    },
     currentRoute() {
       return ' ';
     },
@@ -73,6 +79,12 @@ export default {
     },
   },
   watch: {
+    welcomeAccount: {
+      immediate: true,
+      handler(account) {
+        this.showWelcomeOnce(account);
+      },
+    },
     displayLayoutType() {
       const { LAYOUT_TYPES } = wootConstants;
       this.updateUISettings({
@@ -100,6 +112,18 @@ export default {
   },
 
   methods: {
+    // Una sola vez: Mi capacitación › Bienvenida (gracias, primeros pasos, cómo funciona y Dali).
+    showWelcomeOnce(account) {
+      if (!shouldShowWelcome({ uiSettings: this.uiSettings, account })) return;
+      // Se marca vista aunque ya esté en Mi capacitación: no vuelve a saltar.
+      this.updateUISettings({ welcome_seen: true });
+      if (this.$route.name === 'academy') return;
+      this.$router.push({
+        name: 'academy',
+        params: { accountId: account.id },
+        query: { tab: 'welcome' },
+      });
+    },
     handleResize() {
       const { SMALL_SCREEN_BREAKPOINT, LAYOUT_TYPES } = wootConstants;
       let throttled = false;

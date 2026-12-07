@@ -12,8 +12,9 @@ module Enterprise::Concerns::Account
       has_many :responses, dependent: :destroy_async
     end
 
-    # Igual que en Enterprise::Concerns::Inbox: la extensión vector puede estar activa sin las
-    # tablas del response bot; sin esta comprobación, borrar una cuenta falla.
+    # Kontrolya (2026-12-04): la base tiene pgvector (base de conocimiento) pero NO las tablas del bot de respuestas de
+    # Chatwoot; sin esta condición ninguna cuenta se podía borrar («relation response_sources does not exist»).
+    # (v4.20 ya lo tenía, con la misma comprobación que Enterprise::Concerns::Inbox.)
     add_response_related_associations if Features::ResponseBotService.new.vector_extension_enabled? &&
                                          ActiveRecord::Base.connection.table_exists?(:response_sources)
   end

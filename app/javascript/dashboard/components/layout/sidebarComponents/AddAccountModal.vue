@@ -1,11 +1,11 @@
 <script>
+import { systemLocale } from 'shared/helpers/systemLocale';
 import { useVuelidate } from '@vuelidate/core';
 import { required, minLength } from '@vuelidate/validators';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 
 export default {
-  emits: ['closeAccountCreateModal'],
   props: {
     show: {
       type: Boolean,
@@ -16,6 +16,7 @@ export default {
       default: true,
     },
   },
+  emits: ['closeAccountCreateModal'],
   setup() {
     return { v$: useVuelidate() };
   },
@@ -40,6 +41,7 @@ export default {
       try {
         const account_id = await this.$store.dispatch('accounts/create', {
           account_name: this.accountName,
+          locale: systemLocale(), // el idioma del sistema operativo; si no, español
         });
         this.$emit('closeAccountCreateModal');
         useAlert(this.$t('CREATE_ACCOUNT.API.SUCCESS_MESSAGE'));
