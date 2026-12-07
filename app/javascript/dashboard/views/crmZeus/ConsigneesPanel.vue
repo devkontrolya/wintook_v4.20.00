@@ -15,6 +15,7 @@ export default {
     organizationId: { type: [Number, String], required: true },
     legalName: { type: String, default: '' },
     countries: { type: Array, default: () => [] },
+    defaultCity: { type: Object, default: null },
     canEdit: { type: Boolean, default: false },
   },
   emits: ['changed'],
@@ -41,7 +42,10 @@ export default {
       }
     },
     openNew() {
-      this.form = { ...blankAddress(), consignee_name: this.legalName };
+      this.form = {
+        ...blankAddress(this.defaultCity),
+        consignee_name: this.legalName,
+      };
     },
     openEdit(consignee) {
       if (!this.canEdit) return;
